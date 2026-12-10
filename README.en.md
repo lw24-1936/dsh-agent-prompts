@@ -6,7 +6,7 @@ No more pasting long prompts into every session: the agent loads the right skill
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.10.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.10.1-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
 [![DSH Market](https://img.shields.io/badge/DSH%20Market-listed-2EA043)](https://dsh.market/)
@@ -63,6 +63,25 @@ skills/<name>.md       triggers + decision tables + core rules + resource index 
 ## Process auto-selection
 
 `software-engineering-process` reads project constraints (requirement stability, compliance/safety, contract/delivery cadence, team size, legacy share, feedback channel) and chooses a primary process: Waterfall, V-Model, Incremental, Iterative, Spiral, Scrum, Kanban, XP, DevOps, or a hybrid with stage gates. It states cadence, artifacts, gates, and re-selection triggers, then proceeds — it does not ask the user to pick a methodology first. Record the result with [PROCESS.md](./resources/templates/PROCESS.md).
+
+## WeChat Mini Program & mobile
+
+The `wechat-miniprogram-engineering` skill covers native Mini Program development end to end:
+
+```text
+register/AppID → category/qualification/privacy → DevTools → structure
+→ pages/components → network/login/payment → subpackages/performance
+→ real device/privacy/review → release/gray/monitoring
+```
+
+- **Framework**: WXML/WXSS/JS/TS, `app.json`, App/Page/Component lifecycles, `setData`, routing, requests, login, payment; do not apply Web/Vue patterns to WXML.
+- **Mobile standards**: 375/390 design bases, `rpx`, safe areas, roughly 7–9mm touch targets (commonly ≥44px in code), navigation/tabBar, four states, font scaling/elderly, accessibility, PC/tablet/foldable.
+- **Quality/release**: main package/subpackages, lazy injection, on-device debugging 2.0, weak network, privacy/consent, common rejection reasons, gray release/rollback/monitoring.
+- **Cross-platform**: Taro/uni-app framework layers follow their own docs; real-device/privacy/review still follow Mini Program rules. Regular H5/PC uses `f2e-spec`/`vue3-engineering`.
+
+Resources: [workflow](./resources/wechat-miniprogram/workflow.md) · [framework](./resources/wechat-miniprogram/framework.md) · [mobile standards](./resources/wechat-miniprogram/mobile-standards.md) · [quality/review/release](./resources/wechat-miniprogram/quality-and-release.md) · [official sources](./resources/wechat-miniprogram/SOURCES.md).
+
+Official docs: [Development guide](https://developers.weixin.qq.com/miniprogram/dev/framework/) · [Design guide](https://developers.weixin.qq.com/miniprogram/design/) · [DevTools](https://developers.weixin.qq.com/miniprogram/dev/devtools/devtools.html) · [Operations rules](https://developers.weixin.qq.com/miniprogram/product/) · [Common rejection reasons](https://developers.weixin.qq.com/miniprogram/product/reject.html).
 
 ## Two executable gates
 

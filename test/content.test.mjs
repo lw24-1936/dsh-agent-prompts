@@ -50,7 +50,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.10.0');
+  assert.equal(pkg.version, '0.10.1');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -414,8 +414,10 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.10.0 and earlier releases', () => {
+test('CHANGELOG records 0.10.1, 0.10.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.10\.1/);
+  assert.match(changelog, /微信小程序与移动端/);
   assert.match(changelog, /## 0\.10\.0/);
   assert.match(changelog, /wechat-miniprogram-engineering/);
   assert.match(changelog, /mobile-standards\.md/);

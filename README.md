@@ -6,7 +6,7 @@
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.10.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.10.1-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
 [![DSH Market](https://img.shields.io/badge/DSH%20Market-listed-2EA043)](https://dsh.market/)
@@ -39,7 +39,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 
 1. **渐进披露**：技能正文只放触发、决策表、核心规则、资源索引；长文在 `resources/`，命中哪节读哪节。
 2. **可执行化**：P0 红线 + 两个零依赖检查器 + 提交前门禁，把“注意质量”变成能跑的命令。
-3. **工程纵深**：不只代码风格，还覆盖 Spring Boot 结构/事务/测试、Vue 3 组件/状态/测试、视觉设计评审与交付证据。
+3. **工程纵深**：不只代码风格，还覆盖 Spring Boot 结构/事务/测试、Vue 3 组件/状态/测试、微信小程序移动端流程与审核、视觉设计评审与交付证据。
 
 ## 技能矩阵
 
@@ -94,6 +94,25 @@ skills/<name>.md         触发条件 + 决策表 + 核心规则 + 资源索引 
 | 1–3 人一次性/内部工具 | 轻量迭代 |
 
 输出「流程选择 + 依据 + 节奏 + 产物 + 门禁 + 何时重选」，然后直接执行；缺少关键事实才问，最多 3 个问题，且问事实不问“想用 Scrum 还是瀑布”。用 [PROCESS.md](./resources/templates/PROCESS.md) 记录。
+
+## 微信小程序与移动端
+
+新增 `wechat-miniprogram-engineering`，覆盖原生微信小程序从开发到上线的完整流程：
+
+```text
+注册/AppID → 类目/资质/隐私 → 开发者工具 → 工程结构
+→ 页面/组件 → 网络/登录/支付 → 分包/性能
+→ 真机/隐私/审核 → 发布/灰度/监控
+```
+
+- **框架**：WXML/WXSS/JS/TS、`app.json`、App/Page/Component 生命周期、`setData`、路由、请求、登录、支付；不把 Web/Vue 写法套到 WXML。
+- **移动规范**：375/390 设计基准、`rpx`、安全区、热区约 7–9mm（实现常用 ≥44px）、导航/tabBar、四态、字体缩放/适老化、无障碍、PC/平板/折叠屏。
+- **质量与发布**：主包/分包、按需注入、真机调试 2.0、弱网、隐私/授权、常见拒绝情形、灰度/回滚/监控。
+- **跨端**：Taro/uni-app 框架层按框架文档；真机、隐私、审核仍按小程序规范；普通 H5/PC 页面用 `f2e-spec`/`vue3-engineering`。
+
+资源：[流程](./resources/wechat-miniprogram/workflow.md) · [框架](./resources/wechat-miniprogram/framework.md) · [移动规范](./resources/wechat-miniprogram/mobile-standards.md) · [质量/审核/发布](./resources/wechat-miniprogram/quality-and-release.md) · [官方来源](./resources/wechat-miniprogram/SOURCES.md)
+
+官方文档：[开发指南](https://developers.weixin.qq.com/miniprogram/dev/framework/) · [设计指南](https://developers.weixin.qq.com/miniprogram/design/) · [开发者工具](https://developers.weixin.qq.com/miniprogram/dev/devtools/devtools.html) · [运营规范](https://developers.weixin.qq.com/miniprogram/product/) · [常见拒绝情形](https://developers.weixin.qq.com/miniprogram/product/reject.html)
 
 ## 两个可执行门禁
 
