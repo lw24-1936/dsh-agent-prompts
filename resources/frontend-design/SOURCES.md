@@ -1,0 +1,38 @@
+# 前端资源来源与许可清单
+
+> 访问/整理：2026-12-10。许可以官方最新页面为准；本文件不是法律意见。
+> 使用任何第三方字体、图标、头像画风、组件、模板、shader 前，打开原始来源核对，并把实际使用的条目记录到项目 `DESIGN.md` 或本表。
+
+| 资源 | 用途 | 许可/来源要点 | 使用注意 |
+|---|---|---|---|
+| [Anime.js 文档](https://animejs.com/documentation) | 动效/时间线/滚动/layout | 许可以官方仓库为准 | 按项目版本用 API；只动 transform/opacity；清理实例 |
+| [shadcn/ui 中文文档](https://www.shadcn.net/zh/docs) | React 组件/主题 | 社区中文站；组件源自 shadcn/ui（MIT） | 以项目安装版本/官方 [ui.shadcn.com](https://ui.shadcn.com) 为准；不要整库复制 |
+| [Magic UI](https://magicui.design/) | 营销页动效组件 | 许可以官方仓库为准 | React/Tailwind/Motion；静态页/Vue 用 CSS 复刻；克制 |
+| [Shaders](https://shaders.com/) | WebGPU shader 效果 | 页面称组件 MIT；桌面 app 另有条款 | 需 WebGPU；必须有静态/透明 fallback；性能与电量 |
+| [LeiBox](https://leibox.pantoria.cn/) | UI 灵感/交互参考 | 页面声明仅供学习；第三方权利归原权利人 | 不当免费素材库；复用代码/资产前核对原始许可 |
+| [Uiverse](https://uiverse.io/) | HTML/CSS/Tailwind 组件 | 站点称个人/商业免费，但每个元素授权可能不同 | 逐条核对元素页；适配 token/a11y；不要整段 `!important` |
+| [IconPark](https://iconpark.oceanengine.com/home) | 图标 | 许可以官方仓库/站点为准 | 统一主题/粗细；SVG/按需组件；`currentColor`；可访问名称 |
+| [DiceBear](https://www.dicebear.com/) | 头像 | 代码 MIT；画风 CC0/CC BY 等；托管 API 非商业免费，商业用库/自托管 | 确认画风许可；seed 稳定；隐私；固定尺寸/alt |
+| [自由·字体 freefonts.space](https://freefonts.space/) | 免费商用字体索引 | 索引站，非法律意见；授权以字体官网为准 | 核对网页/App/Logo/PDF 场景；自托管/subset/fallback |
+| [CSS Grid Generator](https://cssgrid-generator.netlify.app/) | Grid 布局生成 | 工具；生成 CSS | 替换语义结构；移动端重排；检查溢出 |
+| [CSS Layout Generator](https://layout.bradwoods.io/customize) | Grid/Flex 布局生成 | 工具；生成 CSS/HTML | 不保留占位 div；DOM 顺序/响应式 |
+| [uiGradients / SexyBlue](https://uigradients.com/#SexyBlue) | 渐变/配色灵感 | 许可以站点为准 | 不默认紫渐变；对比度；渐变不用于正文/表单 |
+
+## 记录模板
+
+```text
+名称：
+URL：
+作者/厂商：
+许可证/授权说明：
+使用范围（Web/App/Logo/PDF/再分发）：
+是否修改：
+访问日期：
+```
+
+## 规则
+
+- **“免费”不等于“可任意商用/再分发”**；字体、图标、头像画风、社区组件、参考站素材各有许可。
+- 不把第三方 logo、插画、截图、字体文件直接提交进仓库，除非明确允许。
+- 无法确认许可：换资源、让用户确认，或只做参考后自己实现。
+- Shader/动效组件还要确认浏览器支持、性能与 fallback，不只是许可。

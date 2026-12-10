@@ -49,7 +49,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.8.0');
+  assert.equal(pkg.version, '0.9.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -136,6 +136,14 @@ test('resource references in skill bodies resolve', () => {
     'vue3/debugging.md',
     'vue3/anti-patterns.md',
     'frontend-design/README.md',
+    'frontend-design/workflow.md',
+    'frontend-design/toolbox.md',
+    'frontend-design/layout-recipes.md',
+    'frontend-design/color-and-type.md',
+    'frontend-design/asset-sources.md',
+    'frontend-design/component-sources.md',
+    'frontend-design/motion-and-effects.md',
+    'frontend-design/SOURCES.md',
     'frontend-design/brief-and-direction.md',
     'frontend-design/visual-review.md',
     'frontend-design/browser-check.md',
@@ -326,6 +334,39 @@ test('delivery templates exist and carry evidence fields', () => {
   }
 });
 
+test('frontend resource toolbox covers all requested sources', () => {
+  const docs = [
+    'resources/frontend-design/toolbox.md',
+    'resources/frontend-design/workflow.md',
+    'resources/frontend-design/layout-recipes.md',
+    'resources/frontend-design/color-and-type.md',
+    'resources/frontend-design/asset-sources.md',
+    'resources/frontend-design/component-sources.md',
+    'resources/frontend-design/motion-and-effects.md',
+    'resources/frontend-design/SOURCES.md',
+  ].map(read).join('\n');
+  for (const url of [
+    'https://animejs.com/documentation',
+    'https://www.shadcn.net/zh/docs',
+    'https://magicui.design/',
+    'https://shaders.com/',
+    'https://leibox.pantoria.cn/',
+    'https://uiverse.io/',
+    'https://iconpark.oceanengine.com/home',
+    'https://www.dicebear.com/',
+    'https://freefonts.space/',
+    'https://cssgrid-generator.netlify.app/',
+    'https://layout.bradwoods.io/customize',
+    'https://uigradients.com/#SexyBlue',
+  ]) {
+    assert.ok(docs.includes(url), `frontend resources missing ${url}`);
+  }
+  const design = read('skills/frontend-design-craft.md');
+  for (const file of ['workflow.md', 'toolbox.md', 'layout-recipes.md', 'color-and-type.md', 'asset-sources.md', 'component-sources.md', 'motion-and-effects.md', 'SOURCES.md']) {
+    assert.ok(design.includes(`frontend-design/${file}`), `design skill missing ${file}`);
+  }
+});
+
 test('Vue SFC order is mandatory in the active skills', () => {
   const vue = read('skills/vue3-engineering.md');
   assert.match(vue, /SFC 块顺序必须/);
@@ -339,8 +380,11 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.8.0 and earlier releases', () => {
+test('CHANGELOG records 0.9.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.9\.0/);
+  assert.match(changelog, /toolbox\.md/);
+  assert.match(changelog, /SOURCES\.md/);
   assert.match(changelog, /## 0\.8\.0/);
   assert.match(changelog, /F2E_SFC_ORDER/);
   assert.match(changelog, /vue-sfc-order\.md/);

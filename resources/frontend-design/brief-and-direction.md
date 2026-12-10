@@ -35,6 +35,8 @@
 
 方向要能回答“为什么适合这个 subject”，而不是“今年流行”。
 
+具体资源选型按 `frontend-design/workflow.md`：布局用 CSS Grid/Layout Generator，颜色参考 uiGradients/SexyBlue，字体查 freefonts.space，图标/头像用 IconPark/DiceBear，组件看 shadcn/Magic UI/Uiverse/LeiBox，动效/Shader 见 Anime.js/Shaders；来源与许可见 `SOURCES.md`。
+
 ## 4. 排版
 
 - 字体服务气质：不要默认 Inter/Roboto/系统字体当 display；标题和正文可以同一家族，但要有明确 scale/weight 对比。

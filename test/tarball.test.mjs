@@ -51,7 +51,7 @@ test('packed tarball installs and exposes ten skills plus scanner', { timeout: 1
 
     const installed = join(installDir, 'node_modules', 'dsh-agent-prompts');
     const pkg = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '0.8.0');
+    assert.equal(pkg.version, '0.9.0');
     assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
     assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
     for (const file of [
@@ -72,6 +72,9 @@ test('packed tarball installs and exposes ten skills plus scanner', { timeout: 1
       'resources/vue3/component-patterns.md',
       'resources/frontend-design/browser-check.md',
       'resources/frontend-design/check-design.mjs',
+      'resources/frontend-design/workflow.md',
+      'resources/frontend-design/toolbox.md',
+      'resources/frontend-design/SOURCES.md',
       'resources/engineering/delivery.md',
       'resources/templates/PROCESS.md',
       'resources/templates/DELIVERY.md',

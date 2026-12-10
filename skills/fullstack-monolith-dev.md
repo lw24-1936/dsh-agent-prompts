@@ -150,7 +150,7 @@ RABBITMQ_HOST / RABBITMQ_PORT / RABBITMQ_USER / RABBITMQ_PASSWORD / RABBITMQ_VHO
 - **Spring Boot 工程**：加载 `spring-boot-engineering`。结构/API/Service 事务/JPA/测试切片/Testcontainers/ArchUnit/Modulith 按其正文与 `spring-boot/` 资源执行；与 MyBatis-Plus 项目冲突时以项目现有 ORM 为准，不强行套 JPA。
 - **前端**：加载 `f2e-spec`。至少遵守：`const`/`let`、`===`、Hooks 规则、`v-for` 稳定 key、`v-if` 不与 `v-for` 同元素、`v-html` / `dangerouslySetInnerHTML` 必须消毒、`target="_blank"` 带 `noopener`。
 - **Vue 3 工程**：加载 `vue3-engineering`。组件边界/响应式/Composables/Router/Pinia/测试/性能按其正文与 `vue3/` 资源执行；Vue 2 用 Options API 等价写法。
-- **视觉设计**：加载 `frontend-design-craft`。UI 改动必须有 brief/方向、四态、键盘/对比度/reduced-motion，并在 1440/1024/768/390 四视口做浏览器验收。
+- **视觉设计**：加载 `frontend-design-craft`。UI 改动必须有 brief/方向、四态、键盘/对比度/reduced-motion，并在 1440/1024/768/390 四视口做浏览器验收；布局/配色/字体/图标/头像/组件/动效资源按 `frontend-design/workflow.md` 与 `toolbox.md` 选型，来源/许可记录到 `DESIGN.md`。
 - **冲突裁决**：本文件的架构/分层/权限/门禁是项目硬约束；技术版本以项目 POM / package.json 为准；编码写法按标准技能。两者冲突时先问用户，不自行放宽 P0 或技术栈。
 - **原始文档**：`reference/fullstack-single.original.md`（历史快照，其中的版本锁定不再生效；以本技能与项目实际版本为准）。
 

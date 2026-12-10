@@ -44,7 +44,20 @@
 - 停止/回滚条件：
 - 恢复点：
 
-## 7. 未决
+## 7. 视觉资源与来源（UI 项目）
+
+- brief / surface 模式：
+- 布局：Grid/Flex 结构、生成器/参考：
+- 配色：中性色/强调色/渐变来源（如 uiGradients）、对比度：
+- 字体：名称/作者/官网/授权/加载方式：
+- 图标/头像：IconPark / DiceBear 风格、许可、alt：
+- 组件：项目已有 / shadcn / Magic UI / Uiverse / LeiBox 参考：
+- 动效/Shader：Anime.js / Shaders / CSS，主 moment、fallback：
+- 未授权/不采用资源及原因：
+
+> 详细工具与许可见 `resources/frontend-design/workflow.md`、`toolbox.md`、`SOURCES.md`。
+
+## 8. 未决
 
 | 问题 | 影响 | 负责人 | 状态 |
 |---|---|---|---|

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.9.0 — 2026-12-10
+
+### Added
+
+- **前端资源工具箱**：把 Anime.js、shadcn/ui、Magic UI、Shaders、LeiBox、Uiverse、IconPark、DiceBear、freefonts.space、CSS Grid Generator、CSS Layout Generator、uiGradients/SexyBlue 纳入前端项目工作流。
+- 新增 `resources/frontend-design/workflow.md`：布局 → 颜色 → 字体 → 图标/头像 → 组件 → 动效/Shader → 验收。
+- 新增 `toolbox.md`、`layout-recipes.md`、`color-and-type.md`、`asset-sources.md`、`component-sources.md`、`motion-and-effects.md`、`SOURCES.md`。
+- `frontend-design-craft` 增加资源路由；`AGENTS.snippet`、`vue3-engineering`、`brief-and-direction`、`patterns` 同步引用。
+- 测试覆盖 12 个资源 URL、资源文件可达性与打包内容。
+- 版本 0.9.0；扫描器/设计检查器版本同步。
+
 ## 0.8.0 — 2026-11-21
 
 ### Added

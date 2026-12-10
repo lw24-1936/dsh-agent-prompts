@@ -1,6 +1,8 @@
 # 页面模式与版式
 
 > 以下是“选择结构”的参考，不是模板。每个页面先有 brief，再选模式。
+>
+> 具体栅格/响应式实现见 `frontend-design/layout-recipes.md`（CSS Grid Generator / CSS Layout Generator）；配色/字体见 `color-and-type.md`。
 
 ## 1. 落地页 / 产品页（Persuade）
 

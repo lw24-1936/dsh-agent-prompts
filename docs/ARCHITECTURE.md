@@ -45,7 +45,7 @@ resources/frontend-design/check-design.mjs
 | `f2e-spec/` | F2E 原始快照 + 工具链 |
 | `spring-boot/` | 架构/API/JPA、测试/Modulith、Security、构建/本地、反模式 |
 | `vue3/` | 响应式/组件、组件模式、Router/Pinia/VueUse、调试、反模式 |
-| `frontend-design/` | brief/方向、评审、浏览器验收、反 AI 味、设计检查器 |
+| `frontend-design/` | brief/方向、评审、浏览器验收、反 AI 味、资源工作流/工具箱/布局/配色字体/图标头像/组件/动效 Shader、设计检查器 |
 | `engineering/` | 证据/审查/交付/简化 |
 | `examples/` | before/after 示例 |
 | `reference/` | 历史原文（版本锁定不生效） |

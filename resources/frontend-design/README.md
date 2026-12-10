@@ -6,6 +6,14 @@
 
 | 文件 | 内容 | 何时读 |
 |---|---|---|
+| `workflow.md` | 前端项目资源工作流：布局→颜色→字体→图标/头像→组件→动效/Shader→验收 | 开始一个前端项目/改版 |
+| `toolbox.md` | 布局/配色/字体/图标/头像/组件/动效/Shader 工具索引与选型 | 选资源/工具时 |
+| `layout-recipes.md` | Grid/Flex 布局生成器用法、页面骨架、响应式与反模式 | 布局/调整结构 |
+| `color-and-type.md` | 配色 token、渐变、对比度、字体授权/加载/排版 | 定视觉/字体 |
+| `asset-sources.md` | IconPark 图标、DiceBear 头像、可访问性与许可 | 选图标/头像 |
+| `component-sources.md` | shadcn/ui、Magic UI、Uiverse、LeiBox 的选型与边界 | 选组件库/参考 |
+| `motion-and-effects.md` | Anime.js、Shaders、动效性能与降级 | 做动效/Shader |
+| `SOURCES.md` | 外部资源来源/许可清单与记录模板 | 使用第三方资源前 |
 | `brief-and-direction.md` | 需求简报、surface 模式、视觉方向、排版/色彩/布局/动效、参考图 | 开始设计/改版前 |
 | `visual-review.md` | 评审维度、认知负荷、Nielsen 启发式、P0–P3 分级 | 设计/代码评审 |
 | `browser-check.md` | 四档视口、截图、状态、键盘、对比度、reduced-motion 验收 | 实现后/交付前 |
@@ -29,3 +37,7 @@
 - 以及 WCAG / Nielsen 可用性启发式 / 排版与动效的公开资料
 
 不是原文复制；具体归属见仓库根 `NOTICE.md`。
+
+## 外部资源
+
+布局/配色/字体/图标/头像/组件/动效/Shader 的具体入口、许可与选型见 `toolbox.md`、`workflow.md`、`SOURCES.md`；使用前核对原始来源，不把“免费”当成可任意商用。

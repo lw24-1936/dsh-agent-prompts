@@ -8,7 +8,7 @@
 
 1. 读 brief：subject、audience、primary job、约束、真实内容/资产、现有 `DESIGN.md`/设计系统。
 2. 判断 surface 模式：**Persuade / Operate / Read / Experience**；同一页面可有主模式，但不要后台套营销 hero。
-3. 写 5–8 行视觉方向：关键词、排版、色彩、布局、图像、动效；说明“为什么适合这个 subject”。按 `frontend-design/brief-and-direction.md` 的 brief/方向结构填写；版式选型参考 `frontend-design/patterns.md`。
+3. 写 5–8 行视觉方向：关键词、排版、色彩、布局、图像、动效；说明“为什么适合这个 subject”。按 `frontend-design/brief-and-direction.md` 的 brief/方向结构填写；版式选型参考 `frontend-design/patterns.md`；资源工作流见 `frontend-design/workflow.md`。
 4. 需要参考图时收集 2–3 个，提取原则，不复制代码/文案/图片/标志性效果。
 
 缺 subject/audience/job 时先问或明确假设；不要直接生成通用模板。
@@ -23,7 +23,28 @@
 - **图标**：统一线性/填充、粗细、圆角；不用 emoji/Unicode 字符当图标；不用画得像真 logo 的仿制品。
 - **内容**：真实产品/场景/文案；没有就明确占位；不编客户 logo/评价/统计；不交付 lorem ipsum。
 
-## 三、四态与可访问性
+## 三、资源与工具（按任务选）
+
+先读 `frontend-design/workflow.md` 定顺序，再按任务查 `frontend-design/toolbox.md`：
+
+| 任务 | 入口 | 关键约束 |
+|---|---|---|
+| 页面布局 | `frontend-design/layout-recipes.md` + CSS Grid Generator / CSS Layout Generator | 生成器只做起点；语义结构、四视口、无溢出 |
+| 配色/渐变 | `frontend-design/color-and-type.md` + uiGradients（SexyBlue） | 先中性色；不默认紫渐变；正文 ≥4.5:1 |
+| 字体 | `frontend-design/color-and-type.md` + freefonts.space | 授权以官网为准；1–2 家族；自托管/fallback |
+| 图标/头像 | `frontend-design/asset-sources.md` + IconPark / DiceBear | 统一风格；许可；alt；固定尺寸 |
+| 组件 | `frontend-design/component-sources.md` + shadcn/ui / Magic UI / Uiverse / LeiBox | 已有组件优先；不整库装；逐个核对许可/a11y |
+| 动效/Shader | `frontend-design/motion-and-effects.md` + Anime.js / Shaders | 一个 orchestrated moment；reduced-motion；shader 有 fallback |
+| 来源/许可 | `frontend-design/SOURCES.md` | 字体/图标/头像/组件/shader 都记录 |
+
+规则：
+
+- **工具是输入，不是默认值**：先有 brief/方向，再选；不要先选 Magic UI/Shader 再硬塞内容。新页面默认按 `workflow.md` 的工具链起步（布局→颜色→字体→图标/头像→组件→动效/Shader）；不采用时说明原因。
+- 不未经确认新增依赖/字体/图标包/shader；先说明体积、许可、维护成本。
+- 纯静态/Vue 项目不为一个 React 效果引入 React；用 CSS/anime.js 复刻或放弃。
+- 第三方素材/代码的许可与来源记录到 `DESIGN.md` 或 `SOURCES.md`。
+
+## 四、四态与可访问性
 
 每个数据区域/页面必须有：
 
@@ -40,7 +61,7 @@
 - modal/drawer 有 focus trap，关闭后焦点回到触发元素
 - 动画有 reduced-motion 降级
 
-## 四、反 AI 味
+## 五、反 AI 味
 
 默认避免：
 
@@ -52,7 +73,7 @@
 
 每条都要能被 brief 证明；否则替换，而不是“稍微调一下”。详见 `frontend-design/anti-slop.md`。
 
-## 五、实现规则
+## 六、实现规则
 
 - 先复用项目已有设计系统/组件/token；没有才新建。
 - 不未经确认安装 UI 库/字体/图标包；先说明体积、许可、维护成本。
@@ -61,7 +82,7 @@
 - 浏览器默认表面（选择、caret、滚动条、focus ring、下划线、表格数字）与设计协调。
 - 页面结构/组件/状态可维护；不要为一次性效果堆不可复用代码。
 
-## 六、浏览器验收（必须）
+## 七、浏览器验收（必须）
 
 在真实浏览器看渲染结果，不只看源码：
 
@@ -82,7 +103,7 @@ node "<资源目录>/frontend-design/check-design.mjs" --root . --fail-on P1
 
 它只查紫色渐变、`transition: all`、lorem ipsum、图片缺 alt、可点击 div 等低误报项；**不判断好看**，不能替代上面的四视口浏览器验收。
 
-## 七、设计评审
+## 八、设计评审
 
 按 `frontend-design/visual-review.md`：
 
@@ -91,12 +112,14 @@ node "<资源目录>/frontend-design/check-design.mjs" --root . --fail-on P1
 - 发现分 P0–P3，写清位置/观察/影响/修复/验证
 - 先修 P0/P1；每轮重截四视口；修改 token 同步 `DESIGN.md`
 
-## 八、自检
+## 九、自检
 
 - [ ] brief/模式/视觉方向明确，不是直接套模板。
 - [ ] 排版/色彩/布局/动效有体系，无默认 AI 套路。
 - [ ] 四态、键盘、对比度、reduced-motion 覆盖。
 - [ ] 四视口真实浏览器验收，有截图/记录。
 - [ ] 无假数据/假 logo/未授权资产；占位有标注。
+- [ ] 字体/图标/头像/组件/shader 的来源与许可已记录；没有未确认依赖。
+- [ ] 动效/shaders 有 reduced-motion/静态 fallback；没有为效果牺牲性能。
 - [ ] 没有未经确认新增依赖；token/组件复用合理。
 - [ ] 设计评审发现已分级并处理/记录。

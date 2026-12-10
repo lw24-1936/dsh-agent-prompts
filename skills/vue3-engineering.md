@@ -64,7 +64,7 @@
 按症状查 `vue3/debugging.md`：不更新、重复渲染、watcher 异常、组件找不到、路由参数、Pinia 解构、异步/SSR/hydration。
 先最小复现，再沿“源状态 → computed → 模板/路由/store”定位；一次只改一处。
 
-反模式：`vue3/anti-patterns.md`；完整检查项：`vue3/core.md`、`vue3/ecosystem.md`；SFC 顺序示例：`examples/vue-sfc-order.md`。
+反模式：`vue3/anti-patterns.md`；完整检查项：`vue3/core.md`、`vue3/ecosystem.md`；SFC 顺序示例：`examples/vue-sfc-order.md`。组件/动效资源选型：`frontend-design/component-sources.md`、`frontend-design/motion-and-effects.md`、`frontend-design/asset-sources.md`。
 
 ## 九、自检
 
