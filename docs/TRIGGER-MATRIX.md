@@ -1,6 +1,6 @@
 # 技能触发矩阵
 
-> 用于检查 10 个技能是否在正确场景被加载。它不是自动化测试（DSH 不在测试里跑模型），而是**回归样例 + 人工核对表**：每次改 description/技能名/新增技能后，用这组 prompt 复核。
+> 用于检查 11 个技能是否在正确场景被加载。它不是自动化测试（DSH 不在测试里跑模型），而是**回归样例 + 人工核对表**：每次改 description/技能名/新增技能后，用这组 prompt 复核。
 
 ## 1. 判定原则
 
@@ -36,6 +36,7 @@
 | 20 | 简化这版改动，只保留必要的 | `software-engineering-process` | `engineering/simplify.md` | ablation |
 | 21 | 帮我把 README 按优秀开源项目重写 | 无专用技能 | `frontend-design` 不适用 | 文档任务，按项目约定 |
 | 22 | 这个 Java 项目用 Boot 2 还是 3？ | `alibaba-java-standards` | `spring-boot-engineering` | 读 POM，不硬绑 |
+| 23 | 新建微信小程序，接登录和支付，准备提审 | `wechat-miniprogram-engineering` | `frontend-design-craft`、`spring-boot-engineering` | 小程序流程/移动规范/隐私审核 |
 
 ## 3. 已知重叠与处理
 
@@ -46,6 +47,7 @@
 | `frontend-design-craft` vs 内置 `frontend-design` / `frontend-page-craft` | 本技能强调中文项目规范、四视口验收、反 AI 味清单、静态检查器；若用户要纯视觉方向，内置技能也可用 |
 | `software-engineering-process` vs 内置 `spec-driven-development` / `planning-and-task-breakdown` | 本技能先选流程再执行；具体 spec/任务拆分可交给内置技能 |
 | `alibaba-java-standards` vs `spring-boot-engineering` | Java 语言/SQL 红线 → alibaba；Spring 结构与测试 → spring-boot |
+| `wechat-miniprogram-engineering` vs `f2e-spec` / `vue3-engineering` | 原生小程序 WXML/WXSS/wx.* → wechat；普通 H5/Vue/React → f2e/vue3；Taro/uni-app 框架层以框架文档为主，真机/审核仍用 wechat |
 
 ## 4. 复核方法
 

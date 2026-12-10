@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 — 2026-12-10
+
+### Added
+
+- **新技能 `wechat-miniprogram-engineering`**：微信小程序开发流程、WXML/WXSS/JS/TS、页面/组件、网络/登录/支付、分包/性能、移动端设计规范、隐私/审核/发布。
+- 新增 `resources/wechat-miniprogram/`：`workflow.md`、`framework.md`、`mobile-standards.md`、`quality-and-release.md`、`anti-patterns.md`、`SOURCES.md`。
+- 官方依据覆盖开发指南、设计指南、开发者工具、性能/分包、真机调试、安全、运营规范、常见拒绝情形、登录/支付。
+- `AGENTS.snippet`、触发矩阵、README/README.en、架构文档同步第 11 个技能。
+- 测试覆盖小程序技能/资源/官方链接与 11 技能注册/打包。
+- 版本 0.10.0；扫描器/设计检查器版本同步。
+
 ## 0.9.0 — 2026-12-10
 
 ### Added

@@ -1,12 +1,12 @@
 # dsh-agent-prompts
 
-**把全栈开发规范、Spring Boot / Vue 3 工程实践、前端视觉设计与软件工程流程，做成 DeepSeek Harness 的按需技能包。**
+**把全栈开发规范、Spring Boot / Vue 3 工程实践、微信小程序、前端视觉设计与软件工程流程，做成 DeepSeek Harness 的按需技能包。**
 
 不需要每次开新会话都粘贴长提示词：模型在任务匹配时加载对应技能，长条文放在包内、按需读取，关键红线与验收命令可直接执行。
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.9.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.10.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
 [![DSH Market](https://img.shields.io/badge/DSH%20Market-listed-2EA043)](https://dsh.market/)
@@ -35,7 +35,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 - 开发/排查、单体/微服务、Java/前端混在一起，靠人记该用哪份；
 - 大量条文不可判定，真正执行时反而变成噪音。
 
-本插件把它们拆成 **10 个按场景触发的技能**，并做三件事：
+本插件把它们拆成 **11 个按场景触发的技能**，并做三件事：
 
 1. **渐进披露**：技能正文只放触发、决策表、核心规则、资源索引；长文在 `resources/`，命中哪节读哪节。
 2. **可执行化**：P0 红线 + 两个零依赖检查器 + 提交前门禁，把“注意质量”变成能跑的命令。
@@ -49,6 +49,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `spring-boot-engineering` | Spring Boot 包结构/API/事务/JPA/测试/Modulith | 业务域分包、REST/ProblemDetail、Service 事务、Testcontainers/ArchUnit、Security |
 | `f2e-spec` | 写/改/review JS/TS/React/Vue | 格式、Hooks、Vue 示例、SFC 块顺序、安全、a11y、ESLint/Prettier |
 | `vue3-engineering` | Vue 3 组件/响应式/composables/Router/Pinia/测试 | 响应式/组件模式、SFC 顺序、生态、Vitest/Playwright、调试索引、反模式 |
+| `wechat-miniprogram-engineering` | 微信小程序/WXML/WXSS/页面组件/登录支付/移动适配/提审发布 | 注册→工具→结构→页面/组件→网络/登录/支付→分包/性能→隐私/审核/发布 |
 | `frontend-design-craft` | 做/改/评审页面、落地页、后台、设计系统 | brief/视觉方向、评审 rubric、四视口浏览器验收、反 AI 味、前端资源工具箱、设计检查器 |
 | `software-engineering-process` | 新项目/新模块/大改动、排期、问“用什么流程” | 自动选择算法、流程库、DoR/DoD、证据/审查/交付纪律 |
 | `fullstack-monolith-dev` | 单体全栈开发 | Vue + TS + Vite + Pinia / Spring Boot + JDK + MyBatis-Plus + Sa-Token、四套环境、RBAC、双文档、门禁 |
@@ -56,7 +57,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `fullstack-microservice-dev` | 微服务开发 | Nacos / Gateway / OpenFeign / Sentinel / Seata、Maven 多模块、拆分/网关/事务 |
 | `fullstack-microservice-debug` | 微服务链路故障 | 注册失败、网关 404、Feign 超时、熔断、Seata、MQ 堆积 |
 
-**组合方式**：全栈技能管架构/技术栈/门禁；Java/Spring 写法交给 `alibaba-java-standards` / `spring-boot-engineering`；前端/Vue 写法交给 `f2e-spec` / `vue3-engineering`；页面视觉与设计评审交给 `frontend-design-craft`；流程选择交给 `software-engineering-process`。
+**组合方式**：全栈技能管架构/技术栈/门禁；Java/Spring 写法交给 `alibaba-java-standards` / `spring-boot-engineering`；前端/Vue 写法交给 `f2e-spec` / `vue3-engineering`；微信小程序交给 `wechat-miniprogram-engineering`（移动端设计与资源可联动 `frontend-design-craft`）；页面视觉与设计评审交给 `frontend-design-craft`；流程选择交给 `software-engineering-process`。
 
 ## 它如何工作
 
@@ -67,6 +68,7 @@ skills/<name>.md         触发条件 + 决策表 + 核心规则 + 资源索引 
         ├── resources/f2e-spec/            F2E 原文 + 工具链
         ├── resources/spring-boot/         架构/API/JPA/测试/Modulith/Security
         ├── resources/vue3/                响应式/组件/生态/调试
+        ├── resources/wechat-miniprogram/  流程/框架/WXML/WXSS/移动规范/审核发布
         ├── resources/frontend-design/     brief/评审/浏览器验收/设计检查器
         ├── resources/engineering/         证据/审查/交付/简化
         ├── resources/templates/           PROCESS/REQUIREMENTS/DESIGN/REVIEW/DELIVERY
@@ -144,6 +146,7 @@ npx dsh-agent-prompts-design --root . --fail-on P1
 用 spring-boot-engineering 设计这个模块的 API 和测试
 用 alibaba-java-standards 检查这个 Service
 用 vue3-engineering 重构这个 composable
+用 wechat-miniprogram-engineering 搭一个带登录/支付的小程序
 用 f2e-spec 审查这个 Vue 页面
 用 frontend-design-craft 评审这个落地页
 用 fullstack-microservice-dev 规范帮我搭骨架
@@ -192,10 +195,11 @@ dsh-agent-prompts:
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | 插件注册、渐进披露、配置、兼容性 |
 | [SCANNER.md](./docs/SCANNER.md) | 红线扫描器完整规则/配置/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | 设计检查器用法/规则/限制 |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 22 条触发样例与重叠处理 |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 23 条触发样例与重叠处理 |
 | [前端资源工具箱](./resources/frontend-design/toolbox.md) | 布局/配色/字体/图标/头像/组件/动效/Shader 工具与选型 |
 | [前端资源工作流](./resources/frontend-design/workflow.md) | 从 brief 到验收的资源使用顺序 |
 | [资源来源与许可](./resources/frontend-design/SOURCES.md) | 第三方资源许可清单与记录模板 |
+| [微信小程序资源](./resources/wechat-miniprogram/README.md) | 开发流程/框架/移动规范/隐私审核发布/官方来源 |
 | [REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md) | 8 个参考 Skill 的吸收映射与“未照搬”清单 |
 | [SKILL-AUTHORING.md](./docs/SKILL-AUTHORING.md) | 技能编写实践 |
 | [CHANGELOG.md](./CHANGELOG.md) | 版本变更 |

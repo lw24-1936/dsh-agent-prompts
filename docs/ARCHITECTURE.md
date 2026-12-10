@@ -46,6 +46,7 @@ resources/frontend-design/check-design.mjs
 | `spring-boot/` | 架构/API/JPA、测试/Modulith、Security、构建/本地、反模式 |
 | `vue3/` | 响应式/组件、组件模式、Router/Pinia/VueUse、调试、反模式 |
 | `frontend-design/` | brief/方向、评审、浏览器验收、反 AI 味、资源工作流/工具箱/布局/配色字体/图标头像/组件/动效 Shader、设计检查器 |
+| `wechat-miniprogram/` | 小程序开发流程/框架/WXML/WXSS/移动端规范/隐私审核发布/官方来源 |
 | `engineering/` | 证据/审查/交付/简化 |
 | `examples/` | before/after 示例 |
 | `reference/` | 历史原文（版本锁定不生效） |
@@ -61,7 +62,7 @@ dsh-agent-prompts:
 
 - `only` / `disabled` 必须是字符串数组；非法类型忽略并 warn；重复名去重；未知名 warn。
 - `only` 优先于 `disabled`。
-- 不传时注册全部 10 个技能。
+- 不传时注册全部 11 个技能。
 
 ## 6. 版本策略
 

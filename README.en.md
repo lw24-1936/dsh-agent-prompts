@@ -1,12 +1,12 @@
 # dsh-agent-prompts
 
-**On-demand DeepSeek Harness skills for full-stack development, Spring Boot / Vue 3 engineering, frontend visual design, and software-engineering process selection.**
+**On-demand DeepSeek Harness skills for full-stack development, Spring Boot / Vue 3 engineering, WeChat Mini Program, frontend visual design, and software-engineering process selection.**
 
 No more pasting long prompts into every session: the agent loads the right skill when the task matches, and long references stay in the package, read only when needed. Critical red lines and acceptance checks are executable.
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.9.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.10.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
 [![DSH Market](https://img.shields.io/badge/DSH%20Market-listed-2EA043)](https://dsh.market/)
@@ -34,6 +34,7 @@ Desktop app: **Plugin Settings → Install**, enter the GitHub URL or a local pa
 | `spring-boot-engineering` | Spring Boot structure/API/transactions/JPA/tests/Modulith | Domain modules, REST/ProblemDetail, transactions, Testcontainers/ArchUnit, Security |
 | `f2e-spec` | Writing/changing/reviewing JS/TS/React/Vue | Formatting, Hooks, Vue examples/SFC order, security, a11y |
 | `vue3-engineering` | Vue 3 components/reactivity/composables/Router/Pinia/tests | Reactivity/components, SFC order, ecosystem, Vitest/Playwright, debugging |
+| `wechat-miniprogram-engineering` | WeChat Mini Program/WXML/WXSS/pages/components/login/payment/mobile/review | Registration→tools→structure→pages/components→network/login/payment→subpackages/performance→privacy/review/release |
 | `frontend-design-craft` | Designing/changing/reviewing pages, landing pages, dashboards, design systems | Brief/visual direction, review rubric, four-viewport browser check, anti-slop, frontend toolbox, design checker |
 | `software-engineering-process` | New project/module/major change, planning, "which process?" | Automatic selection, flow library, DoR/DoD, evidence/review/delivery discipline |
 | `fullstack-monolith-dev` | Monolith full-stack development | Vue + Spring Boot stack, environments, RBAC, docs, gates |
@@ -50,6 +51,7 @@ skills/<name>.md       triggers + decision tables + core rules + resource index 
         ├── resources/f2e-spec/            F2E snapshot + toolchain
         ├── resources/spring-boot/         architecture/API/JPA/tests/Modulith/Security
         ├── resources/vue3/                reactivity/components/ecosystem/debugging
+        ├── resources/wechat-miniprogram/  workflow/framework/WXML/WXSS/mobile/review
         ├── resources/frontend-design/     brief/review/browser check/design checker
         ├── resources/engineering/         evidence/review/delivery/simplify
         ├── resources/templates/           PROCESS/REQUIREMENTS/DESIGN/REVIEW/DELIVERY
@@ -93,6 +95,7 @@ Conservative checks: purple gradients, `transition: all`, lorem ipsum, missing `
 Use software-engineering-process to choose a process for this project.
 Use spring-boot-engineering to design this module's API and tests.
 Use vue3-engineering to refactor this composable.
+Use wechat-miniprogram-engineering to build a Mini Program with login/payment.
 Use frontend-design-craft to review this landing page.
 Use fullstack-microservice-dev to scaffold a microservice project.
 ```
@@ -108,7 +111,7 @@ dsh-agent-prompts:
   disabled: [fullstack-microservice-debug]
 ```
 
-`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all ten. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all eleven. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 
 ## Version policy
 
@@ -129,10 +132,11 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Registration, progressive disclosure, config, compatibility |
 | [SCANNER.md](./docs/SCANNER.md) | Scanner rules/config/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | Design checker usage/rules/limits |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 22 trigger examples and overlap handling |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 23 trigger examples and overlap handling |
 | [Frontend toolbox](./resources/frontend-design/toolbox.md) | Layout/color/type/icon/avatar/component/motion/shader tools |
 | [Frontend workflow](./resources/frontend-design/workflow.md) | Resource order from brief to acceptance |
 | [Source & license ledger](./resources/frontend-design/SOURCES.md) | Third-party license notes and recording template |
+| [WeChat Mini Program resources](./resources/wechat-miniprogram/README.md) | Workflow/framework/mobile standards/privacy-review-release/official sources |
 | [REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md) | What was adopted from 8 reference skills |
 | [SKILL-AUTHORING.md](./docs/SKILL-AUTHORING.md) | Skill authoring practices |
 | [CHANGELOG.md](./CHANGELOG.md) | Version history |

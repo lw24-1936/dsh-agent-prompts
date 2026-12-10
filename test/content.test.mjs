@@ -15,6 +15,7 @@ const SKILL_FILES = [
   'spring-boot-engineering.md',
   'f2e-spec.md',
   'vue3-engineering.md',
+  'wechat-miniprogram-engineering.md',
   'frontend-design-craft.md',
   'software-engineering-process.md',
   'fullstack-monolith-dev.md',
@@ -49,7 +50,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.9.0');
+  assert.equal(pkg.version, '0.10.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -60,7 +61,7 @@ test('package metadata advertises the scanner and Node 20+', () => {
   assert.match(pkg.scripts.verify, /npm run check/);
 });
 
-test('all ten skills exist, are unique, and fit the catalog description cap', () => {
+test('all eleven skills exist, are unique, and fit the catalog description cap', () => {
   const names = new Set();
   for (const file of SKILL_FILES) {
     const path = join(ROOT, 'skills', file);
@@ -72,7 +73,7 @@ test('all ten skills exist, are unique, and fit the catalog description cap', ()
     assert.ok(!names.has(file), `duplicate skill file ${file}`);
     names.add(file);
   }
-  assert.equal(SKILL_FILES.length, 10);
+  assert.equal(SKILL_FILES.length, 11);
 });
 
 test('catalog descriptions are unique, version-agnostic, and under 500 chars', () => {
@@ -150,6 +151,13 @@ test('resource references in skill bodies resolve', () => {
     'frontend-design/check-design.mjs',
     'frontend-design/anti-slop.md',
     'frontend-design/patterns.md',
+    'wechat-miniprogram/README.md',
+    'wechat-miniprogram/workflow.md',
+    'wechat-miniprogram/framework.md',
+    'wechat-miniprogram/mobile-standards.md',
+    'wechat-miniprogram/quality-and-release.md',
+    'wechat-miniprogram/anti-patterns.md',
+    'wechat-miniprogram/SOURCES.md',
     'engineering/README.md',
     'engineering/evidence-and-review.md',
     'engineering/delivery.md',
@@ -158,7 +166,7 @@ test('resource references in skill bodies resolve', () => {
   ]);
   for (const file of SKILL_FILES) {
     const content = read(join('skills', file));
-    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|vue3|frontend-design|engineering)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
+    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|vue3|frontend-design|wechat-miniprogram|engineering)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
       const ref = match[1];
       assert.ok(known.has(ref), `${file} references unknown resource ${ref}`);
       assert.ok(existsSync(join(ROOT, 'resources', ref)), `${file} references missing ${ref}`);
@@ -367,6 +375,32 @@ test('frontend resource toolbox covers all requested sources', () => {
   }
 });
 
+test('WeChat mini program skill and official sources are wired', () => {
+  const skill = read('skills/wechat-miniprogram-engineering.md');
+  for (const token of ['WXML', 'WXSS', 'setData', 'wx.login', 'wx.requestPayment', '真机', '审核', '隐私', 'rpx', '安全区']) {
+    assert.ok(skill.includes(token), `wechat skill missing ${token}`);
+  }
+  const docs = [
+    'resources/wechat-miniprogram/README.md',
+    'resources/wechat-miniprogram/workflow.md',
+    'resources/wechat-miniprogram/framework.md',
+    'resources/wechat-miniprogram/mobile-standards.md',
+    'resources/wechat-miniprogram/quality-and-release.md',
+    'resources/wechat-miniprogram/SOURCES.md',
+  ].map(read).join('\n');
+  for (const url of [
+    'https://developers.weixin.qq.com/miniprogram/dev/framework/',
+    'https://developers.weixin.qq.com/miniprogram/design/',
+    'https://developers.weixin.qq.com/miniprogram/dev/devtools/devtools.html',
+    'https://developers.weixin.qq.com/miniprogram/product/',
+    'https://developers.weixin.qq.com/miniprogram/product/reject.html',
+    'https://developers.weixin.qq.com/miniprogram/dev/framework/performance/',
+    'https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/login.html',
+  ]) {
+    assert.ok(docs.includes(url), `wechat sources missing ${url}`);
+  }
+});
+
 test('Vue SFC order is mandatory in the active skills', () => {
   const vue = read('skills/vue3-engineering.md');
   assert.match(vue, /SFC 块顺序必须/);
@@ -380,8 +414,11 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.9.0 and earlier releases', () => {
+test('CHANGELOG records 0.10.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.10\.0/);
+  assert.match(changelog, /wechat-miniprogram-engineering/);
+  assert.match(changelog, /mobile-standards\.md/);
   assert.match(changelog, /## 0\.9\.0/);
   assert.match(changelog, /toolbox\.md/);
   assert.match(changelog, /SOURCES\.md/);

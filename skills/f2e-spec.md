@@ -3,6 +3,7 @@
 > 写 / 改 / review 前端代码（JS / TS / React / Vue，按项目版本）时加载。规范基线来自 [alibaba/f2e-spec](https://github.com/alibaba/f2e-spec)，本技能做了**现代化修订**（Hooks、TypeScript、Vue 3 示例、安全分级）与可执行化。
 > **版本原则**：不要求升级前端框架或工具链。Vue 3 优先展示 `<script setup>` 写法；Vue 2 项目用 Options API 的等价结构；React 用函数组件 + Hooks；ESLint/TypeScript 版本以项目为准。
 > 与后端 `alibaba-java-standards` 同一套三级管控：P0 必须改，P1 只管新代码，P2 可忽略。
+> **原生微信小程序不适用本技能**：WXML/WXSS/`wx.*` 用 `wechat-miniprogram-engineering`；Taro/uni-app 的框架层按框架文档，真机/审核仍按小程序技能。
 
 ## 一、三级管控
 

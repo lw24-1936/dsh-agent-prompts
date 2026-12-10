@@ -3,6 +3,8 @@
 > **加载场景**：写/改/review Vue 3 组件、页面、路由、Pinia、composables、测试；排查响应式/渲染/路由/状态问题；使用 VueUse/Vitest/Playwright/Vite 时。
 >
 > **版本原则**：默认 Vue 3 + `<script setup lang="ts">` + Composition API；项目明确用 Options API 时用等价写法；Vue 2 项目不强制迁移。Router/Pinia/VueUse 版本按项目 `package.json`，不凭记忆写 API。
+>
+> **原生微信小程序不适用本技能**：WXML/WXSS/`wx.*` 用 `wechat-miniprogram-engineering`；Taro/uni-app 的 Vue 框架层可用本技能，但真机/审核按小程序技能。
 
 ## 一、先确认架构与边界
 
