@@ -50,7 +50,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.10.1');
+  assert.equal(pkg.version, '0.11.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -138,6 +138,8 @@ test('resource references in skill bodies resolve', () => {
     'vue3/anti-patterns.md',
     'frontend-design/README.md',
     'frontend-design/workflow.md',
+    'frontend-design/design-intelligence.md',
+    'frontend-design/polish-and-review.md',
     'frontend-design/toolbox.md',
     'frontend-design/layout-recipes.md',
     'frontend-design/color-and-type.md',
@@ -375,6 +377,27 @@ test('frontend resource toolbox covers all requested sources', () => {
   }
 });
 
+test('frontend design method sources are wired into the workflow', () => {
+  const docs = [
+    'resources/frontend-design/design-intelligence.md',
+    'resources/frontend-design/polish-and-review.md',
+    'resources/frontend-design/SOURCES.md',
+  ].map(read).join('\n');
+  for (const url of [
+    'https://github.com/Leonxlnx/taste-skill',
+    'https://github.com/pbakaus/impeccable',
+    'https://github.com/Nutlope/hallmark',
+    'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
+    'https://interfaces.dev/magazine/skills',
+  ]) {
+    assert.ok(docs.includes(url), `design sources missing ${url}`);
+  }
+  const skill = read('skills/frontend-design-craft.md');
+  for (const token of ['design-intelligence.md', 'polish-and-review.md', 'Floor', 'fresh-context']) {
+    assert.ok(skill.includes(token), `design skill missing ${token}`);
+  }
+});
+
 test('WeChat mini program skill and official sources are wired', () => {
   const skill = read('skills/wechat-miniprogram-engineering.md');
   for (const token of ['WXML', 'WXSS', 'setData', 'wx.login', 'wx.requestPayment', '真机', '审核', '隐私', 'rpx', '安全区']) {
@@ -414,8 +437,13 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.10.1, 0.10.0 and earlier releases', () => {
+test('CHANGELOG records 0.11.0, 0.10.2, 0.10.1 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.11\.0/);
+  assert.match(changelog, /design-intelligence\.md/);
+  assert.match(changelog, /polish-and-review\.md/);
+  assert.match(changelog, /## 0\.10\.2/);
+  assert.match(changelog, /开篇介绍/);
   assert.match(changelog, /## 0\.10\.1/);
   assert.match(changelog, /微信小程序与移动端/);
   assert.match(changelog, /## 0\.10\.0/);

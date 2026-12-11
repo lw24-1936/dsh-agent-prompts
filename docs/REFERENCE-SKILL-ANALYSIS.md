@@ -1,6 +1,6 @@
 # 参考 Skill 分析与吸收映射
 
-> 本文件记录 `dsh-agent-prompts` 0.6.0 对 8 个公开 Agent Skill/仓库的学习结果；0.7.0 又补上了 Spring Security、设计反模式检查器、触发矩阵与仓库协作文档。它记录哪些优点被吸收、落在哪个文件、哪些内容**没有**照搬，不是原文合集。
+> 本文件记录 `dsh-agent-prompts` 0.6.0 对 8 个公开 Agent Skill/仓库的学习结果；0.7.0 补上 Spring Security、设计反模式检查器、触发矩阵与仓库协作文档；0.11.0 又吸收 Taste / Impeccable / Hallmark / UI UX Pro Max / Interfaces.dev 的设计方法。它记录哪些优点被吸收、落在哪个文件、哪些内容**没有**照搬，不是原文合集。
 
 ## 0. 结论先行
 
@@ -213,7 +213,27 @@
 - 具体产品/平台的强规则：抽取为通用检查项，按项目适配。
 - 自动检测脚本：本插件不引入浏览器自动化依赖；要求使用项目已有工具/人工截图，避免新增运行时。
 
-## 9. 共同模式 → 本插件架构
+## 9. 0.11.0 新增设计方法来源
+
+这 5 个来源的共同点：**不把“生成页面”当终点**，而是把设计方向、系统、评审、打磨、浏览器证据连成闭环。
+
+| 来源 | 吸收的核心方法 | 落点 |
+|---|---|---|
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill)（MIT） | 艺术方向；一个设计系统；一屏一 section；真实内容/资产；首屏 hero + 1–2 个 moment；安静微交互；浏览器 checker/finish gate | `resources/frontend-design/design-intelligence.md`、`polish-and-review.md`、`workflow.md` |
+| [Impeccable](https://github.com/pbakaus/impeccable)（Apache-2.0） | 设计操作词（shape/init/document/critique/audit/polish 等）；PRODUCT.md/DESIGN.md；P0–P3；窄目标评审；a11y/性能/主题/响应式 audit | `skills/frontend-design-craft.md`、`polish-and-review.md`、`templates/DESIGN.md` |
+| [Hallmark](https://github.com/Nutlope/hallmark)（MIT） | Floor/Reflex/Finish 三级门禁；反 AI 味具体 tell；真实照片/许可；fresh-context reviewer；redesign/audit 分离 | `polish-and-review.md`、`anti-slop.md`、`visual-review.md` |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（MIT） | 产品类型 → pattern/style/palette/type/effects/anti-patterns；设计系统 MASTER + 页面覆盖；组件索引/token/lint；交付前 checklist | `design-intelligence.md`、`templates/DESIGN.md`、`workflow.md` |
+| [Interfaces.dev Skills](https://interfaces.dev/magazine/skills) | `/better-ui` 细节（同心圆角/光学对齐/阴影/图标/触屏 hover）；`/interface-review` 变更范围评审；`/viewport-audit` 全路由×宽度；`/better-design-system` 结构/命名/props/tokens/index/lint | `polish-and-review.md`、`browser-check.md`、`visual-review.md` |
+
+### 没有照搬
+
+- UI UX Pro Max 的 194 条产品规则/80 风格/194 色板/74 字体配对/25 图表/22 栈的完整数据：只抽决策矩阵，不复制 CSV。
+- Hallmark 的 50 套主题/每套主题的图片与文案：只吸收“主题是材料不是结构”和门禁，不复制主题。
+- Impeccable 的 24 个命令实现/62 条 slop 规则全文：只吸收动作词与评审顺序，不复制规则文本。
+- Interfaces.dev 的订阅文章/完整 SKILL.md/代码：只吸收公开页可见的流程与检查维度。
+- Taste 的 checker/资产/长文：只吸收方向与 finish gate 的顺序。
+
+## 10. 共同模式 → 本插件架构
 
 | 模式 | 本插件做法 |
 |---|---|
@@ -226,7 +246,7 @@
 | AGENTS 兜底 | `resources/AGENTS.snippet.md` 把高频加载与门禁常驻 |
 | 不 gaming | 不删断言/不跳测试/不弱化门禁/不伪造截图；见 `engineering/delivery.md` |
 
-## 10. 许可与归属
+## 11. 许可与归属
 
 | 来源 | 许可 | 使用方式 |
 |---|---|---|
@@ -238,5 +258,8 @@
 | Anthropic frontend-design | 见其 LICENSE.txt | 学习总结，不复制原文 |
 | Taste Skill | MIT | 学习总结，不复制 gate/资产 |
 | Impeccable | Apache-2.0 | 学习总结，不复制代码/脚本 |
+| Hallmark | MIT | 学习总结，不复制主题/资产 |
+| UI UX Pro Max | MIT | 学习总结，不复制数据集 |
+| Interfaces.dev Skills | 站点文章/部分技能需订阅 | 仅吸收公开流程与检查维度，不复制内容 |
 
 完整归属与第三方声明见仓库根 `NOTICE.md`。如权利人认为某处使用不当，请开 issue，我们会调整或移除。

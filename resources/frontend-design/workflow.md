@@ -18,6 +18,13 @@ surface 模式：Persuade / Operate / Read / Experience
 
 没有 subject/audience/job 时先问或写假设；不要直接套模板。
 
+## 1.5 设计系统（先于布局）
+
+- 用 `frontend-design/design-intelligence.md`：产品类型 → pattern/style/palette/type/effects/anti-patterns。
+- 写 `PRODUCT.md`（用户/任务/约束/反目标）与 `DESIGN.md`（token/组件/页面覆盖/门禁）。
+- 一个设计系统贯穿全页；不要每个 section 换风格。页面覆盖只写偏离 MASTER。
+- 设计系统要 agent-first：组件索引、语义 token、命名/props、硬编码值 lint。
+
 ## 2. 布局
 
 - 先画区块与主次，再用 [CSS Grid Generator](https://cssgrid-generator.netlify.app/) 或 [CSS Layout Generator](https://layout.bradwoods.io/customize) 试 Grid/Flex。
@@ -63,11 +70,13 @@ surface 模式：Persuade / Operate / Read / Experience
 - 不给表单/表格/长文加 shader；不自动播放高成本效果；测低端设备/电量。
 - 详细：`frontend-design/motion-and-effects.md`。
 
-## 8. 验收与记录
+## 8. 评审、验收与记录
 
-- 四视口真实浏览器截图；键盘、focus、四态、对比度、reduced-motion。
+- 先评审再验收：变更范围用 `/interface-review` 思路只审 introduced/regressed；全路由用 `/viewport-audit` 思路覆盖所有路由 × 关键宽度。
+- 四视口真实浏览器截图；键盘、focus、四态、对比度、reduced-motion；多路由项目加主流程/表单/列表/空态/错误态。
 - 性能：首屏 JS/字体/图片/shader；无 CLS/长任务；低端设备可用。
 - 许可：字体/图标/头像/组件/shader 来源记录到 `DESIGN.md` 或 `SOURCES.md`。
+- Finish gate：Floor 必过；Reflex 反模式确认；fresh-context reviewer 复核。详见 `frontend-design/polish-and-review.md`。
 - 运行设计反模式检查（可选门禁）：
 
 ```bash
@@ -84,3 +93,6 @@ node "<资源目录>/frontend-design/check-design.mjs" --root . --fail-on P1
 - 字体/图标/头像/组件未确认许可就提交。
 - 每段 fade-up、滚动劫持、shader 承载关键内容。
 - 只做成功态；空态/错误态/加载态缺失。
+- 每个标题上都有 eyebrow/大写小标签；标题里一个彩色词；整页空框/只有照片；hero 没占住首屏。
+- 每页末尾都放邮件订阅；表单显示“谢谢”但实际没发送。
+- 评审只扫一眼/自己给自己放行；把旧问题混进本次变更评审。

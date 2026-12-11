@@ -8,7 +8,7 @@
 - 写、改或 review Java/SQL 前，先加载技能 `alibaba-java-standards`，按其「P0 红线」执行；条文按需读 `alibaba-java/01a…09`。Spring Boot 结构/API/事务/JPA/测试同时加载 `spring-boot-engineering`，按需读 `spring-boot/`。
 - 写、改或 review 前端（JS/TS/React/Vue，框架版本按项目）前，先加载技能 `f2e-spec`；Vue 3 组件/响应式/Router/Pinia/测试同时加载 `vue3-engineering`，按需读 `vue3/`。Vue SFC 块顺序必须 `template → script setup → style scoped`；违规由 `F2E_SFC_ORDER` 扫描提示。
 - 做/改微信小程序、WXML/WXSS、页面/组件、登录/支付、移动端适配或提审发布前，加载 `wechat-miniprogram-engineering`；不要把小程序的 DOM/Vue 写法混用，按 `wechat-miniprogram/` 的流程/框架/移动规范/审核清单执行，真机 iOS+Android 验证。
-- 做/改/评审页面、落地页、后台或设计系统前，加载 `frontend-design-craft`；UI 改动按四视口、四态、键盘/对比度/reduced-motion 验收。
+- 做/改/评审页面、落地页、后台或设计系统前，加载 `frontend-design-craft`；先按 `frontend-design/design-intelligence.md` 定产品/设计系统，再用 `frontend-design/polish-and-review.md` 做变更范围评审、视口审计与 Floor/Reflex/Finish 收尾；UI 改动按四视口、四态、键盘/对比度/reduced-motion 验收。
 - 前端项目按 `frontend-design/workflow.md` 的顺序选资源：布局（CSS Grid/Layout Generator）→ 颜色（uiGradients/SexyBlue）→ 字体（freefonts.space）→ 图标/头像（IconPark/DiceBear）→ 组件（shadcn/Magic UI/Uiverse/LeiBox）→ 动效/Shader（Anime.js/Shaders）；来源与许可见 `frontend-design/SOURCES.md`，不确认不装依赖。
 - 开始新项目/新模块/大改动前，先加载 `software-engineering-process`，由它按项目约束自动选择开发流程；不要先问用户选 Scrum 还是瀑布。
 - 技术版本以项目 `pom.xml` / `build.gradle` / `package.json` / 父 POM / BOM 为准；不要求升级，没有版本信息时先问用户。

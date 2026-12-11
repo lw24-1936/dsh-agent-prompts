@@ -17,6 +17,11 @@
 | [CSS Grid Generator](https://cssgrid-generator.netlify.app/) | Grid 布局生成 | 工具；生成 CSS | 替换语义结构；移动端重排；检查溢出 |
 | [CSS Layout Generator](https://layout.bradwoods.io/customize) | Grid/Flex 布局生成 | 工具；生成 CSS/HTML | 不保留占位 div；DOM 顺序/响应式 |
 | [uiGradients / SexyBlue](https://uigradients.com/#SexyBlue) | 渐变/配色灵感 | 许可以站点为准 | 不默认紫渐变；对比度；渐变不用于正文/表单 |
+| [Taste Skill](https://github.com/Leonxlnx/taste-skill) | 艺术方向/参考图/浏览器检查 | MIT | 吸收方法与检查顺序，不复制其资产/文案 |
+| [Impeccable](https://github.com/pbakaus/impeccable) | 设计操作词/评审/audit | Apache-2.0 | 使用动作词表；不复制其规则全文 |
+| [Hallmark](https://github.com/Nutlope/hallmark) | 反 AI 味/Finish gate/主题方法 | MIT | 吸收 Floor/Reflex/Finish 与检查项；不照搬 50 套主题 |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 产品类型→设计系统决策 | MIT | 本插件用压缩决策矩阵；不复制其 CSV/大数据集 |
+| [Interfaces.dev Skills](https://interfaces.dev/magazine/skills) | 变更评审/视口审计/设计系统/UI 打磨 | 站点文章/部分技能需订阅；公开页仅作参考 | 不复制订阅内容/代码；只吸收流程与检查维度 |
 
 ## 记录模板
 

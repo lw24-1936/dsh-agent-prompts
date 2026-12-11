@@ -28,7 +28,7 @@
 
 ## 5. 参考 Skill 的学习来源
 
-以下公开仓库为 0.6.0 起的学习与设计参考；本仓库吸收其方法并用自己的话重写，没有复制其大段正文、代码、脚本或资产。逐项映射见 [docs/REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md)。
+以下公开仓库为 0.6.0 起、0.11.0 扩充的学习与设计参考；本仓库吸收其方法并用自己的话重写，没有复制其大段正文、代码、脚本、数据集或资产。逐项映射见 [docs/REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md)。
 
 | 来源 | 许可 | 本仓库使用方式 |
 |---|---|---|
@@ -40,6 +40,9 @@
 | [anthropics/skills — frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) | 见其 `LICENSE.txt` | 视觉方向/排版/文案原则的学习总结 |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | MIT | 反 AI 味与浏览器验收的学习总结 |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | 设计模式/评审 rubric/craft floor 的学习总结 |
+| [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | Floor/Reflex/Finish 门禁与反 AI 味 tell 的学习总结 |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | 产品类型→设计系统决策框架的学习总结 |
+| [interfaces.dev/magazine/skills](https://interfaces.dev/magazine/skills) | 站点文章/部分技能需订阅 | 变更评审/视口审计/设计系统/UI 打磨流程的学习总结 |
 
 如权利人认为某处使用不当，请开 issue，我们会调整或移除。
 

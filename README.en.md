@@ -1,12 +1,10 @@
 # dsh-agent-prompts
 
-**On-demand DeepSeek Harness skills for full-stack development, Spring Boot / Vue 3 engineering, WeChat Mini Program, frontend visual design, and software-engineering process selection.**
-
-No more pasting long prompts into every session: the agent loads the right skill when the task matches, and long references stay in the package, read only when needed. Critical red lines and acceptance checks are executable.
+**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: eleven skills cover full-stack monolith/microservice development and debugging, Alibaba Java/F2E standards, Spring Boot, Vue 3, WeChat Mini Program and mobile, frontend visual design and resource selection, and automatic software-engineering process selection. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/package.json — no hard pins, no forced upgrades.**
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.10.1-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.11.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
 [![DSH Market](https://img.shields.io/badge/DSH%20Market-listed-2EA043)](https://dsh.market/)
@@ -35,7 +33,7 @@ Desktop app: **Plugin Settings → Install**, enter the GitHub URL or a local pa
 | `f2e-spec` | Writing/changing/reviewing JS/TS/React/Vue | Formatting, Hooks, Vue examples/SFC order, security, a11y |
 | `vue3-engineering` | Vue 3 components/reactivity/composables/Router/Pinia/tests | Reactivity/components, SFC order, ecosystem, Vitest/Playwright, debugging |
 | `wechat-miniprogram-engineering` | WeChat Mini Program/WXML/WXSS/pages/components/login/payment/mobile/review | Registration→tools→structure→pages/components→network/login/payment→subpackages/performance→privacy/review/release |
-| `frontend-design-craft` | Designing/changing/reviewing pages, landing pages, dashboards, design systems | Brief/visual direction, review rubric, four-viewport browser check, anti-slop, frontend toolbox, design checker |
+| `frontend-design-craft` | Designing/changing/reviewing pages, landing pages, dashboards, design systems | Brief/visual direction, design intelligence, review/finish, four-viewport browser check, anti-slop, frontend toolbox, design checker |
 | `software-engineering-process` | New project/module/major change, planning, "which process?" | Automatic selection, flow library, DoR/DoD, evidence/review/delivery discipline |
 | `fullstack-monolith-dev` | Monolith full-stack development | Vue + Spring Boot stack, environments, RBAC, docs, gates |
 | `fullstack-monolith-debug` | Monolith failures | 500/401/403/404, data inconsistency, slow queries, middleware |
@@ -153,6 +151,8 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | Design checker usage/rules/limits |
 | [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 23 trigger examples and overlap handling |
 | [Frontend toolbox](./resources/frontend-design/toolbox.md) | Layout/color/type/icon/avatar/component/motion/shader tools |
+| [Design intelligence](./resources/frontend-design/design-intelligence.md) | Product type → design system/style/palette/type/anti-patterns |
+| [Review & finish](./resources/frontend-design/polish-and-review.md) | Change-scoped review/viewport audit/Floor-Reflex-Finish/fresh-context |
 | [Frontend workflow](./resources/frontend-design/workflow.md) | Resource order from brief to acceptance |
 | [Source & license ledger](./resources/frontend-design/SOURCES.md) | Third-party license notes and recording template |
 | [WeChat Mini Program resources](./resources/wechat-miniprogram/README.md) | Workflow/framework/mobile standards/privacy-review-release/official sources |

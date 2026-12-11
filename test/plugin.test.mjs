@@ -109,6 +109,8 @@ test('standards skills expose progressive-disclosure resources', () => {
     'vue3/anti-patterns.md',
     'frontend-design/README.md',
     'frontend-design/workflow.md',
+    'frontend-design/design-intelligence.md',
+    'frontend-design/polish-and-review.md',
     'frontend-design/toolbox.md',
     'frontend-design/layout-recipes.md',
     'frontend-design/color-and-type.md',

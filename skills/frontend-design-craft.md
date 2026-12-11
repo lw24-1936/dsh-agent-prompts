@@ -10,8 +10,9 @@
 
 1. 读 brief：subject、audience、primary job、约束、真实内容/资产、现有 `DESIGN.md`/设计系统。
 2. 判断 surface 模式：**Persuade / Operate / Read / Experience**；同一页面可有主模式，但不要后台套营销 hero。
-3. 写 5–8 行视觉方向：关键词、排版、色彩、布局、图像、动效；说明“为什么适合这个 subject”。按 `frontend-design/brief-and-direction.md` 的 brief/方向结构填写；版式选型参考 `frontend-design/patterns.md`；资源工作流见 `frontend-design/workflow.md`。
-4. 需要参考图时收集 2–3 个，提取原则，不复制代码/文案/图片/标志性效果。
+3. 先产出产品/设计系统方向：产品类型 → pattern/style/palette/type/effects/anti-patterns；写 `PRODUCT.md`/`DESIGN.md`，用 `frontend-design/design-intelligence.md` 的矩阵，不要直接套模板。
+4. 写 5–8 行视觉方向：关键词、排版、色彩、布局、图像、动效；说明“为什么适合这个 subject”。按 `frontend-design/brief-and-direction.md` 的 brief/方向结构填写；版式选型参考 `frontend-design/patterns.md`；资源工作流见 `frontend-design/workflow.md`。
+5. 需要参考图时收集 2–3 个，提取原则，不复制代码/文案/图片/标志性效果。
 
 缺 subject/audience/job 时先问或明确假设；不要直接生成通用模板。
 
@@ -31,6 +32,8 @@
 
 | 任务 | 入口 | 关键约束 |
 |---|---|---|
+| 产品/设计系统 | `frontend-design/design-intelligence.md` | 产品类型→pattern/style/palette/type/effects；PRODUCT/DESIGN；MASTER+页面覆盖 |
+| 评审/打磨/Finish | `frontend-design/polish-and-review.md` | Floor/Reflex/Finish；变更范围评审；所有路由×宽度；fresh-context reviewer |
 | 页面布局 | `frontend-design/layout-recipes.md` + CSS Grid Generator / CSS Layout Generator | 生成器只做起点；语义结构、四视口、无溢出 |
 | 配色/渐变 | `frontend-design/color-and-type.md` + uiGradients（SexyBlue） | 先中性色；不默认紫渐变；正文 ≥4.5:1 |
 | 字体 | `frontend-design/color-and-type.md` + freefonts.space | 授权以官网为准；1–2 家族；自托管/fallback |
@@ -107,16 +110,22 @@ node "<资源目录>/frontend-design/check-design.mjs" --root . --fail-on P1
 
 ## 八、设计评审
 
-按 `frontend-design/visual-review.md`：
+按 `frontend-design/visual-review.md` 与 `frontend-design/polish-and-review.md`：
 
+- 先界定范围：本次变更（interface-review）还是全屏/全路由（viewport-audit）；只报 introduced/regressed。
 - 先 brief 覆盖/第一眼/层级，再排版/色彩/布局/动效/状态/可访问性/响应式/内容诚实/独特性
 - 认知负荷 8 项 + Nielsen 10 启发式（0–4）
-- 发现分 P0–P3，写清位置/观察/影响/修复/验证
+- 发现分 P0–P3，写清位置/观察/影响/修复/验证；Floor 必过，Reflex 越过要写理由
 - 先修 P0/P1；每轮重截四视口；修改 token 同步 `DESIGN.md`
+- 最后交给未参与实现的新鲜上下文 reviewer 复核
 
 ## 九、自检
 
 - [ ] brief/模式/视觉方向明确，不是直接套模板。
+- [ ] 产品类型→设计系统方向（pattern/style/palette/type/effects）有依据；PRODUCT/DESIGN 已记录。
+- [ ] 设计系统单一事实源；页面覆盖只写偏离；组件索引/语义 token 可复用。
+- [ ] 变更范围评审只列 introduced/regressed；所有路由×关键宽度有截图/记录。
+- [ ] Floor 全过；Reflex 反模式确认；fresh-context reviewer 已复核。
 - [ ] 排版/色彩/布局/动效有体系，无默认 AI 套路。
 - [ ] 四态、键盘、对比度、reduced-motion 覆盖。
 - [ ] 四视口真实浏览器验收，有截图/记录。

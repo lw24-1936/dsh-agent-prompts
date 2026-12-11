@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.11.0 — 2026-12-11
+
+### Added
+
+- 新增 `resources/frontend-design/design-intelligence.md`：产品类型→pattern/style/palette/type/effects/anti-patterns；PRODUCT/DESIGN；设计系统 MASTER + 页面覆盖；组件索引/token/lint。
+- 新增 `resources/frontend-design/polish-and-review.md`：Taste 艺术方向、Hallmark Floor/Reflex/Finish、Impeccable 设计操作词、Interfaces.dev 变更范围评审/视口审计/UI 细节、fresh-context reviewer。
+- `frontend-design-craft`、workflow、visual-review、browser-check、anti-slop、DESIGN 模板、AGENTS 片段接入新流程。
+- 吸收 5 个来源：Taste、Impeccable、Hallmark、UI UX Pro Max、Interfaces.dev Skills；来源/许可/未照搬项记录在 `docs/REFERENCE-SKILL-ANALYSIS.md`、`NOTICE.md`、`SOURCES.md`。
+- 版本 0.11.0；扫描器/设计检查器版本同步。
+
+## 0.10.2 — 2026-12-10
+
+### Changed
+
+- 重写 README / README.en 开篇介绍：用一段话说明 11 技能范围、渐进披露、可执行/可核对门禁、版本跟随项目不硬绑。
+- 版本 0.10.2（仅介绍文案更新，技能与工具逻辑不变）。
+
 ## 0.10.1 — 2026-12-10
 
 ### Changed

@@ -7,6 +7,8 @@
 | 文件 | 内容 | 何时读 |
 |---|---|---|
 | `workflow.md` | 前端项目资源工作流：布局→颜色→字体→图标/头像→组件→动效/Shader→验收 | 开始一个前端项目/改版 |
+| `design-intelligence.md` | 产品类型→pattern/style/palette/type/effects/anti-patterns；PRODUCT/DESIGN；MASTER+页面覆盖 | 定设计系统/方向 |
+| `polish-and-review.md` | Taste/Hallmark/Impeccable/Interfaces.dev 的评审、打磨、Finish Gate | 评审/收尾/变更范围审查 |
 | `toolbox.md` | 布局/配色/字体/图标/头像/组件/动效/Shader 工具索引与选型 | 选资源/工具时 |
 | `layout-recipes.md` | Grid/Flex 布局生成器用法、页面骨架、响应式与反模式 | 布局/调整结构 |
 | `color-and-type.md` | 配色 token、渐变、对比度、字体授权/加载/排版 | 定视觉/字体 |
