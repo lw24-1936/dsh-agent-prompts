@@ -29,7 +29,8 @@ surface 模式：Persuade / Operate / Read / Experience
 
 - 先画区块与主次，再用 [CSS Grid Generator](https://cssgrid-generator.netlify.app/) 或 [CSS Layout Generator](https://layout.bradwoods.io/customize) 试 Grid/Flex。
 - 把生成 CSS 改成语义结构 + token；移动端重新排，不靠 `transform: scale`。
-- 检查 1440/1024/768/390、长文本、空数据、超多数据。
+- 检查 1280×800（hero 完整）、1440/1024/820/768/390/320、长文本、空数据、超多数据。
+- 容器有 max-width；宽屏增长 gutter，不增长 measure/列数。
 - 详细：`frontend-design/layout-recipes.md`。
 
 ## 3. 颜色
@@ -70,13 +71,21 @@ surface 模式：Persuade / Operate / Read / Experience
 - 不给表单/表格/长文加 shader；不自动播放高成本效果；测低端设备/电量。
 - 详细：`frontend-design/motion-and-effects.md`。
 
+## 7.5 状态工作台与压力测试
+
+- 复杂组件用临时 `state-machine` 页：loading/empty/error/success/disabled/permission/offline/长文本/大量数据，每个状态用 mock data + switcher 摆出来；用完删除。
+- `break` 思路：320 宽、200% zoom、超长词、空数组/1000 条、RTL、键盘、触屏、慢网；找溢出/遮挡/丢焦点/丢滚动。
+- 2–3 个真正不同的变体（不是换颜色）可并排评审；选一个并记录理由。
+- 按设计稿还原时先量 grid/type/color/spacing，写保真契约；实现后并排截图。
+
 ## 8. 评审、验收与记录
 
 - 先评审再验收：变更范围用 `/interface-review` 思路只审 introduced/regressed；全路由用 `/viewport-audit` 思路覆盖所有路由 × 关键宽度。
-- 四视口真实浏览器截图；键盘、focus、四态、对比度、reduced-motion；多路由项目加主流程/表单/列表/空态/错误态。
+- 视口：1280×800（hero 完整）、1440×900、1024×768、820×1180、768×1024、390×844、320（无横向滚动）；多路由项目每路由×关键宽度。
+- 键盘、focus、八态、对比度、reduced-motion；多路由项目加主流程/表单/列表/空态/错误态。
 - 性能：首屏 JS/字体/图片/shader；无 CLS/长任务；低端设备可用。
 - 许可：字体/图标/头像/组件/shader 来源记录到 `DESIGN.md` 或 `SOURCES.md`。
-- Finish gate：Floor 必过；Reflex 反模式确认；fresh-context reviewer 复核。详见 `frontend-design/polish-and-review.md`。
+- Finish gate：Floor 16 条必过；Reflex 反模式确认；fresh-context reviewer 复核；`GATE: PASS/OPEN/DONE` 记录。详见 `frontend-design/polish-and-review.md`。
 - 运行设计反模式检查（可选门禁）：
 
 ```bash
@@ -92,7 +101,8 @@ node "<资源目录>/frontend-design/check-design.mjs" --root . --fail-on P1
 - 5 种字体/多套图标；颜色散落 hex；渐变文字当标题。
 - 字体/图标/头像/组件未确认许可就提交。
 - 每段 fade-up、滚动劫持、shader 承载关键内容。
-- 只做成功态；空态/错误态/加载态缺失。
+- `transition: all`、动画 width/height/top/left、focus ring 淡入、hover 依赖触屏。
+- 只做成功态；空态/错误态/加载态缺失；复杂组件没摆过全状态。
 - 每个标题上都有 eyebrow/大写小标签；标题里一个彩色词；整页空框/只有照片；hero 没占住首屏。
-- 每页末尾都放邮件订阅；表单显示“谢谢”但实际没发送。
+- 每页末尾都放邮件订阅；表单显示“谢谢”但实际没发送；用 stock 图冒充客户/产品。
 - 评审只扫一眼/自己给自己放行；把旧问题混进本次变更评审。

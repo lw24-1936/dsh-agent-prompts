@@ -4,7 +4,7 @@
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.11.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.12.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
 [![DSH Market](https://img.shields.io/badge/DSH%20Market-listed-2EA043)](https://dsh.market/)
@@ -153,6 +153,7 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [Frontend toolbox](./resources/frontend-design/toolbox.md) | Layout/color/type/icon/avatar/component/motion/shader tools |
 | [Design intelligence](./resources/frontend-design/design-intelligence.md) | Product type → design system/style/palette/type/anti-patterns |
 | [Review & finish](./resources/frontend-design/polish-and-review.md) | Change-scoped review/viewport audit/Floor-Reflex-Finish/fresh-context |
+| [Design skill calibration](./docs/DESIGN-SKILL-CALIBRATION.md) | Source-by-source comparison, gaps, over-generalizations, deliberate exclusions |
 | [Frontend workflow](./resources/frontend-design/workflow.md) | Resource order from brief to acceptance |
 | [Source & license ledger](./resources/frontend-design/SOURCES.md) | Third-party license notes and recording template |
 | [WeChat Mini Program resources](./resources/wechat-miniprogram/README.md) | Workflow/framework/mobile standards/privacy-review-release/official sources |

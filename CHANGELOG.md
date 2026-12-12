@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.12.0 — 2026-12-12
+
+### Changed
+
+- **重新拉取并逐文件校准** 5 个设计来源：Taste 2.5.1、Impeccable 4.13.8、Hallmark 2.0.0、UI UX Pro Max、Interfaces.dev 19 个公开 skill。
+- 新增 `docs/DESIGN-SKILL-CALIBRATION.md`：拉取结果、逐源比对、准确/过度概括/缺失/不照搬清单。
+- 重写 `design-intelligence.md`：补 10 优先级、三旋钮、RTL、栈检测、DTCG/CSS token、MASTER+页面覆盖、agent-first 设计系统、精确数据口径。
+- 重写 `polish-and-review.md`：补 Taste house rules/gate、Hallmark 16 条 Floor/Reflex/Finish/6 轴/fresh-context、Impeccable 24 命令/craft floor/audit 5 维/refinement vs redesign、Interfaces 19-skill 路由/state-machine/break/variant/better-interface/build-design/setup-design-system。
+- 更新 `frontend-design-craft`、workflow、visual-review、browser-check、anti-slop、DESIGN 模板、AGENTS 片段与 README/README.en。
+- 修正 UI UX Pro Max 数据口径（80 可检索风格、194 产品/色板、74 字体、141 UX、20 动效、25 图表、23 栈）与 Hallmark 51 主题 md、Impeccable 44 references。
+- 版本 0.12.0；扫描器/设计检查器版本同步。
+
 ## 0.11.0 — 2026-12-11
 
 ### Added

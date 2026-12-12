@@ -18,13 +18,14 @@
 
 ## 二、视觉质量底线
 
-- **排版**：1–2 个字体家族；明确 type scale；正文行宽 65–75ch；标题不溢出；不要系统字体当 display，不要标题单词换色/全大写小标签/无意义 eyebrow/编号。
-- **色彩**：先中性色再强调色；正文对比度 ≥4.5:1，大字 ≥3:1；彩色表面次级文字从色相/前景推导；暗色模式单独验证；不要默认紫/淡紫渐变。
-- **布局**：一个屏幕一个主任务；左右边缘对齐；组内紧、组间松；卡片不是默认容器，禁止嵌套卡片；营销页首屏只放 hero。
+- **排版**：1–2 个字体家族（最多 3 个，且第三个只做 outlier）；正文 ≥16px、行高 1.5–1.65、行宽 65–75ch；display ≤6rem、tracking ≥-0.04em；标题不溢出；不要系统字体当 display，不要标题单词换色/全大写小标签/无意义 eyebrow/编号。
+- **色彩**：颜色只走 token；先中性色再强调色；正文对比度 ≥4.5:1，大字/图标/ring ≥3:1；彩色表面次级文字从色相/前景推导，不用灰；暗色模式单独验证；不要纯黑/纯白裸色（token 内除外）、不要默认紫/淡紫渐变。
+- **布局**：一屏一个主任务/一个 section；hero 独占首屏，1280×800 内 headline/lede/primary action 全可见；左右边缘对齐；组内紧、组间松；卡片不是默认容器，禁止嵌套卡片；容器有 max-width（约 1360–1520）居中，宽屏增长 gutter 不是 measure。
+- **内容预算**：hero 只有 headline（≤7 词/50 字符）+ 一句（≤12 词）+ actions；一屏约 ≤80 words；全页 6–9 sections、≤450 words；不要 hero + 三卡 + CTA + footer 的默认骨架。
 - **材质**：边框/阴影/圆角统一 token；阴影有偏移+柔化；不要零偏移彩色光晕、硬偏移阴影、玻璃拟态当默认。
-- **动效**：一个 orchestrated moment，不是每段 fade-up；只动 transform/opacity；尊重 `prefers-reduced-motion`；不做滚动劫持/随机闪烁。
+- **动效**：一个 orchestrated moment，不是每段 fade-up；只动 transform/opacity；禁 `transition: all`、禁动画 width/height/top/left；尊重 `prefers-reduced-motion`；不做滚动劫持/随机闪烁；focus 环即时出现。
 - **图标**：统一线性/填充、粗细、圆角；不用 emoji/Unicode 字符当图标；不用画得像真 logo 的仿制品。
-- **内容**：真实产品/场景/文案；没有就明确占位；不编客户 logo/评价/统计；不交付 lorem ipsum。
+- **内容**：真实产品/场景/文案；没有就明确占位；不编客户 logo/评价/统计；不交付 lorem ipsum；表单没接后端不能显示“已发送”。
 
 ## 三、资源与工具（按任务选）
 
@@ -34,7 +35,8 @@
 |---|---|---|
 | 产品/设计系统 | `frontend-design/design-intelligence.md` | 产品类型→pattern/style/palette/type/effects；PRODUCT/DESIGN；MASTER+页面覆盖 |
 | 评审/打磨/Finish | `frontend-design/polish-and-review.md` | Floor/Reflex/Finish；变更范围评审；所有路由×宽度；fresh-context reviewer |
-| 页面布局 | `frontend-design/layout-recipes.md` + CSS Grid Generator / CSS Layout Generator | 生成器只做起点；语义结构、四视口、无溢出 |
+| 状态工作台/压力测试 | `frontend-design/polish-and-review.md` | 一个组件所有状态；320/200%/长文本/空/错/RTL；变体/设计稿还原 |
+| 页面布局 | `frontend-design/layout-recipes.md` + CSS Grid Generator / CSS Layout Generator | 生成器只做起点；语义结构、多视口、无溢出 |
 | 配色/渐变 | `frontend-design/color-and-type.md` + uiGradients（SexyBlue） | 先中性色；不默认紫渐变；正文 ≥4.5:1 |
 | 字体 | `frontend-design/color-and-type.md` + freefonts.space | 授权以官网为准；1–2 家族；自托管/fallback |
 | 图标/头像 | `frontend-design/asset-sources.md` + IconPark / DiceBear | 统一风格；许可；alt；固定尺寸 |
@@ -57,6 +59,8 @@
 - empty：为什么空 + 下一步
 - error：发生了什么 + 恢复动作，不泄露内部细节
 - 边界：超长文本、空数组、大量数据、权限不足、网络慢/断网
+- 组件/控件：hover/focus/active/disabled/loading/error/success/empty 八态；复杂组件用临时 state-machine 页把每个状态和 mock data 摆出来
+- 压力测试：320 宽、200% zoom、超长词/长列表/空数据/RTL/键盘/触屏，找溢出/遮挡/丢焦点/丢滚动
 
 可访问性：
 
@@ -91,11 +95,11 @@
 
 在真实浏览器看渲染结果，不只看源码：
 
-- 四个视口截图：1440×900、1024×768、768×1024、390×844
+- 视口：1280×800（hero 完整）、1440×900、1024×768、820×1180、768×1024、390×844、320（无横向滚动）；多路由项目每路由×关键宽度
 - 控制台无 error；无 404/CORS；无框架 warning
-- 键盘走主流程；focus 可见；modal 可 Esc
-- 四态实际可见；对比度抽查；reduced-motion 生效
-- 图片/字体/异步加载完成后再截图；UI 改动有改前/改后
+- 键盘走主流程；focus 可见；modal 可 Esc；触屏 hover 只做增强
+- 四态实际可见；对比度抽查；reduced-motion 生效；脚本关闭/字体加载失败时内容仍可见
+- 图片/字体/异步加载完成后再截图；UI 改动有改前/改后；多路由保存标注截图
 - 记录“已检查/未检查/无法验证”，不把“看起来不错”写成全部通过
 
 详见 `frontend-design/browser-check.md`。
@@ -106,31 +110,31 @@
 node "<资源目录>/frontend-design/check-design.mjs" --root . --fail-on P1
 ```
 
-它只查紫色渐变、`transition: all`、lorem ipsum、图片缺 alt、可点击 div 等低误报项；**不判断好看**，不能替代上面的四视口浏览器验收。
+它只查紫色渐变、`transition: all`、lorem ipsum、图片缺 alt、可点击 div 等低误报项；**不判断好看**，不能替代上面的多视口浏览器验收。
 
 ## 八、设计评审
 
 按 `frontend-design/visual-review.md` 与 `frontend-design/polish-and-review.md`：
 
-- 先界定范围：本次变更（interface-review）还是全屏/全路由（viewport-audit）；只报 introduced/regressed。
-- 先 brief 覆盖/第一眼/层级，再排版/色彩/布局/动效/状态/可访问性/响应式/内容诚实/独特性
-- 认知负荷 8 项 + Nielsen 10 启发式（0–4）
-- 发现分 P0–P3，写清位置/观察/影响/修复/验证；Floor 必过，Reflex 越过要写理由
-- 先修 P0/P1；每轮重截四视口；修改 token 同步 `DESIGN.md`
-- 最后交给未参与实现的新鲜上下文 reviewer 复核
+- 先界定范围：refinement/redesign + 本次变更（interface-review）还是全屏/全路由（viewport-audit）；只报 introduced/regressed。
+- 先给设计特异性 verdict（authored vs category-interchangeable），再 brief 覆盖/第一眼/层级/排版/色彩/布局/动效/状态/可访问性/响应式/内容诚实。
+- 认知负荷 8 项 + Nielsen 10 启发式（0–4，可 n/a）+ 5 维 audit（a11y/性能/主题/响应式/实现完整性）；给健康分而不是只说“好看/不好看”。
+- 发现分 P0–P3，写清位置/观察/影响/修复/验证；Floor 必过，Reflex 越过要写理由。
+- 先修 P0/P1；每轮重截关键视口；修改 token 同步 `DESIGN.md`。
+- 最后交给未参与实现的新鲜上下文 reviewer 复核（hero + finish 两阶段更佳）。
 
 ## 九、自检
 
 - [ ] brief/模式/视觉方向明确，不是直接套模板。
 - [ ] 产品类型→设计系统方向（pattern/style/palette/type/effects）有依据；PRODUCT/DESIGN 已记录。
 - [ ] 设计系统单一事实源；页面覆盖只写偏离；组件索引/语义 token 可复用。
+- [ ] 1280×800 hero 完整；320–1920 无横向滚动；一屏 ≤80 words、6–9 sections。
 - [ ] 变更范围评审只列 introduced/regressed；所有路由×关键宽度有截图/记录。
-- [ ] Floor 全过；Reflex 反模式确认；fresh-context reviewer 已复核。
+- [ ] Floor 16 条全过；Reflex 反模式确认；fresh-context reviewer 已复核。
+- [ ] 复杂组件用 state-machine 摆全状态；320/200%/长文本/空/错/RTL 压力测试。
 - [ ] 排版/色彩/布局/动效有体系，无默认 AI 套路。
-- [ ] 四态、键盘、对比度、reduced-motion 覆盖。
-- [ ] 四视口真实浏览器验收，有截图/记录。
-- [ ] 无假数据/假 logo/未授权资产；占位有标注。
+- [ ] 四态、八态、键盘、对比度、reduced-motion 覆盖。
+- [ ] 无假数据/假 logo/假发送/未授权资产；占位有标注。
 - [ ] 字体/图标/头像/组件/shader 的来源与许可已记录；没有未确认依赖。
 - [ ] 动效/shaders 有 reduced-motion/静态 fallback；没有为效果牺牲性能。
-- [ ] 没有未经确认新增依赖；token/组件复用合理。
 - [ ] 设计评审发现已分级并处理/记录。

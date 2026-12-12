@@ -73,4 +73,4 @@ const observer = onScroll({
 - [ ] reduced-motion 生效；无 JS 时内容仍可见。
 - [ ] shader 有静态 fallback；无 WebGPU 不白屏；性能可接受。
 - [ ] 组件/效果许可确认；没有未确认依赖。
-- [ ] 四视口 + 低端设备/真实浏览器验收。
+- [ ] 多视口 + 低端设备/真实浏览器验收。

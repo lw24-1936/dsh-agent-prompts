@@ -50,7 +50,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.11.0');
+  assert.equal(pkg.version, '0.12.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -393,8 +393,15 @@ test('frontend design method sources are wired into the workflow', () => {
     assert.ok(docs.includes(url), `design sources missing ${url}`);
   }
   const skill = read('skills/frontend-design-craft.md');
-  for (const token of ['design-intelligence.md', 'polish-and-review.md', 'Floor', 'fresh-context']) {
+  for (const token of ['design-intelligence.md', 'polish-and-review.md', 'Floor', 'fresh-context', 'state-machine', '80 words']) {
     assert.ok(skill.includes(token), `design skill missing ${token}`);
+  }
+});
+
+test('design skill calibration records the fresh pull and corrected counts', () => {
+  const doc = read('docs/DESIGN-SKILL-CALIBRATION.md');
+  for (const token of ['2.5.1', '4.13.8', '2.0.0', '80 可检索', '23 栈', '16 条 Floor', 'state-machine', '51 个主题']) {
+    assert.ok(doc.includes(token), `calibration missing ${token}`);
   }
 });
 
@@ -437,8 +444,11 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.11.0, 0.10.2, 0.10.1 and earlier releases', () => {
+test('CHANGELOG records 0.12.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.12\.0/);
+  assert.match(changelog, /DESIGN-SKILL-CALIBRATION\.md/);
+  assert.match(changelog, /16 条 Floor/);
   assert.match(changelog, /## 0\.11\.0/);
   assert.match(changelog, /design-intelligence\.md/);
   assert.match(changelog, /polish-and-review\.md/);

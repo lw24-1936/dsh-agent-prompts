@@ -48,10 +48,12 @@
 
 - brief / surface 模式：
 - 产品类型 / 主 pattern：
+- 材料：真实内容/资产 / 缺失/占位 / 假设事实：
 - 设计系统：MASTER 路径 / 页面覆盖路径：
 - 风格关键词 / 参考图（只提原则）：
 - tokens：bg/surface/text/muted/border/accent/danger、spacing/radius/shadow：
-- 组件索引 / 复用规则：
+- 排版：家族/scale/正文 measure/行高/display 上限/tracking：
+- 组件索引 / 复用规则 / lint 规则：
 - anti-patterns（3–5 条）：
 - 布局：Grid/Flex 结构、生成器/参考：
 - 配色：中性色/强调色/渐变来源（如 uiGradients）、对比度：
@@ -60,6 +62,7 @@
 - 组件：项目已有 / shadcn / Magic UI / Uiverse / LeiBox 参考：
 - 动效/Shader：Anime.js / Shaders / CSS，主 moment、fallback：
 - 评审：变更范围/全路由、P0–P3、Floor/Reflex/Finish、fresh-context reviewer：
+- 评分：认知负荷 __/8；Nielsen __/40（或 /适用 max）；audit __/20：
 - 未授权/不采用资源及原因：
 
 > 详细工具与许可见 `resources/frontend-design/workflow.md`、`design-intelligence.md`、`polish-and-review.md`、`toolbox.md`、`SOURCES.md`。

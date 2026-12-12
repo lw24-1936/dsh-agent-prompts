@@ -1,6 +1,6 @@
 # 参考 Skill 分析与吸收映射
 
-> 本文件记录 `dsh-agent-prompts` 0.6.0 对 8 个公开 Agent Skill/仓库的学习结果；0.7.0 补上 Spring Security、设计反模式检查器、触发矩阵与仓库协作文档；0.11.0 又吸收 Taste / Impeccable / Hallmark / UI UX Pro Max / Interfaces.dev 的设计方法。它记录哪些优点被吸收、落在哪个文件、哪些内容**没有**照搬，不是原文合集。
+> 本文件记录 `dsh-agent-prompts` 0.6.0 对 8 个公开 Agent Skill/仓库的学习结果；0.7.0 补上 Spring Security、设计反模式检查器、触发矩阵与仓库协作文档；0.11.0 吸收 Taste / Impeccable / Hallmark / UI UX Pro Max / Interfaces.dev 的设计方法；0.12.0 按重新拉取的仓库逐文件校准。它记录哪些优点被吸收、落在哪个文件、哪些内容**没有**照搬，不是原文合集。逐项比对见 [DESIGN-SKILL-CALIBRATION.md](./DESIGN-SKILL-CALIBRATION.md)。
 
 ## 0. 结论先行
 
@@ -203,7 +203,7 @@
 | craft floor：对比度、深度、间距、字体、动效、状态、浏览器表面、文案、brief 覆盖 | `visual-review.md`、`browser-check.md` |
 | 反模式：卡片网格、hero metric、eyebrow、编号、渐变文字、玻璃拟态、侧边条、硬阴影、emoji 图标、系统 display 字体 | `anti-slop.md` |
 | 认知负荷 8 项 + Nielsen 10 启发式 + P0–P3 | `visual-review.md` |
-| 真实浏览器截图/四视口验证；批量看渲染再改 | `browser-check.md` |
+| 真实浏览器截图/多视口验证；批量看渲染再改 | `browser-check.md` |
 | 不在设计任务中顺手修无关 drift；记录而不是扩大范围 | `visual-review.md` 的“评审后” |
 | foundations：404、图标、social preview、legal、CI、tokens、reduced-motion 等 | `patterns.md` 的“设计系统/交付”与 `browser-check.md` |
 
@@ -221,15 +221,15 @@
 |---|---|---|
 | [Taste Skill](https://github.com/Leonxlnx/taste-skill)（MIT） | 艺术方向；一个设计系统；一屏一 section；真实内容/资产；首屏 hero + 1–2 个 moment；安静微交互；浏览器 checker/finish gate | `resources/frontend-design/design-intelligence.md`、`polish-and-review.md`、`workflow.md` |
 | [Impeccable](https://github.com/pbakaus/impeccable)（Apache-2.0） | 设计操作词（shape/init/document/critique/audit/polish 等）；PRODUCT.md/DESIGN.md；P0–P3；窄目标评审；a11y/性能/主题/响应式 audit | `skills/frontend-design-craft.md`、`polish-and-review.md`、`templates/DESIGN.md` |
-| [Hallmark](https://github.com/Nutlope/hallmark)（MIT） | Floor/Reflex/Finish 三级门禁；反 AI 味具体 tell；真实照片/许可；fresh-context reviewer；redesign/audit 分离 | `polish-and-review.md`、`anti-slop.md`、`visual-review.md` |
-| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（MIT） | 产品类型 → pattern/style/palette/type/effects/anti-patterns；设计系统 MASTER + 页面覆盖；组件索引/token/lint；交付前 checklist | `design-intelligence.md`、`templates/DESIGN.md`、`workflow.md` |
+| [Hallmark](https://github.com/Nutlope/hallmark)（MIT） | Floor/Reflex/Finish 三级门禁；16 条 Floor；反 AI 味具体 tell；真实照片/许可；fresh-context reviewer；redesign/audit 分离 | `polish-and-review.md`、`anti-slop.md`、`visual-review.md` |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)（MIT） | 产品类型 → pattern/style/palette/type/effects/anti-patterns；10 优先级；设计系统 MASTER + 页面覆盖；token/索引/lint；交付前 checklist | `design-intelligence.md`、`templates/DESIGN.md`、`workflow.md` |
 | [Interfaces.dev Skills](https://interfaces.dev/magazine/skills) | `/better-ui` 细节（同心圆角/光学对齐/阴影/图标/触屏 hover）；`/interface-review` 变更范围评审；`/viewport-audit` 全路由×宽度；`/better-design-system` 结构/命名/props/tokens/index/lint | `polish-and-review.md`、`browser-check.md`、`visual-review.md` |
 
 ### 没有照搬
 
-- UI UX Pro Max 的 194 条产品规则/80 风格/194 色板/74 字体配对/25 图表/22 栈的完整数据：只抽决策矩阵，不复制 CSV。
-- Hallmark 的 50 套主题/每套主题的图片与文案：只吸收“主题是材料不是结构”和门禁，不复制主题。
-- Impeccable 的 24 个命令实现/62 条 slop 规则全文：只吸收动作词与评审顺序，不复制规则文本。
+- UI UX Pro Max 的 80 可检索风格/194 产品与色板/74 字体配对/141 UX 指南/20 动效/25 图表/23 栈的完整数据：只抽决策矩阵，不复制 CSV。
+- Hallmark 的 51 个主题 md/照片/脚本：只吸收“主题是材料不是结构”和门禁，不复制主题。
+- Impeccable 的 24 个命令实现/44 个 references 全文：只吸收动作词、craft floor 与评分结构，不复制规则文本。
 - Interfaces.dev 的订阅文章/完整 SKILL.md/代码：只吸收公开页可见的流程与检查维度。
 - Taste 的 checker/资产/长文：只吸收方向与 finish gate 的顺序。
 

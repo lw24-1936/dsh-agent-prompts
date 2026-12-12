@@ -4,7 +4,7 @@
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.11.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.12.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
 [![DSH Market](https://img.shields.io/badge/DSH%20Market-listed-2EA043)](https://dsh.market/)
@@ -48,7 +48,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `f2e-spec` | 写/改/review JS/TS/React/Vue | 格式、Hooks、Vue 示例、SFC 块顺序、安全、a11y、ESLint/Prettier |
 | `vue3-engineering` | Vue 3 组件/响应式/composables/Router/Pinia/测试 | 响应式/组件模式、SFC 顺序、生态、Vitest/Playwright、调试索引、反模式 |
 | `wechat-miniprogram-engineering` | 微信小程序/WXML/WXSS/页面组件/登录支付/移动适配/提审发布 | 注册→工具→结构→页面/组件→网络/登录/支付→分包/性能→隐私/审核/发布 |
-| `frontend-design-craft` | 做/改/评审页面、落地页、后台、设计系统 | brief/视觉方向、设计智能、评审/Finish、四视口浏览器验收、反 AI 味、前端资源工具箱、设计检查器 |
+| `frontend-design-craft` | 做/改/评审页面、落地页、后台、设计系统 | brief/视觉方向、设计智能、评审/Finish、多视口浏览器验收、反 AI 味、前端资源工具箱、设计检查器 |
 | `software-engineering-process` | 新项目/新模块/大改动、排期、问“用什么流程” | 自动选择算法、流程库、DoR/DoD、证据/审查/交付纪律 |
 | `fullstack-monolith-dev` | 单体全栈开发 | Vue + TS + Vite + Pinia / Spring Boot + JDK + MyBatis-Plus + Sa-Token、四套环境、RBAC、双文档、门禁 |
 | `fullstack-monolith-debug` | 单体故障 | 500/401/403/404、数据不一致、慢查询、中间件 |
@@ -148,7 +148,7 @@ npx dsh-agent-prompts-scan --profile java --changed-only --root .
 node "<资源目录>/frontend-design/check-design.mjs" --root . --fail-on P1
 ```
 
-只查低误报项：紫色渐变、`transition: all`、lorem ipsum、图片缺 alt、可点击 div、`outline: none`、`z-index: 9999`。**不判断好看**，不能替代四视口浏览器验收；规则与限制见 [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md)。
+只查低误报项：紫色渐变、`transition: all`、lorem ipsum、图片缺 alt、可点击 div、`outline: none`、`z-index: 9999`。**不判断好看**，不能替代多视口浏览器验收；规则与限制见 [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md)。
 
 安装到 devDependencies 后也可用 bin：
 
@@ -216,6 +216,7 @@ dsh-agent-prompts:
 | [前端资源工具箱](./resources/frontend-design/toolbox.md) | 布局/配色/字体/图标/头像/组件/动效/Shader 工具与选型 |
 | [设计智能](./resources/frontend-design/design-intelligence.md) | 产品类型→设计系统/风格/色板/字体/反模式 |
 | [评审与 Finish](./resources/frontend-design/polish-and-review.md) | 变更范围评审/视口审计/Floor-Reflex-Finish/fresh-context |
+| [设计 Skill 比对](./docs/DESIGN-SKILL-CALIBRATION.md) | 5 个来源逐文件比对、缺失/过度概括/不照搬清单 |
 | [前端资源工作流](./resources/frontend-design/workflow.md) | 从 brief 到验收的资源使用顺序 |
 | [资源来源与许可](./resources/frontend-design/SOURCES.md) | 第三方资源许可清单与记录模板 |
 | [微信小程序资源](./resources/wechat-miniprogram/README.md) | 开发流程/框架/移动规范/隐私审核发布/官方来源 |

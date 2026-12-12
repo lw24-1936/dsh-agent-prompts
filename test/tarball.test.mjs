@@ -51,7 +51,7 @@ test('packed tarball installs and exposes eleven skills plus scanner', { timeout
 
     const installed = join(installDir, 'node_modules', 'dsh-agent-prompts');
     const pkg = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '0.11.0');
+    assert.equal(pkg.version, '0.12.0');
     assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
     assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
     for (const file of [
@@ -95,6 +95,7 @@ test('packed tarball installs and exposes eleven skills plus scanner', { timeout
       'CONTRIBUTING.md',
       'SECURITY.md',
       'docs/ARCHITECTURE.md',
+      'docs/DESIGN-SKILL-CALIBRATION.md',
       'docs/DESIGN-CHECK.md',
       'docs/TRIGGER-MATRIX.md',
       'README.md',
