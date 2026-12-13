@@ -20,7 +20,7 @@ function runNpm(args, cwd) {
   return spawnSync(NPM, args, options);
 }
 
-test('packed tarball installs and exposes eleven skills plus scanner', { timeout: 120000 }, async () => {
+test('packed tarball installs and exposes twelve skills plus scanner', { timeout: 120000 }, async () => {
   const npmVersion = runNpm(['--version'], ROOT);
   if (npmVersion.status !== 0) {
     test.skip('npm not available');
@@ -51,13 +51,14 @@ test('packed tarball installs and exposes eleven skills plus scanner', { timeout
 
     const installed = join(installDir, 'node_modules', 'dsh-agent-prompts');
     const pkg = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '0.12.0');
+    assert.equal(pkg.version, '0.13.0');
     assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
     assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
     for (const file of [
       'lib/index.js',
       'skills/alibaba-java-standards.md',
       'skills/spring-boot-engineering.md',
+      'skills/python-engineering.md',
       'skills/vue3-engineering.md',
       'skills/frontend-design-craft.md',
       'skills/wechat-miniprogram-engineering.md',
@@ -78,6 +79,14 @@ test('packed tarball installs and exposes eleven skills plus scanner', { timeout
       'resources/frontend-design/polish-and-review.md',
       'resources/frontend-design/toolbox.md',
       'resources/frontend-design/SOURCES.md',
+      'resources/python/README.md',
+      'resources/python/project-layout.md',
+      'resources/python/typing-and-style.md',
+      'resources/python/testing-and-quality.md',
+      'resources/python/web-cli-data.md',
+      'resources/python/security-and-ops.md',
+      'resources/python/anti-patterns.md',
+      'resources/python/SOURCES.md',
       'resources/wechat-miniprogram/README.md',
       'resources/wechat-miniprogram/workflow.md',
       'resources/wechat-miniprogram/framework.md',
@@ -112,7 +121,7 @@ test('packed tarball installs and exposes eleven skills plus scanner', { timeout
     const mod = await import(moduleUrl);
     assert.equal(mod.name, 'dsh-agent-prompts');
     assert.deepEqual(mod.inject, ['skills']);
-    assert.equal(mod.SKILLS.length, 11);
+    assert.equal(mod.SKILLS.length, 12);
     assert.deepEqual(mod.SKILLS.map((skill) => skill.name).sort(), [
       'alibaba-java-standards',
       'f2e-spec',
@@ -121,6 +130,7 @@ test('packed tarball installs and exposes eleven skills plus scanner', { timeout
       'fullstack-microservice-dev',
       'fullstack-monolith-debug',
       'fullstack-monolith-dev',
+      'python-engineering',
       'software-engineering-process',
       'spring-boot-engineering',
       'vue3-engineering',

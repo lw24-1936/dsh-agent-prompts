@@ -1,10 +1,10 @@
 # dsh-agent-prompts
 
-**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：11 个技能覆盖全栈单体/微服务开发与排障、阿里 Java/F2E 规约、Spring Boot、Vue 3、微信小程序与移动端、前端视觉设计与资源选型，以及软件工程流程自动选择。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/package.json，不硬绑、不强制升级。**
+**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：12 个技能覆盖全栈单体/微服务开发与排障、阿里 Java/F2E 规约、Spring Boot、Python 工程、Vue 3、微信小程序与移动端、前端视觉设计与资源选型，以及软件工程流程自动选择。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json，不硬绑、不强制升级。**
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.12.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.13.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
 [![DSH Market](https://img.shields.io/badge/DSH%20Market-listed-2EA043)](https://dsh.market/)
@@ -33,7 +33,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 - 开发/排查、单体/微服务、Java/前端混在一起，靠人记该用哪份；
 - 大量条文不可判定，真正执行时反而变成噪音。
 
-本插件把它们拆成 **11 个按场景触发的技能**，并做三件事：
+本插件把它们拆成 **12 个按场景触发的技能**，并做三件事：
 
 1. **渐进披露**：技能正文只放触发、决策表、核心规则、资源索引；长文在 `resources/`，命中哪节读哪节。
 2. **可执行化**：P0 红线 + 两个零依赖检查器 + 提交前门禁，把“注意质量”变成能跑的命令。
@@ -45,6 +45,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 |---|---|---|
 | `alibaba-java-standards` | 写/改/review Java 或 SQL | P0 红线、三级管控、章节路由、API 速查 |
 | `spring-boot-engineering` | Spring Boot 包结构/API/事务/JPA/测试/Modulith | 业务域分包、REST/ProblemDetail、Service 事务、Testcontainers/ArchUnit、Security |
+| `python-engineering` | Python 项目/包结构/类型/测试/CLI/Web/数据/打包/安全 | pyproject/src、Ruff/mypy、pytest、asyncio、FastAPI/Django 条件化、P0 安全红线 |
 | `f2e-spec` | 写/改/review JS/TS/React/Vue | 格式、Hooks、Vue 示例、SFC 块顺序、安全、a11y、ESLint/Prettier |
 | `vue3-engineering` | Vue 3 组件/响应式/composables/Router/Pinia/测试 | 响应式/组件模式、SFC 顺序、生态、Vitest/Playwright、调试索引、反模式 |
 | `wechat-miniprogram-engineering` | 微信小程序/WXML/WXSS/页面组件/登录支付/移动适配/提审发布 | 注册→工具→结构→页面/组件→网络/登录/支付→分包/性能→隐私/审核/发布 |
@@ -55,7 +56,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `fullstack-microservice-dev` | 微服务开发 | Nacos / Gateway / OpenFeign / Sentinel / Seata、Maven 多模块、拆分/网关/事务 |
 | `fullstack-microservice-debug` | 微服务链路故障 | 注册失败、网关 404、Feign 超时、熔断、Seata、MQ 堆积 |
 
-**组合方式**：全栈技能管架构/技术栈/门禁；Java/Spring 写法交给 `alibaba-java-standards` / `spring-boot-engineering`；前端/Vue 写法交给 `f2e-spec` / `vue3-engineering`；微信小程序交给 `wechat-miniprogram-engineering`（移动端设计与资源可联动 `frontend-design-craft`）；页面视觉与设计评审交给 `frontend-design-craft`；流程选择交给 `software-engineering-process`。
+**组合方式**：全栈技能管架构/技术栈/门禁；Java/Spring 写法交给 `alibaba-java-standards` / `spring-boot-engineering`；Python 工程交给 `python-engineering`；前端/Vue 写法交给 `f2e-spec` / `vue3-engineering`；微信小程序交给 `wechat-miniprogram-engineering`（移动端设计与资源可联动 `frontend-design-craft`）；页面视觉与设计评审交给 `frontend-design-craft`；流程选择交给 `software-engineering-process`。
 
 ## 它如何工作
 
@@ -65,6 +66,7 @@ skills/<name>.md         触发条件 + 决策表 + 核心规则 + 资源索引 
         ├── resources/alibaba-java/        Java 手册拆分章节
         ├── resources/f2e-spec/            F2E 原文 + 工具链
         ├── resources/spring-boot/         架构/API/JPA/测试/Modulith/Security
+        ├── resources/python/              pyproject/类型/测试/CLI/Web/数据/安全
         ├── resources/vue3/                响应式/组件/生态/调试
         ├── resources/wechat-miniprogram/  流程/框架/WXML/WXSS/移动规范/审核发布
         ├── resources/frontend-design/     brief/评审/浏览器验收/设计检查器
@@ -161,6 +163,7 @@ npx dsh-agent-prompts-design --root . --fail-on P1
 ```text
 用 software-engineering-process 判断这个项目该用什么流程
 用 spring-boot-engineering 设计这个模块的 API 和测试
+用 python-engineering 重构这个包的配置和测试
 用 alibaba-java-standards 检查这个 Service
 用 vue3-engineering 重构这个 composable
 用 wechat-miniprogram-engineering 搭一个带登录/支付的小程序
@@ -212,7 +215,7 @@ dsh-agent-prompts:
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | 插件注册、渐进披露、配置、兼容性 |
 | [SCANNER.md](./docs/SCANNER.md) | 红线扫描器完整规则/配置/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | 设计检查器用法/规则/限制 |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 23 条触发样例与重叠处理 |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 24 条触发样例与重叠处理 |
 | [前端资源工具箱](./resources/frontend-design/toolbox.md) | 布局/配色/字体/图标/头像/组件/动效/Shader 工具与选型 |
 | [设计智能](./resources/frontend-design/design-intelligence.md) | 产品类型→设计系统/风格/色板/字体/反模式 |
 | [评审与 Finish](./resources/frontend-design/polish-and-review.md) | 变更范围评审/视口审计/Floor-Reflex-Finish/fresh-context |
@@ -220,6 +223,7 @@ dsh-agent-prompts:
 | [前端资源工作流](./resources/frontend-design/workflow.md) | 从 brief 到验收的资源使用顺序 |
 | [资源来源与许可](./resources/frontend-design/SOURCES.md) | 第三方资源许可清单与记录模板 |
 | [微信小程序资源](./resources/wechat-miniprogram/README.md) | 开发流程/框架/移动规范/隐私审核发布/官方来源 |
+| [Python 工程资源](./resources/python/README.md) | 项目结构/类型/测试/CLI/Web/数据/安全/官方来源 |
 | [REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md) | 8 个参考 Skill 的吸收映射与“未照搬”清单 |
 | [SKILL-AUTHORING.md](./docs/SKILL-AUTHORING.md) | 技能编写实践 |
 | [CHANGELOG.md](./CHANGELOG.md) | 版本变更 |

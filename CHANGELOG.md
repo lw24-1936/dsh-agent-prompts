@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0 — 2026-12-13
+
+### Added
+
+- **新技能 `python-engineering`**：Python 项目结构、pyproject/依赖/打包、Ruff/mypy/typing、pytest、异常/日志、asyncio/并发、CLI/Web/数据任务、安全/CI/发布。
+- 新增 `resources/python/`：`project-layout.md`、`typing-and-style.md`、`testing-and-quality.md`、`web-cli-data.md`、`security-and-ops.md`、`anti-patterns.md`、`SOURCES.md`。
+- 版本按 `requires-python`/锁文件条件化；P0 红线覆盖 eval/exec、不可信 pickle/yaml.load、shell=True、verify=False、硬编码密钥、裸 except pass。
+- README/README.en、AGENTS、AGENTS.snippet、ARCHITECTURE、TRIGGER-MATRIX、测试同步第 12 个技能。
+- 版本 0.13.0；扫描器/设计检查器版本同步。
+
 ## 0.12.0 — 2026-12-12
 
 ### Changed

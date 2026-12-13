@@ -1,10 +1,10 @@
 # dsh-agent-prompts
 
-**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: eleven skills cover full-stack monolith/microservice development and debugging, Alibaba Java/F2E standards, Spring Boot, Vue 3, WeChat Mini Program and mobile, frontend visual design and resource selection, and automatic software-engineering process selection. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/package.json — no hard pins, no forced upgrades.**
+**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: twelve skills cover full-stack monolith/microservice development and debugging, Alibaba Java/F2E standards, Spring Boot, Python engineering, Vue 3, WeChat Mini Program and mobile, frontend visual design and resource selection, and automatic software-engineering process selection. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/pyproject/package.json — no hard pins, no forced upgrades.**
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.12.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.13.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
 [![DSH Market](https://img.shields.io/badge/DSH%20Market-listed-2EA043)](https://dsh.market/)
@@ -30,6 +30,7 @@ Desktop app: **Plugin Settings → Install**, enter the GitHub URL or a local pa
 |---|---|---|
 | `alibaba-java-standards` | Writing/changing/reviewing Java or SQL | P0 red lines, three-tier enforcement, chapter routing |
 | `spring-boot-engineering` | Spring Boot structure/API/transactions/JPA/tests/Modulith | Domain modules, REST/ProblemDetail, transactions, Testcontainers/ArchUnit, Security |
+| `python-engineering` | Python project/packaging/types/testing/CLI/Web/data/security | pyproject/src, Ruff/mypy, pytest, asyncio, FastAPI/Django conditional, P0 security |
 | `f2e-spec` | Writing/changing/reviewing JS/TS/React/Vue | Formatting, Hooks, Vue examples/SFC order, security, a11y |
 | `vue3-engineering` | Vue 3 components/reactivity/composables/Router/Pinia/tests | Reactivity/components, SFC order, ecosystem, Vitest/Playwright, debugging |
 | `wechat-miniprogram-engineering` | WeChat Mini Program/WXML/WXSS/pages/components/login/payment/mobile/review | Registration→tools→structure→pages/components→network/login/payment→subpackages/performance→privacy/review/release |
@@ -48,6 +49,7 @@ skills/<name>.md       triggers + decision tables + core rules + resource index 
         ├── resources/alibaba-java/        split Java manual chapters
         ├── resources/f2e-spec/            F2E snapshot + toolchain
         ├── resources/spring-boot/         architecture/API/JPA/tests/Modulith/Security
+        ├── resources/python/              pyproject/types/tests/CLI/Web/data/security
         ├── resources/vue3/                reactivity/components/ecosystem/debugging
         ├── resources/wechat-miniprogram/  workflow/framework/WXML/WXSS/mobile/review
         ├── resources/frontend-design/     brief/review/browser check/design checker
@@ -111,6 +113,7 @@ Conservative checks: purple gradients, `transition: all`, lorem ipsum, missing `
 ```text
 Use software-engineering-process to choose a process for this project.
 Use spring-boot-engineering to design this module's API and tests.
+Use python-engineering to refactor this package's config and tests.
 Use vue3-engineering to refactor this composable.
 Use wechat-miniprogram-engineering to build a Mini Program with login/payment.
 Use frontend-design-craft to review this landing page.
@@ -128,7 +131,7 @@ dsh-agent-prompts:
   disabled: [fullstack-microservice-debug]
 ```
 
-`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all eleven. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all twelve. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 
 ## Version policy
 
@@ -149,7 +152,7 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Registration, progressive disclosure, config, compatibility |
 | [SCANNER.md](./docs/SCANNER.md) | Scanner rules/config/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | Design checker usage/rules/limits |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 23 trigger examples and overlap handling |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 24 trigger examples and overlap handling |
 | [Frontend toolbox](./resources/frontend-design/toolbox.md) | Layout/color/type/icon/avatar/component/motion/shader tools |
 | [Design intelligence](./resources/frontend-design/design-intelligence.md) | Product type → design system/style/palette/type/anti-patterns |
 | [Review & finish](./resources/frontend-design/polish-and-review.md) | Change-scoped review/viewport audit/Floor-Reflex-Finish/fresh-context |
@@ -157,6 +160,7 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [Frontend workflow](./resources/frontend-design/workflow.md) | Resource order from brief to acceptance |
 | [Source & license ledger](./resources/frontend-design/SOURCES.md) | Third-party license notes and recording template |
 | [WeChat Mini Program resources](./resources/wechat-miniprogram/README.md) | Workflow/framework/mobile standards/privacy-review-release/official sources |
+| [Python engineering resources](./resources/python/README.md) | Project layout/types/tests/CLI/Web/data/security/official sources |
 | [REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md) | What was adopted from 8 reference skills |
 | [SKILL-AUTHORING.md](./docs/SKILL-AUTHORING.md) | Skill authoring practices |
 | [CHANGELOG.md](./CHANGELOG.md) | Version history |
