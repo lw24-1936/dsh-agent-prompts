@@ -51,7 +51,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.13.0');
+  assert.equal(pkg.version, '0.13.1');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -60,6 +60,13 @@ test('package metadata advertises the scanner and Node 20+', () => {
   assert.ok(pkg.files.includes('resources'));
   assert.ok(pkg.files.includes('skills'));
   assert.match(pkg.scripts.verify, /npm run check/);
+});
+
+test('README carries the dsh-plugin.org listing badge', () => {
+  for (const file of ['README.md', 'README.en.md']) {
+    const text = read(file);
+    assert.ok(text.includes('[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)'), `${file} missing dsh-plugin listing badge`);
+  }
 });
 
 test('all twelve skills exist, are unique, and fit the catalog description cap', () => {
@@ -478,8 +485,10 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.13.0 and earlier releases', () => {
+test('CHANGELOG records 0.13.1, 0.13.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.13\.1/);
+  assert.match(changelog, /dsh-plugin\.org/);
   assert.match(changelog, /## 0\.13\.0/);
   assert.match(changelog, /python-engineering/);
   assert.match(changelog, /resources\/python/);

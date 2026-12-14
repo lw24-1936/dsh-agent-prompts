@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.1 — 2026-12-14
+
+### Added
+
+- README / README.en 加入 **dsh-plugin.org 收录徽章**：`[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)`。
+- 测试校验两个 README 都带收录声明。
+- 版本 0.13.1（文档/徽章更新；技能逻辑不变）。
+
 ## 0.13.0 — 2026-12-13
 
 ### Added
