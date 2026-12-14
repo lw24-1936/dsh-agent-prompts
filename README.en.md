@@ -4,7 +4,8 @@
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.13.1-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.13.2-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
@@ -14,16 +15,19 @@
 ## Quick start
 
 ```bash
-# DSH web profile
+# DSH web profile (npm, recommended)
+dsh plugin --profile web add dsh-agent-prompts
+
+# GitHub fallback
 dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
 
 # Local development
 dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 ```
 
-Desktop app: **Plugin Settings → Install**, enter the GitHub URL or a local path. Refresh the page; the skills appear in the skill catalog.
+Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (npm) or a GitHub URL/local path. Refresh the page; the skills appear in the skill catalog.
 
-> The npm package is not published yet. DSH Plugin Hub's in-app catalog only shows npm-installable packages; use the GitHub install until then. See [FAQ](#faq).
+> Published on npm: https://www.npmjs.com/package/dsh-agent-prompts . DSH Plugin Hub's in-app catalog will list it after its index refreshes.
 
 ## Skills
 
@@ -190,7 +194,29 @@ No dependencies; Node.js >= 20. Adding a skill requires updating `lib/index.js`,
 <details>
 <summary><b>Why can't I find it in DSH Plugin Hub's in-app marketplace?</b></summary>
 
-That catalog only shows npm-installable packages, and this package is not published to npm yet. DSH Market lists `lw24-1936/dsh-agent-prompts`; installs use GitHub until npm is available. See [PUBLISH.md](./PUBLISH.md).
+`dsh-agent-prompts` is published on npm, but the DSH Plugin Hub / DSH Market index may not have refreshed yet. Install directly with:
+
+```bash
+dsh plugin --profile web add dsh-agent-prompts
+```
+
+Use GitHub as a fallback while the index catches up. See [PUBLISH.md](./PUBLISH.md).
+</details>
+
+<details>
+<summary><b>How do I install the npm package?</b></summary>
+
+```bash
+# DSH plugin
+dsh plugin --profile web add dsh-agent-prompts
+
+# Project dev dependency (scanners only)
+npm install -D dsh-agent-prompts
+npx dsh-agent-prompts-scan --profile java --changed-only --root .
+npx dsh-agent-prompts-design --root . --fail-on P1
+```
+
+Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts`.
 </details>
 
 <details>

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.2 — 2026-12-14
+
+### Changed
+
+- npm 已发布 `dsh-agent-prompts@0.13.1` 后，README / README.en 的安装说明改为 **npm 优先**：
+  `dsh plugin --profile web add dsh-agent-prompts`，GitHub 保留为备用。
+- FAQ 更新：npm 包已可用，插件中心索引刷新后可直接搜索；增加项目 devDependencies/扫描器安装方式。
+- README 增加 npm 版本徽章；PUBLISH.md 更新 npm 发布状态、0.13.2 文档版本与安全密钥/token 排查。
+- 版本 0.13.2（文档/发布说明更新；技能逻辑不变）。
+
 ## 0.13.1 — 2026-12-14
 
 ### Added

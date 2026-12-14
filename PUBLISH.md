@@ -1,24 +1,27 @@
 # 发布与市场提交记录
 
-## 当前状态（2026-11-20）
+## 当前状态（2026-12-14）
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| 插件代码 / 文档 | ✅ 0.13.1 | 12 技能（全栈 + Spring Boot + Python + Vue 3 + 微信小程序 + 前端设计 + 流程）、设计智能/16 Floor/评审 Finish、前端资源工具箱、Vue SFC 顺序规范、设计检查器、AGENTS/CONTRIBUTING/SECURITY、PROCESS/交付模板、拆分资源、扫描器 CLI、CI/测试、不锁技术版本、dsh-plugin.org 收录 |
+| 插件代码 / 文档 | ✅ 0.13.2 | 12 技能（全栈 + Spring Boot + Python + Vue 3 + 微信小程序 + 前端设计 + 流程）、设计智能/16 Floor/评审 Finish、前端资源工具箱、Vue SFC 顺序规范、设计检查器、AGENTS/CONTRIBUTING/SECURITY、PROCESS/交付模板、拆分资源、扫描器 CLI、CI/测试、不锁技术版本、dsh-plugin.org 收录、npm 安装 |
 | GitHub 仓库 | ✅ 已上线 | https://github.com/lw24-1936/dsh-agent-prompts |
 | GitHub topics | ✅ 已设置 | `dsh-plugin`、`deepseek-harness`、`cordis-plugin`、`skill`、`prompt`、`fullstack`、`spring-boot`、`spring-cloud`、`vue3`、`alibaba-java`、`f2e-spec`、`coding-standards`、`eslint`、`p0-redlines` |
 | DSH Market 收录 | ✅ 已收录 | 条目 `lw24-1936/dsh-agent-prompts`，类型 `cordis-plugin` |
-| 市场安装命令 | ⚠️ 待刷新 | 旧条目指向 npm 包 `dsh-agent-prompts`，但 npm 尚未发布 |
-| DSH Plugin Hub 收录 | ⏳ 已提交 | issue [#581](https://github.com/dshplugin/dsh-plugin-hub/issues/581)，源码安装；插件中心需 npm |
-| npm 发布 | ❌ 未完成 | 本机未登录 npm（`npm whoami` → `ENEEDAUTH`），需要账号交互 |
-| DSH Market 数据修正 | ✅ 已提交 | issue [#313](https://github.com/2BingLing/dsh-market/issues/313)，把安装命令改为 GitHub 地址；次日 06:00 管道应用 |
+| 市场安装命令 | ⏳ 待刷新 | npm 已发布；索引刷新后可直接用 `dsh-agent-prompts` |
+| DSH Plugin Hub 收录 | ⏳ 待刷新 | issue [#581](https://github.com/dshplugin/dsh-plugin-hub/issues/581) 已源码收录；npm 发布后需更新安装命令才能进插件中心 |
+| npm 发布 | ✅ 已发布 | `dsh-agent-prompts@0.13.1` 已上 npm；0.13.2 为 README/安装说明更新 |
+| DSH Market 数据修正 | ⏳ 需再修正 | issue [#313](https://github.com/2BingLing/dsh-market/issues/313) 原改为 GitHub；现在应改回 npm 包名 |
 
-**结论**：在当前没有 npm 账号登录的情况下，GitHub 安装是可用路径；DSH Market 条目已存在，数据修正后安装命令会指向 GitHub；DSH Plugin Hub 只做源码收录，npm 发布后才会进入其「插件中心」。
+**结论**：npm 包已可用，优先用 `dsh plugin --profile web add dsh-agent-prompts`；GitHub 安装保留为备用。插件中心/市场索引刷新后即可搜索 npm 包。
 
 ## 一、安装方式（与 README 一致）
 
 ```bash
-# GitHub（当前推荐）
+# npm（推荐）
+dsh plugin --profile web add dsh-agent-prompts
+
+# GitHub（备用）
 dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
 
 # 本地开发
@@ -49,12 +52,12 @@ $plugins.plugins | Where-Object id -eq "lw24-1936/dsh-agent-prompts" | ConvertTo
 
 ## 三、刷新市场安装命令（数据修正）
 
-市场条目的 `install.commands` 由 README 安装段解析得到。0.13.1 的 README 已把 GitHub 命令放在最前，下一次采集会更新；为立即生效，另提交数据修正 issue：
+市场条目的 `install.commands` 由 README 安装段解析得到。0.13.2 的 README 已把 npm 命令放在最前，下一次采集会更新；为立即生效，另提交数据修正 issue：
 
 - issue 模板：`[数据修正] 插件全名`
 - 仓库地址：`https://github.com/lw24-1936/dsh-agent-prompts`
 - 修正内容：安装命令改为 `dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git`
-- 简介同步为 0.13.1 的「12 技能 + 阿里 Java/前端规约 + Spring Boot + Python + Vue 3 + 微信小程序 + 前端设计/设计智能/16 Floor Finish + 前端资源工具箱 + Vue SFC 顺序 + 流程自动选择 + 红线/设计检查 + 不锁技术版本」表述
+- 简介同步为 0.13.2 的「12 技能 + 阿里 Java/前端规约 + Spring Boot + Python + Vue 3 + 微信小程序 + 前端设计/设计智能/16 Floor Finish + 前端资源工具箱 + Vue SFC 顺序 + 流程自动选择 + 红线/设计检查 + 不锁技术版本」表述
 
 提交记录：[#313](https://github.com/2BingLing/dsh-market/issues/313)（`[数据修正] lw24-1936/dsh-agent-prompts`，open）。该仓库的采集器按 issue 标题前缀 `[数据修正]` 识别，不依赖 label；每日 06:00 自动应用。
 
@@ -68,26 +71,38 @@ $plugins.plugins | Where-Object id -eq "lw24-1936/dsh-agent-prompts" | ConvertTo
 
 已提交：[#581](https://github.com/dshplugin/dsh-plugin-hub/issues/581)（源码安装）。npm 发布后需要再更新安装命令为 npm 包名，才能进入插件中心。
 
-## 四、npm 发布（需要账号）
+## 四、npm 发布（0.13.1 已完成）
 
-本机全局 registry 是 npmmirror（只读镜像），项目级 `.npmrc` 已覆盖为官方源；但 `npm whoami` 返回 `ENEEDAUTH`，需要先登录。
+- registry：`https://registry.npmjs.org/`
+- 账号：`lw9599`
+- 包名：`dsh-agent-prompts`
+- 已发布：`0.13.1`（118 files）
+- npm 页面：https://www.npmjs.com/package/dsh-agent-prompts
+
+后续版本发布：
 
 ```powershell
 cd E:\projectWorkspace\ai-work\deepseek-harness\skill-work\dsh-agent-prompts
-npm adduser          # 或 npm login，按提示在浏览器/邮箱完成
-npm whoami           # 必须输出用户名
-npm pack --dry-run   # 确认 lib/ skills/ resources/（含 resources/reference/）等文件齐全
+npm run verify
+npm pack --dry-run
 npm publish --access public
 ```
+
+若遇到 `E403 ... Two-factor authentication or granular access token`：
+
+- 安全密钥账号不能用 `--otp` 代替 TOTP；
+- 在 npm 网站生成 **Granular Access Token**，选 `Read and write` + **Bypass 2FA**；
+- 写入用户级 `.npmrc` 后发布，发布完撤销 token。
 
 发布后验证：
 
 ```powershell
 npm view dsh-agent-prompts version
 npm view dsh-agent-prompts dist.tarball
+npm pack dsh-agent-prompts@<version> --pack-destination <临时目录>
 ```
 
-预期版本 `0.13.1`。发布成功后，市场条目里的 npm 安装命令即可用；README 也可把 npm 方式放回首位。
+预期当前版本 `0.13.2`（0.13.1 已发布；0.13.2 为 README/npm 安装说明更新）。
 
 ## 五、发布后自检
 

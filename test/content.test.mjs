@@ -51,7 +51,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.13.1');
+  assert.equal(pkg.version, '0.13.2');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -259,6 +259,9 @@ test('README documents the two marketplaces and the npm gate', () => {
   assert.match(readme, /DSH Market/);
   assert.match(readme, /DSH Plugin Hub/);
   assert.match(readme, /npm/);
+  assert.match(readme, /dsh plugin --profile web add dsh-agent-prompts/);
+  assert.match(readme, /https:\/\/www\.npmjs\.com\/package\/dsh-agent-prompts/);
+  assert.match(readme, /npm 已发布/);
   assert.match(readme, /dsh-agent-prompts-scan/);
   assert.match(readme, /## FAQ|## 常见问题/);
   assert.match(readme, /AGENTS\.snippet\.md|AGENTS\.md/);
@@ -485,8 +488,10 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.13.1, 0.13.0 and earlier releases', () => {
+test('CHANGELOG records 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.13\.2/);
+  assert.match(changelog, /npm 已发布/);
   assert.match(changelog, /## 0\.13\.1/);
   assert.match(changelog, /dsh-plugin\.org/);
   assert.match(changelog, /## 0\.13\.0/);

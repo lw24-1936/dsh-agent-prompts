@@ -4,7 +4,8 @@
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.13.1-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.13.2-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![node](https://img.shields.io/badge/node-%3E%3D20-339933)](https://nodejs.org/)
@@ -15,16 +16,19 @@
 ## 30 秒上手
 
 ```bash
-# DSH Web profile
+# DSH Web profile（npm，推荐）
+dsh plugin --profile web add dsh-agent-prompts
+
+# GitHub（备用）
 dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
 
 # 本地开发
 dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 ```
 
-桌面版：**插件设置 → 安装**，填 GitHub 地址或本地目录；装完刷新页面，技能会出现在技能目录。
+桌面版：**插件设置 → 安装**，填 `dsh-agent-prompts`（npm）或 GitHub 地址/本地目录；装完刷新页面，技能会出现在技能目录。
 
-> npm 包尚未发布。DSH Plugin Hub 的「插件中心」只展示 npm 可安装包；在发布前请用上面的 GitHub 安装。详见 [FAQ](#faq)。
+> npm 已发布：https://www.npmjs.com/package/dsh-agent-prompts 。DSH Plugin Hub 的「插件中心」索引刷新后即可直接搜索。
 
 ## 为什么
 
@@ -254,17 +258,29 @@ npm run check:design # 对本仓库跑设计检查器
 <details>
 <summary><b>为什么在 DSH Plugin Hub 的“插件市场”搜不到？</b></summary>
 
-DSH Plugin Hub 的「插件中心」只展示能用 npm 一键安装的包；本包尚未发布 npm。DSH Market 已收录条目 `lw24-1936/dsh-agent-prompts`，安装命令走 GitHub。详见 [PUBLISH.md](./PUBLISH.md)。
+npm 已发布 `dsh-agent-prompts`，但 DSH Plugin Hub / DSH Market 的索引可能尚未刷新。可以直接用：
+
+```bash
+dsh plugin --profile web add dsh-agent-prompts
+```
+
+若索引仍未更新，用 GitHub 方式安装。详见 [PUBLISH.md](./PUBLISH.md)。
 </details>
 
 <details>
-<summary><b>没有 npm 包，现在怎么装？</b></summary>
+<summary><b>npm 包怎么装？</b></summary>
 
 ```bash
-dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
+# DSH 插件
+dsh plugin --profile web add dsh-agent-prompts
+
+# 只作为项目开发依赖（扫描器/设计检查器）
+npm install -D dsh-agent-prompts
+npx dsh-agent-prompts-scan --profile java --changed-only --root .
+npx dsh-agent-prompts-design --root . --fail-on P1
 ```
 
-桌面版在「插件设置 → 安装」填这个地址，或填本地目录。
+桌面版在「插件设置 → 安装」填 `dsh-agent-prompts`。
 </details>
 
 <details>
