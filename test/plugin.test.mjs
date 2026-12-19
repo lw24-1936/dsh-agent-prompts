@@ -21,6 +21,7 @@ const EXPECTED = [
   'engineering-discipline',
   'software-architecture',
   'agentic-engineering',
+  'security-assistant',
   'fullstack-monolith-dev',
   'fullstack-monolith-debug',
   'fullstack-microservice-dev',
@@ -54,7 +55,7 @@ test('exports a Cordis plugin contract', () => {
   assert.equal(typeof apply, 'function');
 });
 
-test('registers fifteen skills in the catalog order', () => {
+test('registers sixteen skills in the catalog order', () => {
   const { ctx, registered, warnings } = fakeContext();
   apply(ctx);
   assert.equal(warnings.length, 0);
@@ -169,6 +170,12 @@ test('standards skills expose progressive-disclosure resources', () => {
     'agentic-engineering/workflow-and-verification.md',
     'agentic-engineering/anti-patterns.md',
     'agentic-engineering/SOURCES.md',
+    'security-assistant/README.md',
+    'security-assistant/trivy-workflows.md',
+    'security-assistant/triage-and-remediation.md',
+    'security-assistant/ci-and-supply-chain.md',
+    'security-assistant/anti-patterns.md',
+    'security-assistant/SOURCES.md',
     'examples/java-threadpool.md',
     'examples/xss.md',
     'AGENTS.snippet.md',
@@ -197,7 +204,7 @@ test('fullstack skills point at the original documents inside resources', () => 
 test('disposal unregisters every skill', () => {
   const { ctx, registered } = fakeContext();
   const dispose = apply(ctx);
-  assert.equal(registered.length, 15);
+  assert.equal(registered.length, 16);
   dispose();
   assert.equal(registered.length, 0);
   dispose();
@@ -211,19 +218,19 @@ test('config can limit or disable skills', () => {
 
   const disabledContext = fakeContext();
   apply(disabledContext.ctx, { disabled: ['f2e-spec', 'alibaba-java-standards'] });
-  assert.equal(disabledContext.registered.length, 13);
+  assert.equal(disabledContext.registered.length, 14);
   assert.ok(!disabledContext.registered.some((skill) => skill.name === 'f2e-spec'));
 
   const unknownContext = fakeContext();
   apply(unknownContext.ctx, { disabled: ['not-a-skill'] });
-  assert.equal(unknownContext.registered.length, 15);
+  assert.equal(unknownContext.registered.length, 16);
   assert.match(unknownContext.warnings.join('\n'), /not-a-skill/);
 });
 
 test('config rejects invalid shapes and de-duplicates names', () => {
   const invalidContext = fakeContext();
   apply(invalidContext.ctx, { only: 'f2e-spec' });
-  assert.equal(invalidContext.registered.length, 15);
+  assert.equal(invalidContext.registered.length, 16);
   assert.match(invalidContext.warnings.join('\n'), /必须是字符串数组/);
 
   const duplicateContext = fakeContext();
@@ -238,7 +245,7 @@ test('config rejects invalid shapes and de-duplicates names', () => {
 
   const nullContext = fakeContext();
   apply(nullContext.ctx, null);
-  assert.equal(nullContext.registered.length, 15);
+  assert.equal(nullContext.registered.length, 16);
 });
 
 test('skill spec files all exist', () => {

@@ -1,6 +1,6 @@
 # 技能触发矩阵
 
-> 用于检查 15 个技能是否在正确场景被加载。它不是自动化测试（DSH 不在测试里跑模型），而是**回归样例 + 人工核对表**：每次改 description/技能名/新增技能后，用这组 prompt 复核。
+> 用于检查 16 个技能是否在正确场景被加载。它不是自动化测试（DSH 不在测试里跑模型），而是**回归样例 + 人工核对表**：每次改 description/技能名/新增技能后，用这组 prompt 复核。
 
 ## 1. 判定原则
 
@@ -41,6 +41,7 @@
 | 25 | 先别写代码，帮我把这个需求问清楚，再拆成 tickets | `engineering-discipline` | `software-engineering-process` | 澄清 → spec → 垂直切片 |
 | 26 | 用 Go 写一个新服务，设计模块边界、API 和数据一致性 | `software-architecture` | `engineering-discipline`、`agentic-engineering` | 技术栈无关；项目现有规范 |
 | 27 | 这个项目 AGENTS.md 太长，子代理怎么分、MCP 要不要装？ | `agentic-engineering` | `engineering-discipline` | 上下文/权限/编排 |
+| 28 | 用 Trivy 扫这个仓库的依赖、密钥和 Dockerfile，给我修复优先级 | `security-assistant` | `software-architecture`、`engineering-discipline` | 安全发现→分诊→修复→重扫 |
 
 ## 3. 已知重叠与处理
 
@@ -55,6 +56,7 @@
 | `software-engineering-process` vs `engineering-discipline` | 选流程/排期/DoD → software-engineering-process；澄清/spec/tickets/TDD/诊断/review → engineering-discipline |
 | `software-architecture` vs `engineering-discipline` | 系统/模块/API/数据/可靠性/安全架构 → software-architecture；需求澄清/TDD/调试/评审 → engineering-discipline |
 | `agentic-engineering` vs `software-engineering-process` | agent 配置/上下文/子代理/MCP → agentic-engineering；团队开发流程选择 → software-engineering-process |
+| `security-assistant` vs 代码 P0 扫描器 | 依赖/镜像/IaC/密钥/许可证 → security-assistant(Trivy)；代码规范/危险 API → alibaba-java-standards/python-engineering/f2e-spec 扫描器 |
 | `wechat-miniprogram-engineering` vs `f2e-spec` / `vue3-engineering` | 原生小程序 WXML/WXSS/wx.* → wechat；普通 H5/Vue/React → f2e/vue3；Taro/uni-app 框架层以框架文档为主，真机/审核仍用 wechat |
 
 ## 4. 复核方法

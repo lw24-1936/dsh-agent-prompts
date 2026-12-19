@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.16.0 — 2026-12-19
+
+### Added
+
+- 新技能 **`security-assistant`**：以 Trivy 为扫描引擎的项目安全助手，覆盖依赖/容器镜像/IaC/K8s 漏洞、泄露密钥、错误配置、许可证、SBOM、CI 安全门禁、分诊/修复/重扫/豁免与离线/供应链边界。
+- 新增 `resources/security-assistant/`（6 篇：README、trivy-workflows、triage-and-remediation、ci-and-supply-chain、anti-patterns、SOURCES）。
+- 新增 `docs/TRIVY-SECURITY-REVIEW.md`：来源 commit、Apache-2.0、能力/风险/边界、不复制清单、未安装 Trivy 的验证说明。
+- 同步 16 技能到 README/README.en、AGENTS、AGENTS.snippet、ARCHITECTURE、TRIGGER-MATRIX 与测试。
+- 不新增运行时依赖；不自动下载/安装/运行 Trivy；不自动修复/升级/提交。
+
 ## 0.15.0 — 2026-12-19
 
 ### Added

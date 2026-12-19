@@ -4,13 +4,13 @@
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| 插件代码 / 文档 | ✅ 0.15.0 | 15 技能（架构 + 流程 + 工程纪律 + agentic engineering + 全栈/Spring/Python/Vue/小程序/前端设计），设计/属性/行为门禁，npm 安装 |
+| 插件代码 / 文档 | ✅ 0.16.0 | 16 技能（通用架构/流程/工程纪律/agentic engineering/Trivy 安全助手 + 全栈/Spring/Python/Vue/小程序/前端设计），带安全扫描/门禁 |
 | GitHub 仓库 | ✅ 已上线 | https://github.com/lw24-1936/dsh-agent-prompts |
 | GitHub topics | ✅ 已设置 | `dsh-plugin`、`deepseek-harness`、`cordis-plugin`、`skill`、`prompt`、`fullstack`、`spring-boot`、`spring-cloud`、`vue3`、`alibaba-java`、`f2e-spec`、`coding-standards`、`eslint`、`p0-redlines` |
 | DSH Market 收录 | ✅ 已收录 | 条目 `lw24-1936/dsh-agent-prompts`，类型 `cordis-plugin` |
 | 市场安装命令 | ⏳ 待刷新 | npm 已发布；索引刷新后可直接用 `dsh-agent-prompts` |
 | DSH Plugin Hub 收录 | ⏳ 待刷新 | issue [#581](https://github.com/dshplugin/dsh-plugin-hub/issues/581) 已源码收录；npm 发布后需更新安装命令才能进插件中心 |
-| npm 发布 | ⏳ 待发布 0.15.0 | npm latest 为 `0.13.2`；0.14.0/0.15.0 待发布 |
+| npm 发布 | ⏳ 待发布 0.16.0 | npm latest 为 `0.13.2`；0.14.0/0.15.0/0.16.0 待发布 |
 | DSH Market 数据修正 | ⏳ 需再修正 | issue [#313](https://github.com/2BingLing/dsh-market/issues/313) 原改为 GitHub；现在应改回 npm 包名 |
 
 **结论**：npm 包已可用，优先用 `dsh plugin --profile web add dsh-agent-prompts`；GitHub 安装保留为备用。插件中心/市场索引刷新后即可搜索 npm 包。
@@ -52,12 +52,12 @@ $plugins.plugins | Where-Object id -eq "lw24-1936/dsh-agent-prompts" | ConvertTo
 
 ## 三、刷新市场安装命令（数据修正）
 
-市场条目的 `install.commands` 由 README 安装段解析得到。0.15.0 的 README 已把 npm 命令放在最前，下一次采集会更新；为立即生效，另提交数据修正 issue：
+市场条目的 `install.commands` 由 README 安装段解析得到。0.16.0 的 README 已把 npm 命令放在最前，下一次采集会更新；为立即生效，另提交数据修正 issue：
 
 - issue 模板：`[数据修正] 插件全名`
 - 仓库地址：`https://github.com/lw24-1936/dsh-agent-prompts`
 - 修正内容：安装命令改为 `dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git`
-- 简介同步为 0.15.0 的「15 技能 + 通用软件架构/流程/工程纪律/AI 辅助工程 + 全栈/Spring Boot/Python/Vue 3/微信小程序/前端设计 + 设计检查/红线扫描 + 不锁技术版本」表述
+- 简介同步为 0.16.0 的「16 技能 + 通用软件架构/流程/工程纪律/AI 辅助工程/Trivy 安全助手 + 全栈/Spring Boot/Python/Vue 3/微信小程序/前端设计 + 安全/设计检查 + 不锁技术版本」表述
 
 提交记录：[#313](https://github.com/2BingLing/dsh-market/issues/313)（`[数据修正] lw24-1936/dsh-agent-prompts`，open）。该仓库的采集器按 issue 标题前缀 `[数据修正]` 识别，不依赖 label；每日 06:00 自动应用。
 
@@ -102,7 +102,7 @@ npm view dsh-agent-prompts dist.tarball
 npm pack dsh-agent-prompts@<version> --pack-destination <临时目录>
 ```
 
-预期当前版本 `0.15.0`（0.13.2 已发布；0.14.0/0.15.0 待发布）。
+预期当前版本 `0.16.0`（0.13.2 已发布；0.14.0/0.15.0/0.16.0 待发布）。
 
 ## 五、发布后自检
 
@@ -130,7 +130,7 @@ npm i "git+https://github.com/lw24-1936/dsh-agent-prompts.git"
 node -e "import('dsh-agent-prompts').then(m=>console.log(m.name, m.SKILLS.map(s=>s.name)))"
 ```
 
-期望输出十五个技能名。
+期望输出十六个技能名。
 
 ### 3. 市场条目
 

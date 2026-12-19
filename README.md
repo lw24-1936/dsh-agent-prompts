@@ -2,11 +2,11 @@
 
 > 面向真实交付的**完整软件开发技能包**：技术栈无关的架构、流程、工程纪律与 AI 辅助工程，加上按需加载的语言/框架专项。
 
-**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：15 个技能覆盖软件架构、需求澄清与工程纪律、TDD/调试/评审/交付、软件工程流程、AI 辅助工程、前端设计与规范、Python、Java/Spring、Vue、微信小程序等。Spring Boot、Vue 3、微信小程序是内置专项，不是使用前提；Go/Rust/.NET/Kotlin/Swift/Node 等项目使用通用架构/流程/纪律技能 + 项目现有约定。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json/go.mod 等，不硬绑、不强制升级。**
+**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：16 个技能覆盖软件架构、需求澄清与工程纪律、TDD/调试/评审/交付、软件工程流程、AI 辅助工程、安全助手（Trivy）、前端设计与规范、Python、Java/Spring、Vue、微信小程序等。Spring Boot、Vue 3、微信小程序是内置专项，不是使用前提；Go/Rust/.NET/Kotlin/Swift/Node 等项目使用通用架构/流程/纪律技能 + 项目现有约定。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json/go.mod 等，不硬绑、不强制升级。**
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.15.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.16.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -36,7 +36,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 
 原来的规范是几份长文档：单体 1978 行 + 微服务 2719 行 + Java 手册约 2500 行 + 前端规范。直接贴进对话会挤占上下文、把不同技术栈混在一起、让大部分条文变成噪音。
 
-本插件把「完整软件开发」拆成 **15 个按场景触发的技能**，并做四件事：
+本插件把「完整软件开发」拆成 **16 个按场景触发的技能**，并做四件事：
 
 1. **技术栈无关的通用层**：软件架构、流程选择、需求澄清/领域模型/spec/TDD/调试/评审/交接、AI 辅助工程，任何语言/框架都能用。
 2. **按需加载的专项层**：Java/Spring、Python、JS/TS、Vue 3、微信小程序、前端视觉与设计系统；通过 `pom.xml`、`pyproject.toml`、`package.json` 等自动判断，不把某一栈强加给所有项目。
@@ -54,6 +54,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | 前端（React/Next/原生/Django 模板等） | `f2e-spec` + `frontend-design-craft`；Vue 3 额外加载 `vue3-engineering` |
 | 微信小程序/移动端 | `wechat-miniprogram-engineering`（+ `frontend-design-craft`） |
 | 配置 AGENTS.md/技能/子代理/MCP/长会话 | `agentic-engineering` |
+| 依赖/镜像/IaC/密钥/许可证安全扫描、SBOM、漏洞分诊 | `security-assistant`（Trivy，需本机/CI 安装；不自动下载） |
 | 需要澄清需求、写 spec、TDD、排难 bug、评审/PR/交接 | `engineering-discipline` |
 
 **Spring Boot + Vue 是内置的深度专项，不是插件的前提或默认架构。**
@@ -68,6 +69,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `software-engineering-process` | 新项目/新模块/大改动、排期、问“用什么流程” | 自动选择算法、流程库、DoR/DoD、证据/审查/交付纪律 |
 | `engineering-discipline` | 需求/术语不清、拆 spec/tickets、TDD、难 bug、review/PR、交接 | grill/领域模型、垂直切片、红绿循环、紧反馈回路、双轴评审、PR/研究/交接 |
 | `agentic-engineering` | 配置 AGENTS.md/技能/子代理/MCP、长会话、跨模型/多代理 | 上下文/记忆、技能设计、子代理/编排、工具最小权限、计划→执行→验证 |
+| `security-assistant` | 依赖/镜像/IaC/K8s/密钥/许可证扫描、SBOM、CI 安全门禁、漏洞分诊 | Trivy 目标/扫描器、SARIF/JSON、分诊/修复/重扫、VEX/ignore、离线/供应链 |
 
 ### 技术栈专项（按项目加载）
 
@@ -103,6 +105,7 @@ skills/<name>.md         触发条件 + 决策表 + 核心规则 + 资源索引 
         ├── resources/frontend-design/     brief/评审/浏览器验收/设计检查器
         ├── resources/architecture/        质量属性/边界/API/数据/可靠性/安全/交付
         ├── resources/agentic-engineering/ 上下文/技能/子代理/MCP/验证/跨模型
+        ├── resources/security-assistant/  Trivy 扫描/分诊/CI 供应链/反模式
         ├── resources/engineering/         证据/审查/交付/简化 + 澄清/领域/TDD/评审/交接
         ├── resources/templates/           PROCESS/REQUIREMENTS/DESIGN/REVIEW/DELIVERY
         └── resources/scan-redlines.mjs    P0 红线扫描器
@@ -197,6 +200,7 @@ npx dsh-agent-prompts-design --root . --fail-on P1
 用 software-architecture 设计这个 Go 服务的模块边界、API 和数据一致性
 用 engineering-discipline 先澄清这个需求，写 spec 并拆成 tickets
 用 agentic-engineering 优化这个项目的 AGENTS.md 和子代理审查流程
+用 security-assistant 扫描依赖、密钥和容器镜像，输出修复优先级
 用 software-engineering-process 判断这个项目该用什么流程
 用 technology-specific 技能前先检测项目技术栈
 用 spring-boot-engineering 设计这个模块的 API 和测试
@@ -254,15 +258,17 @@ dsh-agent-prompts:
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | 插件注册、渐进披露、配置、兼容性 |
 | [SCANNER.md](./docs/SCANNER.md) | 红线扫描器完整规则/配置/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | 设计检查器用法/规则/限制 |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 27 条触发样例与重叠处理 |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 28 条触发样例与重叠处理 |
 | [前端资源工具箱](./resources/frontend-design/toolbox.md) | 布局/配色/字体/图标/头像/组件/动效/Shader 工具与选型 |
 | [设计智能](./resources/frontend-design/design-intelligence.md) | 产品类型→设计系统/风格/色板/字体/反模式 |
 | [评审与 Finish](./resources/frontend-design/polish-and-review.md) | 变更范围评审/视口审计/Floor-Reflex-Finish/fresh-context |
 | [设计 Skill 比对](./docs/DESIGN-SKILL-CALIBRATION.md) | 5 个来源逐文件比对、缺失/过度概括/不照搬清单 |
 | [mattpocock/skills 审查](./docs/MATTPOCOCK-SKILLS-REVIEW.md) | 工程纪律来源、吸收映射、风险与不复制清单 |
 | [claude-code-best-practice 审查](./docs/CLAUDE-CODE-BEST-PRACTICE-REVIEW.md) | Agentic engineering 来源、84 条技巧筛选、DSH 适配与不复制清单 |
+| [Trivy 安全助手审查](./docs/TRIVY-SECURITY-REVIEW.md) | 安全扫描来源、能力/风险/边界、许可证与不复制清单 |
 | [软件架构资源](./resources/architecture/README.md) | 需求/边界/API/数据/可靠性/安全/交付 |
 | [Agentic engineering 资源](./resources/agentic-engineering/README.md) | 上下文/记忆/技能/子代理/MCP/验证 |
+| [安全助手资源](./resources/security-assistant/README.md) | Trivy 工作流/SBOM/分诊/CI 供应链/离线 |
 | [前端资源工作流](./resources/frontend-design/workflow.md) | 从 brief 到验收的资源使用顺序 |
 | [资源来源与许可](./resources/frontend-design/SOURCES.md) | 第三方资源许可清单与记录模板 |
 | [微信小程序资源](./resources/wechat-miniprogram/README.md) | 开发流程/框架/移动规范/隐私审核发布/官方来源 |

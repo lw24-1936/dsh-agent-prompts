@@ -22,6 +22,7 @@ const SKILL_FILES = [
   'engineering-discipline.md',
   'software-architecture.md',
   'agentic-engineering.md',
+  'security-assistant.md',
   'fullstack-monolith-dev.md',
   'fullstack-monolith-debug.md',
   'fullstack-microservice-dev.md',
@@ -54,7 +55,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.15.0');
+  assert.equal(pkg.version, '0.16.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -72,7 +73,7 @@ test('README carries the dsh-plugin.org listing badge', () => {
   }
 });
 
-test('all fifteen skills exist, are unique, and fit the catalog description cap', () => {
+test('all sixteen skills exist, are unique, and fit the catalog description cap', () => {
   const names = new Set();
   for (const file of SKILL_FILES) {
     const path = join(ROOT, 'skills', file);
@@ -84,7 +85,7 @@ test('all fifteen skills exist, are unique, and fit the catalog description cap'
     assert.ok(!names.has(file), `duplicate skill file ${file}`);
     names.add(file);
   }
-  assert.equal(SKILL_FILES.length, 15);
+  assert.equal(SKILL_FILES.length, 16);
 });
 
 test('catalog descriptions are unique, version-agnostic, and under 500 chars', () => {
@@ -205,11 +206,17 @@ test('resource references in skill bodies resolve', () => {
     'agentic-engineering/workflow-and-verification.md',
     'agentic-engineering/anti-patterns.md',
     'agentic-engineering/SOURCES.md',
+    'security-assistant/README.md',
+    'security-assistant/trivy-workflows.md',
+    'security-assistant/triage-and-remediation.md',
+    'security-assistant/ci-and-supply-chain.md',
+    'security-assistant/anti-patterns.md',
+    'security-assistant/SOURCES.md',
     'scan-redlines.mjs',
   ]);
   for (const file of SKILL_FILES) {
     const content = read(join('skills', file));
-    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|engineering|architecture|agentic-engineering)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
+    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|engineering|architecture|agentic-engineering|security-assistant)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
       const ref = match[1];
       assert.ok(known.has(ref), `${file} references unknown resource ${ref}`);
       assert.ok(existsSync(join(ROOT, 'resources', ref)), `${file} references missing ${ref}`);
@@ -514,6 +521,20 @@ test('README positions the plugin as a complete stack-agnostic software developm
   }
 });
 
+test('security assistant skill and Trivy source review are wired', () => {
+  const skill = read('skills/security-assistant.md');
+  for (const token of ['Trivy', 'vuln,secret,misconfig', '--exit-code 1', 'SARIF', 'SBOM', 'VEX', '.trivyignore.yaml', '密钥', '离线', '不自动']) {
+    assert.ok(skill.includes(token), `security skill missing ${token}`);
+  }
+  const review = read('docs/TRIVY-SECURITY-REVIEW.md');
+  for (const token of ['d44b6ba48c7fcb34d97fb7e79295697a1aab8678', 'Apache-2.0', 'v0.77.0', 'telemetry', 'exit-code', '不自动安装', '未安装']) {
+    assert.ok(review.includes(token), `Trivy review missing ${token}`);
+  }
+  const sources = read('resources/security-assistant/SOURCES.md');
+  assert.match(sources, /aquasecurity\/trivy/);
+  assert.match(sources, /Apache/);
+});
+
 test('WeChat mini program skill and official sources are wired', () => {
   const skill = read('skills/wechat-miniprogram-engineering.md');
   for (const token of ['WXML', 'WXSS', 'setData', 'wx.login', 'wx.requestPayment', '真机', '审核', '隐私', 'rpx', '安全区']) {
@@ -553,8 +574,11 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
+test('CHANGELOG records 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.16\.0/);
+  assert.match(changelog, /security-assistant/);
+  assert.match(changelog, /TRIVY-SECURITY-REVIEW/);
   assert.match(changelog, /## 0\.15\.0/);
   assert.match(changelog, /software-architecture/);
   assert.match(changelog, /agentic-engineering/);

@@ -20,7 +20,7 @@ function runNpm(args, cwd) {
   return spawnSync(NPM, args, options);
 }
 
-test('packed tarball installs and exposes fifteen skills plus scanner', { timeout: 120000 }, async () => {
+test('packed tarball installs and exposes sixteen skills plus scanner', { timeout: 120000 }, async () => {
   const npmVersion = runNpm(['--version'], ROOT);
   if (npmVersion.status !== 0) {
     test.skip('npm not available');
@@ -51,7 +51,7 @@ test('packed tarball installs and exposes fifteen skills plus scanner', { timeou
 
     const installed = join(installDir, 'node_modules', 'dsh-agent-prompts');
     const pkg = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '0.15.0');
+    assert.equal(pkg.version, '0.16.0');
     assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
     assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
     for (const file of [
@@ -66,6 +66,7 @@ test('packed tarball installs and exposes fifteen skills plus scanner', { timeou
       'skills/engineering-discipline.md',
       'skills/software-architecture.md',
       'skills/agentic-engineering.md',
+      'skills/security-assistant.md',
       'resources/scan-redlines.mjs',
       'resources/alibaba-java/01a-naming.md',
       'resources/alibaba-java/09-modern-java.md',
@@ -120,6 +121,12 @@ test('packed tarball installs and exposes fifteen skills plus scanner', { timeou
       'resources/agentic-engineering/workflow-and-verification.md',
       'resources/agentic-engineering/anti-patterns.md',
       'resources/agentic-engineering/SOURCES.md',
+      'resources/security-assistant/README.md',
+      'resources/security-assistant/trivy-workflows.md',
+      'resources/security-assistant/triage-and-remediation.md',
+      'resources/security-assistant/ci-and-supply-chain.md',
+      'resources/security-assistant/anti-patterns.md',
+      'resources/security-assistant/SOURCES.md',
       'resources/templates/PROCESS.md',
       'resources/templates/DELIVERY.md',
       'docs/REFERENCE-SKILL-ANALYSIS.md',
@@ -146,7 +153,7 @@ test('packed tarball installs and exposes fifteen skills plus scanner', { timeou
     const mod = await import(moduleUrl);
     assert.equal(mod.name, 'dsh-agent-prompts');
     assert.deepEqual(mod.inject, ['skills']);
-    assert.equal(mod.SKILLS.length, 15);
+    assert.equal(mod.SKILLS.length, 16);
     assert.deepEqual(mod.SKILLS.map((skill) => skill.name).sort(), [
       'agentic-engineering',
       'alibaba-java-standards',
@@ -158,6 +165,7 @@ test('packed tarball installs and exposes fifteen skills plus scanner', { timeou
       'fullstack-monolith-debug',
       'fullstack-monolith-dev',
       'python-engineering',
+      'security-assistant',
       'software-architecture',
       'software-engineering-process',
       'spring-boot-engineering',
