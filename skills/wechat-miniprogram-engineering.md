@@ -74,14 +74,24 @@
 - 安全：HTTPS/域名白名单、服务端鉴权、防注入、密钥不落客户端。
 - 详细：`wechat-miniprogram/quality-and-release.md`；反模式：`wechat-miniprogram/anti-patterns.md`。
 
-## 七、与其它技能联动
+## 七、小程序 AI 开发模式（原子接口/技能分包）
+
+当目标是把小程序页面能力改造成 **小程序 AI `wx.modelContext` 原子接口/原子组件/技能分包** 时，不要只按普通小程序工程处理，进入专用流程：
+
+1. **生成**：加载 `wxa-skills-generate`。先读其 DSH 入口与 `wechat-ai-mode/official/wxa-skills-generate/SKILL.md`；澄清业务场景→扫描源码/鉴权/storage→提取接口/JSAPI→设计原子接口→生成 `skills/` 分包→集成 `app.json`/`project.config.json`。默认不生成 GUI 组件；敏感/破坏性接口默认不暴露。
+2. **校验**：生成完成后必须加载 `wxa-skills-validate`；执行官方 `scripts/validate.mjs`（V001–V021 静态 + preview）、`execute.mjs`（真机接口）与 `render.mjs`（组件渲染核对），输出 `cli-agent-run/report.md`；只有全部通过才写 `DELIVERY.md`。
+3. **前置**：微信开发者工具 Nightly、已登录、服务端口开启、基础库 ≥ 3.16.2、AppID 已开通 AI 能力「开发模式」；生成阶段 probe 需要 `miniprogram-automator`（不自动安装）。
+4. **硬约束**：源码忠实迁移（不增不减）；skills 独立分包不 `getApp()`/不引用主包；`utils/request.js` 唯一请求入口、鉴权/签名/参数完整保留；只使用白名单 JSAPI/组件；不自动确认敏感接口/提交/发布；未经真机验证不得声称通过。
+5. 详细官方规则/脚本/模板：`wechat-ai-mode/official/wxa-skills-generate/`、`wechat-ai-mode/official/wxa-skills-validate/`；适配说明：`wechat-ai-mode/README.md`。
+
+## 八、与其它技能联动
 
 - 视觉/布局/配色/字体/图标：`frontend-design-craft` + `frontend-design/workflow.md`；小程序用 WXML/WXSS 实现，不套 Vue 指令。
 - 后端接口/登录换 openid/支付回调：`spring-boot-engineering` 或项目后端规范；客户端不信任身份/金额。
 - 工程流程/DoD/提审交付：`software-engineering-process`；发布前用 `templates/DELIVERY.md` 记录。
 - 普通 H5/PC 页面：`f2e-spec` / `vue3-engineering`，不要加载本技能。
 
-## 八、自检
+## 九、自检
 
 - [ ] 类目/资质/隐私/支付规则已确认；测试账号可用。
 - [ ] 原生小程序没有 DOM/Vue 写法；页面/组件生命周期正确。
@@ -90,3 +100,4 @@
 - [ ] 四态/弱网/权限拒绝/字体缩放/安全区在 iOS+Android 真机通过。
 - [ ] 主包/分包/性能可接受；合法域名/HTTPS 正确。
 - [ ] 隐私/审核自查完成；发布/灰度/回滚/监控方案明确。
+- [ ] 若做 AI 开发模式：已交棒 `wxa-skills-generate` → `wxa-skills-validate`；未把静态/编译通过当真实 execute/render 通过。

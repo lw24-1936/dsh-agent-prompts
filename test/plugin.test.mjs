@@ -16,6 +16,8 @@ const EXPECTED = [
   'f2e-spec',
   'vue3-engineering',
   'wechat-miniprogram-engineering',
+  'wxa-skills-generate',
+  'wxa-skills-validate',
   'frontend-design-craft',
   'software-engineering-process',
   'engineering-discipline',
@@ -55,7 +57,7 @@ test('exports a Cordis plugin contract', () => {
   assert.equal(typeof apply, 'function');
 });
 
-test('registers sixteen skills in the catalog order', () => {
+test('registers eighteen skills in the catalog order', () => {
   const { ctx, registered, warnings } = fakeContext();
   apply(ctx);
   assert.equal(warnings.length, 0);
@@ -176,6 +178,31 @@ test('standards skills expose progressive-disclosure resources', () => {
     'security-assistant/ci-and-supply-chain.md',
     'security-assistant/anti-patterns.md',
     'security-assistant/SOURCES.md',
+    'wechat-ai-mode/README.md',
+    'wechat-ai-mode/SOURCES.md',
+    'wechat-ai-mode/official/LICENSE',
+    'wechat-ai-mode/official/wxa-skills-generate/SKILL.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/ANALYSIS_PATTERNS.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/ATOMIC_COMPONENT_CSS.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/ATOMIC_COMPONENT_DESIGN.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/AUTH_MIGRATION.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/CODE_TEMPLATES.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/COMPONENT_TEMPLATES.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/HALF_SCREEN.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/JSAPI_WHITELIST.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/RUNTIME_PROBE.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/STYLE_MIGRATION.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/SUBAGENT_PROTOCOL.md',
+    'wechat-ai-mode/official/wxa-skills-generate/scripts/probe.mjs',
+    'wechat-ai-mode/official/wxa-skills-generate/scripts/probe-lib.mjs',
+    'wechat-ai-mode/official/wxa-skills-validate/SKILL.md',
+    'wechat-ai-mode/official/wxa-skills-validate/references/CLI_AGENT_REFERENCE.md',
+    'wechat-ai-mode/official/wxa-skills-validate/references/DELIVERY_TEMPLATE.md',
+    'wechat-ai-mode/official/wxa-skills-validate/references/VALIDATE_RULES.md',
+    'wechat-ai-mode/official/wxa-skills-validate/scripts/execute.mjs',
+    'wechat-ai-mode/official/wxa-skills-validate/scripts/lib.mjs',
+    'wechat-ai-mode/official/wxa-skills-validate/scripts/render.mjs',
+    'wechat-ai-mode/official/wxa-skills-validate/scripts/validate.mjs',
     'examples/java-threadpool.md',
     'examples/xss.md',
     'AGENTS.snippet.md',
@@ -204,7 +231,7 @@ test('fullstack skills point at the original documents inside resources', () => 
 test('disposal unregisters every skill', () => {
   const { ctx, registered } = fakeContext();
   const dispose = apply(ctx);
-  assert.equal(registered.length, 16);
+  assert.equal(registered.length, 18);
   dispose();
   assert.equal(registered.length, 0);
   dispose();
@@ -218,19 +245,19 @@ test('config can limit or disable skills', () => {
 
   const disabledContext = fakeContext();
   apply(disabledContext.ctx, { disabled: ['f2e-spec', 'alibaba-java-standards'] });
-  assert.equal(disabledContext.registered.length, 14);
+  assert.equal(disabledContext.registered.length, 16);
   assert.ok(!disabledContext.registered.some((skill) => skill.name === 'f2e-spec'));
 
   const unknownContext = fakeContext();
   apply(unknownContext.ctx, { disabled: ['not-a-skill'] });
-  assert.equal(unknownContext.registered.length, 16);
+  assert.equal(unknownContext.registered.length, 18);
   assert.match(unknownContext.warnings.join('\n'), /not-a-skill/);
 });
 
 test('config rejects invalid shapes and de-duplicates names', () => {
   const invalidContext = fakeContext();
   apply(invalidContext.ctx, { only: 'f2e-spec' });
-  assert.equal(invalidContext.registered.length, 16);
+  assert.equal(invalidContext.registered.length, 18);
   assert.match(invalidContext.warnings.join('\n'), /必须是字符串数组/);
 
   const duplicateContext = fakeContext();
@@ -245,7 +272,7 @@ test('config rejects invalid shapes and de-duplicates names', () => {
 
   const nullContext = fakeContext();
   apply(nullContext.ctx, null);
-  assert.equal(nullContext.registered.length, 16);
+  assert.equal(nullContext.registered.length, 18);
 });
 
 test('skill spec files all exist', () => {

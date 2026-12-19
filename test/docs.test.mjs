@@ -18,6 +18,7 @@ function markdownFiles(dir = ROOT, out = []) {
   for (const name of readdirSync(dir)) {
     if (IGNORED.has(name)) continue;
     const full = join(dir, name);
+    if (full === join(ROOT, 'resources', 'wechat-ai-mode', 'official')) continue; // vendored upstream docs, unchanged
     const stat = statSync(full);
     if (stat.isDirectory()) markdownFiles(full, out);
     else if (name.endsWith('.md')) out.push(full);

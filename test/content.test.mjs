@@ -17,6 +17,8 @@ const SKILL_FILES = [
   'f2e-spec.md',
   'vue3-engineering.md',
   'wechat-miniprogram-engineering.md',
+  'wxa-skills-generate.md',
+  'wxa-skills-validate.md',
   'frontend-design-craft.md',
   'software-engineering-process.md',
   'engineering-discipline.md',
@@ -55,7 +57,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.16.0');
+  assert.equal(pkg.version, '0.17.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -73,7 +75,7 @@ test('README carries the dsh-plugin.org listing badge', () => {
   }
 });
 
-test('all sixteen skills exist, are unique, and fit the catalog description cap', () => {
+test('all eighteen skills exist, are unique, and fit the catalog description cap', () => {
   const names = new Set();
   for (const file of SKILL_FILES) {
     const path = join(ROOT, 'skills', file);
@@ -85,7 +87,7 @@ test('all sixteen skills exist, are unique, and fit the catalog description cap'
     assert.ok(!names.has(file), `duplicate skill file ${file}`);
     names.add(file);
   }
-  assert.equal(SKILL_FILES.length, 16);
+  assert.equal(SKILL_FILES.length, 18);
 });
 
 test('catalog descriptions are unique, version-agnostic, and under 500 chars', () => {
@@ -212,11 +214,38 @@ test('resource references in skill bodies resolve', () => {
     'security-assistant/ci-and-supply-chain.md',
     'security-assistant/anti-patterns.md',
     'security-assistant/SOURCES.md',
+    'wechat-ai-mode/README.md',
+    'wechat-ai-mode/SOURCES.md',
+    'wechat-ai-mode/official/LICENSE',
+    'wechat-ai-mode/official/wxa-skills-generate/',
+    'wechat-ai-mode/official/wxa-skills-generate/SKILL.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/ANALYSIS_PATTERNS.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/ATOMIC_COMPONENT_CSS.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/ATOMIC_COMPONENT_DESIGN.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/AUTH_MIGRATION.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/CODE_TEMPLATES.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/COMPONENT_TEMPLATES.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/HALF_SCREEN.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/JSAPI_WHITELIST.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/RUNTIME_PROBE.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/STYLE_MIGRATION.md',
+    'wechat-ai-mode/official/wxa-skills-generate/references/SUBAGENT_PROTOCOL.md',
+    'wechat-ai-mode/official/wxa-skills-generate/scripts/probe.mjs',
+    'wechat-ai-mode/official/wxa-skills-generate/scripts/probe-lib.mjs',
+    'wechat-ai-mode/official/wxa-skills-validate/',
+    'wechat-ai-mode/official/wxa-skills-validate/SKILL.md',
+    'wechat-ai-mode/official/wxa-skills-validate/references/CLI_AGENT_REFERENCE.md',
+    'wechat-ai-mode/official/wxa-skills-validate/references/DELIVERY_TEMPLATE.md',
+    'wechat-ai-mode/official/wxa-skills-validate/references/VALIDATE_RULES.md',
+    'wechat-ai-mode/official/wxa-skills-validate/scripts/execute.mjs',
+    'wechat-ai-mode/official/wxa-skills-validate/scripts/lib.mjs',
+    'wechat-ai-mode/official/wxa-skills-validate/scripts/render.mjs',
+    'wechat-ai-mode/official/wxa-skills-validate/scripts/validate.mjs',
     'scan-redlines.mjs',
   ]);
   for (const file of SKILL_FILES) {
     const content = read(join('skills', file));
-    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|engineering|architecture|agentic-engineering|security-assistant)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
+    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|wxa-skills-generate|wxa-skills-validate|wechat-ai-mode|engineering|architecture|agentic-engineering|security-assistant)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
       const ref = match[1];
       assert.ok(known.has(ref), `${file} references unknown resource ${ref}`);
       assert.ok(existsSync(join(ROOT, 'resources', ref)), `${file} references missing ${ref}`);
@@ -535,6 +564,27 @@ test('security assistant skill and Trivy source review are wired', () => {
   assert.match(sources, /Apache/);
 });
 
+test('WeChat AI-mode generate/validate and official MIT engines are wired', () => {
+  const gen = read('skills/wxa-skills-generate.md');
+  for (const token of ['wxa-skills-validate', 'lazyCodeLoading', 'requiredComponents', '独立分包', 'JSAPI', '不可逆', 'handoff', 'wxa-skills-generate/SKILL.md']) {
+    assert.ok(gen.includes(token), `wxa generate missing ${token}`);
+  }
+  const val = read('skills/wxa-skills-validate.md');
+  for (const token of ['V001', 'buildStatus', 'execute', 'render', 'destructive', 'overflow monitor=on', 'DELIVERY.md', 'validate.mjs']) {
+    assert.ok(val.includes(token), `wxa validate missing ${token}`);
+  }
+  const license = read('resources/wechat-ai-mode/official/LICENSE');
+  assert.match(license, /MIT License/);
+  assert.match(license, /wechat-miniprogram/);
+  const review = read('docs/WXA-AI-MODE-SKILLS-REVIEW.md');
+  for (const token of ['9bd1f25a7051ff137206f15251f716536f8409e9', '0.2.3', '0.3.0', 'miniprogram-automator', 'MIT', '没有运行']) {
+    assert.ok(review.includes(token), `wxa review missing ${token}`);
+  }
+  const source = read('resources/wechat-ai-mode/SOURCES.md');
+  assert.match(source, /wechat-miniprogram\/ai-mode-skills/);
+  assert.match(source, /MIT/);
+});
+
 test('WeChat mini program skill and official sources are wired', () => {
   const skill = read('skills/wechat-miniprogram-engineering.md');
   for (const token of ['WXML', 'WXSS', 'setData', 'wx.login', 'wx.requestPayment', '真机', '审核', '隐私', 'rpx', '安全区']) {
@@ -574,8 +624,11 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
+test('CHANGELOG records 0.17.0, 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.17\.0/);
+  assert.match(changelog, /wxa-skills-generate/);
+  assert.match(changelog, /WXA-AI-MODE-SKILLS-REVIEW/);
   assert.match(changelog, /## 0\.16\.0/);
   assert.match(changelog, /security-assistant/);
   assert.match(changelog, /TRIVY-SECURITY-REVIEW/);

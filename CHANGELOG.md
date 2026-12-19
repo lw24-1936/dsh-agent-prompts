@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.17.0 — 2026-12-19
+
+### Added
+
+- 新技能 **`wxa-skills-generate`**、**`wxa-skills-validate`**：将 Tencent 官方 `wechat-miniprogram/ai-mode-skills` v0.3.0（MIT）接入 DSH，分别负责小程序 AI 开发模式的 `skills/` 技能分包生成与真机 execute/render 校验闭环。
+- 新增 `resources/wechat-ai-mode/`：官方 generate/validate 完整 SKILL、references、scripts 原样保留；MIT LICENSE、来源/版本/边界说明；DSH 入口做渐进披露与安全适配。
+- `wechat-miniprogram-engineering` 增加「小程序 AI 开发模式」路由与自检。
+- 新增 `docs/WXA-AI-MODE-SKILLS-REVIEW.md`：SkillHub 0.2.3 与官方 0.3.0 不一致核对、MIT 归属、依赖/修改风险、未执行项。
+- 同步 18 技能到 README/README.en、AGENTS、AGENTS.snippet、ARCHITECTURE、TRIGGER-MATRIX 与测试。
+
 ## 0.16.0 — 2026-12-19
 
 ### Added

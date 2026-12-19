@@ -16,6 +16,7 @@
 - 新建系统/模块、设计接口/数据/一致性/可靠性/安全/部署，或做架构评审时，加载 `software-architecture`；先用通用架构方法，再按项目技术栈加载专项（Java/Spring/Python/前端/小程序等），不要强行套 Spring Boot + Vue。
 - 配置本文件的 AGENTS.md、技能/子代理/MCP、管理长会话或设计 AI 开发流程时，加载 `agentic-engineering`；保持本文件简短、命令可执行、规则可强制。
 - 依赖/容器镜像/IaC/K8s/密钥/许可证安全扫描、SBOM、CI 安全门禁或漏洞分诊时，加载 `security-assistant`；先确认已授权且本机/CI 有 Trivy（不自动下载/安装），报告脱敏，不自动修复/升级/提交。
+- 把小程序页面能力改造成 AI 开发模式（`wx.modelContext` 原子接口/技能分包 `skills/`）时，先 `wxa-skills-generate`（需源码/澄清/开发者工具），生成后必须交棒 `wxa-skills-validate`；不自动执行敏感接口/提交/发布。
 - 技术版本以项目 `pom.xml` / `build.gradle` / `pyproject.toml` / `package.json` / 父 POM / BOM 为准；Python 还要看 `requires-python` 与锁文件；不要求升级，没有版本信息时先问用户。
 - 修复线上问题时同样受 P0 约束：不得用「先让它不报错」绕过空 catch、SQL 拼接、线程池红线。
 - 「被本次改动触碰的代码」= `git diff --name-only` + `git diff --cached --name-only` + 新增未跟踪文件；P0 在这份清单内发现即修复，P1 只约束新增/重写行。
@@ -29,6 +30,6 @@
 
 ## 说明
 
-- 技能名必须与目录中的完全一致：`alibaba-java-standards`、`spring-boot-engineering`、`python-engineering`、`f2e-spec`、`vue3-engineering`、`wechat-miniprogram-engineering`、`frontend-design-craft`、`software-engineering-process`、`engineering-discipline`、`software-architecture`、`agentic-engineering`、`security-assistant`、`fullstack-monolith-dev`、`fullstack-monolith-debug`、`fullstack-microservice-dev`、`fullstack-microservice-debug`。
+- 技能名必须与目录中的完全一致：`alibaba-java-standards`、`spring-boot-engineering`、`python-engineering`、`f2e-spec`、`vue3-engineering`、`wechat-miniprogram-engineering`、`wxa-skills-generate`、`wxa-skills-validate`、`frontend-design-craft`、`software-engineering-process`、`engineering-discipline`、`software-architecture`、`agentic-engineering`、`security-assistant`、`fullstack-monolith-dev`、`fullstack-monolith-debug`、`fullstack-microservice-dev`、`fullstack-microservice-debug`。
 - 作为 DSH 插件安装时，扫描器在技能资源目录的 `scan-redlines.mjs`；只有把本包装进项目 devDependencies 时才有 `dsh-agent-prompts-scan` 这个 bin。
 - 扫描器是启发式提示，正式门禁仍以 P3C / PMD / ESLint 与人工 review 为准。

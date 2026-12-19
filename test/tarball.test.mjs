@@ -20,7 +20,7 @@ function runNpm(args, cwd) {
   return spawnSync(NPM, args, options);
 }
 
-test('packed tarball installs and exposes sixteen skills plus scanner', { timeout: 120000 }, async () => {
+test('packed tarball installs and exposes eighteen skills plus scanner', { timeout: 120000 }, async () => {
   const npmVersion = runNpm(['--version'], ROOT);
   if (npmVersion.status !== 0) {
     test.skip('npm not available');
@@ -51,7 +51,7 @@ test('packed tarball installs and exposes sixteen skills plus scanner', { timeou
 
     const installed = join(installDir, 'node_modules', 'dsh-agent-prompts');
     const pkg = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '0.16.0');
+    assert.equal(pkg.version, '0.17.0');
     assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
     assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
     for (const file of [
@@ -62,6 +62,8 @@ test('packed tarball installs and exposes sixteen skills plus scanner', { timeou
       'skills/vue3-engineering.md',
       'skills/frontend-design-craft.md',
       'skills/wechat-miniprogram-engineering.md',
+      'skills/wxa-skills-generate.md',
+      'skills/wxa-skills-validate.md',
       'skills/software-engineering-process.md',
       'skills/engineering-discipline.md',
       'skills/software-architecture.md',
@@ -127,6 +129,31 @@ test('packed tarball installs and exposes sixteen skills plus scanner', { timeou
       'resources/security-assistant/ci-and-supply-chain.md',
       'resources/security-assistant/anti-patterns.md',
       'resources/security-assistant/SOURCES.md',
+      'resources/wechat-ai-mode/README.md',
+      'resources/wechat-ai-mode/SOURCES.md',
+      'resources/wechat-ai-mode/official/LICENSE',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/SKILL.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/ANALYSIS_PATTERNS.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/ATOMIC_COMPONENT_CSS.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/ATOMIC_COMPONENT_DESIGN.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/AUTH_MIGRATION.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/CODE_TEMPLATES.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/COMPONENT_TEMPLATES.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/HALF_SCREEN.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/JSAPI_WHITELIST.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/RUNTIME_PROBE.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/STYLE_MIGRATION.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/references/SUBAGENT_PROTOCOL.md',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/scripts/probe.mjs',
+      'resources/wechat-ai-mode/official/wxa-skills-generate/scripts/probe-lib.mjs',
+      'resources/wechat-ai-mode/official/wxa-skills-validate/SKILL.md',
+      'resources/wechat-ai-mode/official/wxa-skills-validate/references/CLI_AGENT_REFERENCE.md',
+      'resources/wechat-ai-mode/official/wxa-skills-validate/references/DELIVERY_TEMPLATE.md',
+      'resources/wechat-ai-mode/official/wxa-skills-validate/references/VALIDATE_RULES.md',
+      'resources/wechat-ai-mode/official/wxa-skills-validate/scripts/execute.mjs',
+      'resources/wechat-ai-mode/official/wxa-skills-validate/scripts/lib.mjs',
+      'resources/wechat-ai-mode/official/wxa-skills-validate/scripts/render.mjs',
+      'resources/wechat-ai-mode/official/wxa-skills-validate/scripts/validate.mjs',
       'resources/templates/PROCESS.md',
       'resources/templates/DELIVERY.md',
       'docs/REFERENCE-SKILL-ANALYSIS.md',
@@ -153,7 +180,7 @@ test('packed tarball installs and exposes sixteen skills plus scanner', { timeou
     const mod = await import(moduleUrl);
     assert.equal(mod.name, 'dsh-agent-prompts');
     assert.deepEqual(mod.inject, ['skills']);
-    assert.equal(mod.SKILLS.length, 16);
+    assert.equal(mod.SKILLS.length, 18);
     assert.deepEqual(mod.SKILLS.map((skill) => skill.name).sort(), [
       'agentic-engineering',
       'alibaba-java-standards',
@@ -171,6 +198,8 @@ test('packed tarball installs and exposes sixteen skills plus scanner', { timeou
       'spring-boot-engineering',
       'vue3-engineering',
       'wechat-miniprogram-engineering',
+      'wxa-skills-generate',
+      'wxa-skills-validate',
     ]);
   } finally {
     rmSync(packDir, { recursive: true, force: true });
