@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.0 — 2026-12-19
+
+### Added
+
+- 新技能 **`engineering-discipline`**：设计树澄清、GLOSSARY/ADR、spec、tracer-bullet 切片、TDD、难 bug 诊断、双轴代码评审、PR/研究/原型/交接。
+- 新增 `resources/engineering/` 的 8 个工程纪律资源（`grilling-and-domain.md`、`spec-and-tickets.md`、`tdd-and-debugging.md`、`code-review-and-pr.md`、`implementation-handoff-research.md`、`writing-for-agents.md`、`anti-patterns.md`、`SOURCES.md`）。
+- 新增 `docs/MATTPOCOCK-SKILLS-REVIEW.md`：来源 commit、19 个 SKILL 审查、风险/适配/不复制清单。
+- README/README.en、AGENTS、AGENTS.snippet、ARCHITECTURE、TRIGGER-MATRIX、测试同步第 13 个技能。
+- 版本 0.14.0。
+
 ## 0.13.2 — 2026-12-14
 
 ### Changed

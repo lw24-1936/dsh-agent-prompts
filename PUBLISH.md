@@ -4,13 +4,13 @@
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| 插件代码 / 文档 | ✅ 0.13.2 | 12 技能（全栈 + Spring Boot + Python + Vue 3 + 微信小程序 + 前端设计 + 流程）、设计智能/16 Floor/评审 Finish、前端资源工具箱、Vue SFC 顺序规范、设计检查器、AGENTS/CONTRIBUTING/SECURITY、PROCESS/交付模板、拆分资源、扫描器 CLI、CI/测试、不锁技术版本、dsh-plugin.org 收录、npm 安装 |
+| 插件代码 / 文档 | ✅ 0.14.0 | 13 技能（全栈 + Spring Boot + Python + Vue 3 + 微信小程序 + 前端设计 + 流程 + 工程纪律）、设计智能/16 Floor/评审 Finish、前端资源工具箱、Vue SFC 顺序规范、设计检查器、AGENTS/CONTRIBUTING/SECURITY、PROCESS/交付模板、拆分资源、扫描器 CLI、CI/测试、不锁技术版本、dsh-plugin.org 收录、npm 安装 |
 | GitHub 仓库 | ✅ 已上线 | https://github.com/lw24-1936/dsh-agent-prompts |
 | GitHub topics | ✅ 已设置 | `dsh-plugin`、`deepseek-harness`、`cordis-plugin`、`skill`、`prompt`、`fullstack`、`spring-boot`、`spring-cloud`、`vue3`、`alibaba-java`、`f2e-spec`、`coding-standards`、`eslint`、`p0-redlines` |
 | DSH Market 收录 | ✅ 已收录 | 条目 `lw24-1936/dsh-agent-prompts`，类型 `cordis-plugin` |
 | 市场安装命令 | ⏳ 待刷新 | npm 已发布；索引刷新后可直接用 `dsh-agent-prompts` |
 | DSH Plugin Hub 收录 | ⏳ 待刷新 | issue [#581](https://github.com/dshplugin/dsh-plugin-hub/issues/581) 已源码收录；npm 发布后需更新安装命令才能进插件中心 |
-| npm 发布 | ✅ 已发布 | `dsh-agent-prompts@0.13.1` 已上 npm；0.13.2 为 README/安装说明更新 |
+| npm 发布 | ⏳ 待发布 0.14.0 | npm latest 为 `0.13.2`；0.14.0 工程纪律新增待发布 |
 | DSH Market 数据修正 | ⏳ 需再修正 | issue [#313](https://github.com/2BingLing/dsh-market/issues/313) 原改为 GitHub；现在应改回 npm 包名 |
 
 **结论**：npm 包已可用，优先用 `dsh plugin --profile web add dsh-agent-prompts`；GitHub 安装保留为备用。插件中心/市场索引刷新后即可搜索 npm 包。
@@ -52,12 +52,12 @@ $plugins.plugins | Where-Object id -eq "lw24-1936/dsh-agent-prompts" | ConvertTo
 
 ## 三、刷新市场安装命令（数据修正）
 
-市场条目的 `install.commands` 由 README 安装段解析得到。0.13.2 的 README 已把 npm 命令放在最前，下一次采集会更新；为立即生效，另提交数据修正 issue：
+市场条目的 `install.commands` 由 README 安装段解析得到。0.14.0 的 README 已把 npm 命令放在最前，下一次采集会更新；为立即生效，另提交数据修正 issue：
 
 - issue 模板：`[数据修正] 插件全名`
 - 仓库地址：`https://github.com/lw24-1936/dsh-agent-prompts`
 - 修正内容：安装命令改为 `dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git`
-- 简介同步为 0.13.2 的「12 技能 + 阿里 Java/前端规约 + Spring Boot + Python + Vue 3 + 微信小程序 + 前端设计/设计智能/16 Floor Finish + 前端资源工具箱 + Vue SFC 顺序 + 流程自动选择 + 红线/设计检查 + 不锁技术版本」表述
+- 简介同步为 0.14.0 的「13 技能 + 阿里 Java/前端规约 + Spring Boot + Python + Vue 3 + 微信小程序 + 前端设计/设计智能/16 Floor Finish + 前端资源工具箱 + Vue SFC 顺序 + 流程自动选择 + 工程纪律 + 红线/设计检查 + 不锁技术版本」表述
 
 提交记录：[#313](https://github.com/2BingLing/dsh-market/issues/313)（`[数据修正] lw24-1936/dsh-agent-prompts`，open）。该仓库的采集器按 issue 标题前缀 `[数据修正]` 识别，不依赖 label；每日 06:00 自动应用。
 
@@ -102,7 +102,7 @@ npm view dsh-agent-prompts dist.tarball
 npm pack dsh-agent-prompts@<version> --pack-destination <临时目录>
 ```
 
-预期当前版本 `0.13.2`（0.13.1 已发布；0.13.2 为 README/npm 安装说明更新）。
+预期当前版本 `0.14.0`（0.13.2 已发布；0.14.0 为工程纪律与文档更新）。
 
 ## 五、发布后自检
 
@@ -130,7 +130,7 @@ npm i "git+https://github.com/lw24-1936/dsh-agent-prompts.git"
 node -e "import('dsh-agent-prompts').then(m=>console.log(m.name, m.SKILLS.map(s=>s.name)))"
 ```
 
-期望输出十二个技能名。
+期望输出十三个技能名。
 
 ### 3. 市场条目
 

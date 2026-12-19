@@ -42,6 +42,7 @@
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Apache-2.0 | 设计模式/评审 rubric/craft floor 的学习总结 |
 | [Nutlope/hallmark](https://github.com/Nutlope/hallmark) | MIT | Floor/Reflex/Finish 门禁与反 AI 味 tell 的学习总结 |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | MIT | 产品类型→设计系统决策框架的学习总结 |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | 工程纪律（澄清/领域模型/TDD/诊断/评审/交接）的学习总结 |
 | [interfaces.dev/magazine/skills](https://interfaces.dev/magazine/skills) | 站点文章/部分技能需订阅 | 变更评审/视口审计/设计系统/UI 打磨流程的学习总结 |
 如权利人认为某处使用不当，请开 issue，我们会调整或移除。
 

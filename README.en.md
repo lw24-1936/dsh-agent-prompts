@@ -1,10 +1,10 @@
 # dsh-agent-prompts
 
-**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: twelve skills cover full-stack monolith/microservice development and debugging, Alibaba Java/F2E standards, Spring Boot, Python engineering, Vue 3, WeChat Mini Program and mobile, frontend visual design and resource selection, and automatic software-engineering process selection. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/pyproject/package.json — no hard pins, no forced upgrades.**
+**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: thirteen skills cover full-stack monolith/microservice development and debugging, Alibaba Java/F2E standards, Spring Boot, Python engineering, Vue 3, WeChat Mini Program and mobile, frontend visual design and resource selection, automatic software-engineering process selection, and engineering discipline from clarification to review. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/pyproject/package.json — no hard pins, no forced upgrades.**
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.13.2-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.14.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -41,6 +41,7 @@ Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (npm) or
 | `wechat-miniprogram-engineering` | WeChat Mini Program/WXML/WXSS/pages/components/login/payment/mobile/review | Registration→tools→structure→pages/components→network/login/payment→subpackages/performance→privacy/review/release |
 | `frontend-design-craft` | Designing/changing/reviewing pages, landing pages, dashboards, design systems | Brief/visual direction, design intelligence, review/finish, four-viewport browser check, anti-slop, frontend toolbox, design checker |
 | `software-engineering-process` | New project/module/major change, planning, "which process?" | Automatic selection, flow library, DoR/DoD, evidence/review/delivery discipline |
+| `engineering-discipline` | Unclear requirements/terms, spec/tickets, TDD, hard bugs, review/PR, handoff | Grilling/domain model, vertical slices, red-green loop, tight feedback loop, two-axis review, PR/research/handoff |
 | `fullstack-monolith-dev` | Monolith full-stack development | Vue + Spring Boot stack, environments, RBAC, docs, gates |
 | `fullstack-monolith-debug` | Monolith failures | 500/401/403/404, data inconsistency, slow queries, middleware |
 | `fullstack-microservice-dev` | Microservice development | Nacos/Gateway/OpenFeign/Sentinel/Seata, multi-module |
@@ -117,6 +118,7 @@ Conservative checks: purple gradients, `transition: all`, lorem ipsum, missing `
 
 ```text
 Use software-engineering-process to choose a process for this project.
+Use engineering-discipline to clarify this requirement, write a spec, and split it into tickets.
 Use spring-boot-engineering to design this module's API and tests.
 Use python-engineering to refactor this package's config and tests.
 Use vue3-engineering to refactor this composable.
@@ -136,7 +138,7 @@ dsh-agent-prompts:
   disabled: [fullstack-microservice-debug]
 ```
 
-`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all twelve. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all thirteen. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 
 ## Version policy
 
@@ -157,11 +159,12 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Registration, progressive disclosure, config, compatibility |
 | [SCANNER.md](./docs/SCANNER.md) | Scanner rules/config/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | Design checker usage/rules/limits |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 24 trigger examples and overlap handling |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 25 trigger examples and overlap handling |
 | [Frontend toolbox](./resources/frontend-design/toolbox.md) | Layout/color/type/icon/avatar/component/motion/shader tools |
 | [Design intelligence](./resources/frontend-design/design-intelligence.md) | Product type → design system/style/palette/type/anti-patterns |
 | [Review & finish](./resources/frontend-design/polish-and-review.md) | Change-scoped review/viewport audit/Floor-Reflex-Finish/fresh-context |
 | [Design skill calibration](./docs/DESIGN-SKILL-CALIBRATION.md) | Source-by-source comparison, gaps, over-generalizations, deliberate exclusions |
+| [mattpocock/skills review](./docs/MATTPOCOCK-SKILLS-REVIEW.md) | Engineering-discipline source, adoption map, risks, exclusions |
 | [Frontend workflow](./resources/frontend-design/workflow.md) | Resource order from brief to acceptance |
 | [Source & license ledger](./resources/frontend-design/SOURCES.md) | Third-party license notes and recording template |
 | [WeChat Mini Program resources](./resources/wechat-miniprogram/README.md) | Workflow/framework/mobile standards/privacy-review-release/official sources |

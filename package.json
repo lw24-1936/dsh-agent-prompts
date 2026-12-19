@@ -1,8 +1,8 @@
 {
   "name": "dsh-agent-prompts",
-  "version": "0.13.2",
+  "version": "0.14.0",
   "type": "module",
-  "description": "DeepSeek Harness 技能包：12 个按场景自动加载的技能（全栈单体/微服务 × 开发/排查 + 阿里 Java/前端规约 + Spring Boot + Python + Vue 3 + 微信小程序 + 前端视觉设计 + 软件工程流程自动选择），带章节渐进披露、P0 红线扫描、设计反模式检查与提交前门禁；技术版本跟随项目，不硬绑。",
+  "description": "DeepSeek Harness 技能包：13 个按场景自动加载的技能（全栈单体/微服务 × 开发/排查 + 阿里 Java/前端规约 + Spring Boot + Python + Vue 3 + 微信小程序 + 前端视觉设计 + 软件工程流程 + 工程纪律），带章节渐进披露、P0 红线扫描、设计反模式检查与提交前门禁；技术版本跟随项目，不硬绑。",
   "main": "lib/index.js",
   "bin": {
     "dsh-agent-prompts-scan": "./resources/scan-redlines.mjs",
@@ -61,6 +61,10 @@
     "fastapi",
     "django",
     "asyncio",
+    "tdd",
+    "grilling",
+    "code-review",
+    "domain-modeling",
     "spring-cloud",
     "spring-modulith",
     "vue3",

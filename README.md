@@ -1,10 +1,10 @@
 # dsh-agent-prompts
 
-**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：12 个技能覆盖全栈单体/微服务开发与排障、阿里 Java/F2E 规约、Spring Boot、Python 工程、Vue 3、微信小程序与移动端、前端视觉设计与资源选型，以及软件工程流程自动选择。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json，不硬绑、不强制升级。**
+**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：13 个技能覆盖全栈单体/微服务开发与排障、阿里 Java/F2E 规约、Spring Boot、Python 工程、Vue 3、微信小程序与移动端、前端视觉设计与资源选型、软件工程流程自动选择，以及从澄清到评审的工程纪律。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json，不硬绑、不强制升级。**
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.13.2-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.14.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -38,7 +38,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 - 开发/排查、单体/微服务、Java/前端混在一起，靠人记该用哪份；
 - 大量条文不可判定，真正执行时反而变成噪音。
 
-本插件把它们拆成 **12 个按场景触发的技能**，并做三件事：
+本插件把它们拆成 **13 个按场景触发的技能**，并做三件事：
 
 1. **渐进披露**：技能正文只放触发、决策表、核心规则、资源索引；长文在 `resources/`，命中哪节读哪节。
 2. **可执行化**：P0 红线 + 两个零依赖检查器 + 提交前门禁，把“注意质量”变成能跑的命令。
@@ -56,12 +56,13 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `wechat-miniprogram-engineering` | 微信小程序/WXML/WXSS/页面组件/登录支付/移动适配/提审发布 | 注册→工具→结构→页面/组件→网络/登录/支付→分包/性能→隐私/审核/发布 |
 | `frontend-design-craft` | 做/改/评审页面、落地页、后台、设计系统 | brief/视觉方向、设计智能、评审/Finish、多视口浏览器验收、反 AI 味、前端资源工具箱、设计检查器 |
 | `software-engineering-process` | 新项目/新模块/大改动、排期、问“用什么流程” | 自动选择算法、流程库、DoR/DoD、证据/审查/交付纪律 |
+| `engineering-discipline` | 需求/术语不清、拆 spec/tickets、TDD、难 bug、review/PR、交接 | grill/领域模型、垂直切片、红绿循环、紧反馈回路、双轴评审、PR/研究/交接 |
 | `fullstack-monolith-dev` | 单体全栈开发 | Vue + TS + Vite + Pinia / Spring Boot + JDK + MyBatis-Plus + Sa-Token、四套环境、RBAC、双文档、门禁 |
 | `fullstack-monolith-debug` | 单体故障 | 500/401/403/404、数据不一致、慢查询、中间件 |
 | `fullstack-microservice-dev` | 微服务开发 | Nacos / Gateway / OpenFeign / Sentinel / Seata、Maven 多模块、拆分/网关/事务 |
 | `fullstack-microservice-debug` | 微服务链路故障 | 注册失败、网关 404、Feign 超时、熔断、Seata、MQ 堆积 |
 
-**组合方式**：全栈技能管架构/技术栈/门禁；Java/Spring 写法交给 `alibaba-java-standards` / `spring-boot-engineering`；Python 工程交给 `python-engineering`；前端/Vue 写法交给 `f2e-spec` / `vue3-engineering`；微信小程序交给 `wechat-miniprogram-engineering`（移动端设计与资源可联动 `frontend-design-craft`）；页面视觉与设计评审交给 `frontend-design-craft`；流程选择交给 `software-engineering-process`。
+**组合方式**：全栈技能管架构/技术栈/门禁；Java/Spring 写法交给 `alibaba-java-standards` / `spring-boot-engineering`；Python 工程交给 `python-engineering`；前端/Vue 写法交给 `f2e-spec` / `vue3-engineering`；微信小程序交给 `wechat-miniprogram-engineering`（移动端设计与资源可联动 `frontend-design-craft`）；页面视觉与设计评审交给 `frontend-design-craft`；流程选择交给 `software-engineering-process`；流程内的澄清、spec、TDD、调试、评审交给 `engineering-discipline`。
 
 ## 它如何工作
 
@@ -167,6 +168,7 @@ npx dsh-agent-prompts-design --root . --fail-on P1
 
 ```text
 用 software-engineering-process 判断这个项目该用什么流程
+用 engineering-discipline 先澄清这个需求，写 spec 并拆成 tickets
 用 spring-boot-engineering 设计这个模块的 API 和测试
 用 python-engineering 重构这个包的配置和测试
 用 alibaba-java-standards 检查这个 Service
@@ -220,11 +222,12 @@ dsh-agent-prompts:
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | 插件注册、渐进披露、配置、兼容性 |
 | [SCANNER.md](./docs/SCANNER.md) | 红线扫描器完整规则/配置/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | 设计检查器用法/规则/限制 |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 24 条触发样例与重叠处理 |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 25 条触发样例与重叠处理 |
 | [前端资源工具箱](./resources/frontend-design/toolbox.md) | 布局/配色/字体/图标/头像/组件/动效/Shader 工具与选型 |
 | [设计智能](./resources/frontend-design/design-intelligence.md) | 产品类型→设计系统/风格/色板/字体/反模式 |
 | [评审与 Finish](./resources/frontend-design/polish-and-review.md) | 变更范围评审/视口审计/Floor-Reflex-Finish/fresh-context |
 | [设计 Skill 比对](./docs/DESIGN-SKILL-CALIBRATION.md) | 5 个来源逐文件比对、缺失/过度概括/不照搬清单 |
+| [mattpocock/skills 审查](./docs/MATTPOCOCK-SKILLS-REVIEW.md) | 工程纪律来源、吸收映射、风险与不复制清单 |
 | [前端资源工作流](./resources/frontend-design/workflow.md) | 从 brief 到验收的资源使用顺序 |
 | [资源来源与许可](./resources/frontend-design/SOURCES.md) | 第三方资源许可清单与记录模板 |
 | [微信小程序资源](./resources/wechat-miniprogram/README.md) | 开发流程/框架/移动规范/隐私审核发布/官方来源 |

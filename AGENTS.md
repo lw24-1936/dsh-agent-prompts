@@ -6,7 +6,7 @@
 
 `dsh-agent-prompts` 是一个 **DeepSeek Harness（DSH）Host-only 技能包**：
 
-- 12 个按场景自动加载的技能：全栈单体/微服务 × 开发/排查、阿里 Java、Spring Boot、Python、F2E、Vue 3、微信小程序、前端视觉设计、软件工程流程。
+- 13 个按场景自动加载的技能：全栈单体/微服务 × 开发/排查、阿里 Java、Spring Boot、Python、F2E、Vue 3、微信小程序、前端视觉设计、软件工程流程、工程纪律。
 - 技能正文在 `skills/`，长内容在 `resources/`，按需读取。
 - 零运行时依赖；`lib/index.js` 通过 `ctx.skills.register` 注册，`resourceBase` 指向 `resources/`。
 - 附带 Java/前端 P0 红线扫描器 `resources/scan-redlines.mjs`。
@@ -65,7 +65,7 @@ dsh-agent-prompts:
 
 - `only` / `disabled` 必须是字符串数组；非法类型会被忽略并 warn。
 - 未知技能名会 warn，不阻断其它技能。
-- 不传时注册全部 12 个技能。
+- 不传时注册全部 13 个技能。
 
 ## 6. 版本与发布
 
@@ -80,7 +80,7 @@ dsh-agent-prompts:
   7. 安装到 desktop profile 验证技能目录；如市场需要，更新 `PUBLISH.md` 与市场条目。
 - 不登录 npm / 不发布 npm，除非用户明确授权。
 
-## 7. 当前 12 个技能
+## 7. 当前 13 个技能
 
 | 技能 | 职责 |
 |---|---|
@@ -92,6 +92,7 @@ dsh-agent-prompts:
 | `wechat-miniprogram-engineering` | 小程序开发流程/WXML/WXSS/移动规范/隐私审核发布 |
 | `frontend-design-craft` | 视觉方向/评审/四视口验收/反 AI 味 |
 | `software-engineering-process` | 流程自动选择 + 证据/审查/交付纪律 |
+| `engineering-discipline` | 澄清/领域模型/spec/tickets/TDD/调试/双轴评审/PR/交接 |
 | `fullstack-monolith-dev` | 单体全栈架构/技术栈/门禁 |
 | `fullstack-monolith-debug` | 单体故障排查 |
 | `fullstack-microservice-dev` | 微服务拆分/网关/事务/门禁 |

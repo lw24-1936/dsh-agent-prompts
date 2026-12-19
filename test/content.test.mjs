@@ -19,6 +19,7 @@ const SKILL_FILES = [
   'wechat-miniprogram-engineering.md',
   'frontend-design-craft.md',
   'software-engineering-process.md',
+  'engineering-discipline.md',
   'fullstack-monolith-dev.md',
   'fullstack-monolith-debug.md',
   'fullstack-microservice-dev.md',
@@ -51,7 +52,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.13.2');
+  assert.equal(pkg.version, '0.14.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -69,7 +70,7 @@ test('README carries the dsh-plugin.org listing badge', () => {
   }
 });
 
-test('all twelve skills exist, are unique, and fit the catalog description cap', () => {
+test('all thirteen skills exist, are unique, and fit the catalog description cap', () => {
   const names = new Set();
   for (const file of SKILL_FILES) {
     const path = join(ROOT, 'skills', file);
@@ -81,7 +82,7 @@ test('all twelve skills exist, are unique, and fit the catalog description cap',
     assert.ok(!names.has(file), `duplicate skill file ${file}`);
     names.add(file);
   }
-  assert.equal(SKILL_FILES.length, 12);
+  assert.equal(SKILL_FILES.length, 13);
 });
 
 test('catalog descriptions are unique, version-agnostic, and under 500 chars', () => {
@@ -180,6 +181,14 @@ test('resource references in skill bodies resolve', () => {
     'engineering/evidence-and-review.md',
     'engineering/delivery.md',
     'engineering/simplify.md',
+    'engineering/grilling-and-domain.md',
+    'engineering/spec-and-tickets.md',
+    'engineering/tdd-and-debugging.md',
+    'engineering/code-review-and-pr.md',
+    'engineering/implementation-handoff-research.md',
+    'engineering/writing-for-agents.md',
+    'engineering/anti-patterns.md',
+    'engineering/SOURCES.md',
     'scan-redlines.mjs',
   ]);
   for (const file of SKILL_FILES) {
@@ -449,6 +458,20 @@ test('Python skill and official sources are wired', () => {
   }
 });
 
+test('engineering discipline skill and source review are wired', () => {
+  const skill = read('skills/engineering-discipline.md');
+  for (const token of ['设计树', 'GLOSSARY.md', 'ADR', 'tracer bullet', 'TDD', 'seam', 'Standards', 'Spec', 'PR', 'handoff', '工程纪律']) {
+    assert.ok(skill.includes(token), `engineering skill missing ${token}`);
+  }
+  const review = read('docs/MATTPOCOCK-SKILLS-REVIEW.md');
+  for (const token of ['349eb107553f051004ac8fb48323ba4e0e804193', 'MIT', '19 个核心', 'grilling', 'tdd', 'diagnosing-bugs', 'code-review', 'wizard', 'triage', 'wayfinder']) {
+    assert.ok(review.includes(token), `source review missing ${token}`);
+  }
+  const sources = read('resources/engineering/SOURCES.md');
+  assert.match(sources, /mattpocock\/skills/);
+  assert.match(sources, /MIT/);
+});
+
 test('WeChat mini program skill and official sources are wired', () => {
   const skill = read('skills/wechat-miniprogram-engineering.md');
   for (const token of ['WXML', 'WXSS', 'setData', 'wx.login', 'wx.requestPayment', '真机', '审核', '隐私', 'rpx', '安全区']) {
@@ -488,8 +511,11 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
+test('CHANGELOG records 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.14\.0/);
+  assert.match(changelog, /engineering-discipline/);
+  assert.match(changelog, /MATTPOCOCK-SKILLS-REVIEW/);
   assert.match(changelog, /## 0\.13\.2/);
   assert.match(changelog, /npm 已发布/);
   assert.match(changelog, /## 0\.13\.1/);
