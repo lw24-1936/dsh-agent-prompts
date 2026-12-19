@@ -13,6 +13,8 @@
 - 前端项目按 `frontend-design/workflow.md` 的顺序选资源：布局（CSS Grid/Layout Generator）→ 颜色（uiGradients/SexyBlue）→ 字体（freefonts.space）→ 图标/头像（IconPark/DiceBear）→ 组件（shadcn/Magic UI/Uiverse/LeiBox）→ 动效/Shader（Anime.js/Shaders）；来源与许可见 `frontend-design/SOURCES.md`，不确认不装依赖。
 - 开始新项目/新模块/大改动前，先加载 `software-engineering-process`，由它按项目约束自动选择开发流程；不要先问用户选 Scrum 还是瀑布。
 - 需求/术语不清、要写 spec/拆 tickets、做 TDD、诊断难 bug、review 分支/PR 或交接时，加载 `engineering-discipline`；按 `engineering/` 的澄清、领域模型、垂直切片、双轴评审清单执行。
+- 新建系统/模块、设计接口/数据/一致性/可靠性/安全/部署，或做架构评审时，加载 `software-architecture`；先用通用架构方法，再按项目技术栈加载专项（Java/Spring/Python/前端/小程序等），不要强行套 Spring Boot + Vue。
+- 配置本文件的 AGENTS.md、技能/子代理/MCP、管理长会话或设计 AI 开发流程时，加载 `agentic-engineering`；保持本文件简短、命令可执行、规则可强制。
 - 技术版本以项目 `pom.xml` / `build.gradle` / `pyproject.toml` / `package.json` / 父 POM / BOM 为准；Python 还要看 `requires-python` 与锁文件；不要求升级，没有版本信息时先问用户。
 - 修复线上问题时同样受 P0 约束：不得用「先让它不报错」绕过空 catch、SQL 拼接、线程池红线。
 - 「被本次改动触碰的代码」= `git diff --name-only` + `git diff --cached --name-only` + 新增未跟踪文件；P0 在这份清单内发现即修复，P1 只约束新增/重写行。
@@ -26,6 +28,6 @@
 
 ## 说明
 
-- 技能名必须与目录中的完全一致：`alibaba-java-standards`、`spring-boot-engineering`、`python-engineering`、`f2e-spec`、`vue3-engineering`、`wechat-miniprogram-engineering`、`frontend-design-craft`、`software-engineering-process`、`engineering-discipline`、`fullstack-monolith-dev`、`fullstack-monolith-debug`、`fullstack-microservice-dev`、`fullstack-microservice-debug`。
+- 技能名必须与目录中的完全一致：`alibaba-java-standards`、`spring-boot-engineering`、`python-engineering`、`f2e-spec`、`vue3-engineering`、`wechat-miniprogram-engineering`、`frontend-design-craft`、`software-engineering-process`、`engineering-discipline`、`software-architecture`、`agentic-engineering`、`fullstack-monolith-dev`、`fullstack-monolith-debug`、`fullstack-microservice-dev`、`fullstack-microservice-debug`。
 - 作为 DSH 插件安装时，扫描器在技能资源目录的 `scan-redlines.mjs`；只有把本包装进项目 devDependencies 时才有 `dsh-agent-prompts-scan` 这个 bin。
 - 扫描器是启发式提示，正式门禁仍以 P3C / PMD / ESLint 与人工 review 为准。

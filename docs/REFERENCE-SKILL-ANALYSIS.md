@@ -1,6 +1,6 @@
 # 参考 Skill 分析与吸收映射
 
-> 本文件记录 `dsh-agent-prompts` 0.6.0 对 8 个公开 Agent Skill/仓库的学习结果；0.7.0 补上 Spring Security、设计反模式检查器、触发矩阵与仓库协作文档；0.11.0 吸收 Taste / Impeccable / Hallmark / UI UX Pro Max / Interfaces.dev 的设计方法；0.12.0 按重新拉取的仓库逐文件校准。它记录哪些优点被吸收、落在哪个文件、哪些内容**没有**照搬，不是原文合集。逐项比对见 [DESIGN-SKILL-CALIBRATION.md](./DESIGN-SKILL-CALIBRATION.md)。
+> 本文件记录 `dsh-agent-prompts` 0.6.0 对 8 个公开 Agent Skill/仓库的学习结果；0.7.0 补上 Spring Security、设计反模式检查器、触发矩阵与仓库协作文档；0.11.0 吸收 Taste / Impeccable / Hallmark / UI UX Pro Max / Interfaces.dev 的设计方法；0.12.0 按重新拉取的仓库逐文件校准；0.14.0 吸收 mattpocock/skills 的工程纪律；0.15.0 吸收 claude-code-best-practice 的 AI 辅助工程方法并重构为技术栈无关的完整软件开发插件。它记录哪些优点被吸收、落在哪个文件、哪些内容**没有**照搬，不是原文合集。逐项比对见 [DESIGN-SKILL-CALIBRATION.md](./DESIGN-SKILL-CALIBRATION.md)、[MATTPOCOCK-SKILLS-REVIEW.md](./MATTPOCOCK-SKILLS-REVIEW.md)、[CLAUDE-CODE-BEST-PRACTICE-REVIEW.md](./CLAUDE-CODE-BEST-PRACTICE-REVIEW.md)。
 
 ## 0. 结论先行
 

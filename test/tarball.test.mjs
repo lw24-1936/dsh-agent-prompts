@@ -20,7 +20,7 @@ function runNpm(args, cwd) {
   return spawnSync(NPM, args, options);
 }
 
-test('packed tarball installs and exposes thirteen skills plus scanner', { timeout: 120000 }, async () => {
+test('packed tarball installs and exposes fifteen skills plus scanner', { timeout: 120000 }, async () => {
   const npmVersion = runNpm(['--version'], ROOT);
   if (npmVersion.status !== 0) {
     test.skip('npm not available');
@@ -51,7 +51,7 @@ test('packed tarball installs and exposes thirteen skills plus scanner', { timeo
 
     const installed = join(installDir, 'node_modules', 'dsh-agent-prompts');
     const pkg = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '0.14.0');
+    assert.equal(pkg.version, '0.15.0');
     assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
     assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
     for (const file of [
@@ -64,6 +64,8 @@ test('packed tarball installs and exposes thirteen skills plus scanner', { timeo
       'skills/wechat-miniprogram-engineering.md',
       'skills/software-engineering-process.md',
       'skills/engineering-discipline.md',
+      'skills/software-architecture.md',
+      'skills/agentic-engineering.md',
       'resources/scan-redlines.mjs',
       'resources/alibaba-java/01a-naming.md',
       'resources/alibaba-java/09-modern-java.md',
@@ -104,6 +106,20 @@ test('packed tarball installs and exposes thirteen skills plus scanner', { timeo
       'resources/engineering/writing-for-agents.md',
       'resources/engineering/anti-patterns.md',
       'resources/engineering/SOURCES.md',
+      'resources/architecture/README.md',
+      'resources/architecture/requirements-and-boundaries.md',
+      'resources/architecture/api-data-reliability.md',
+      'resources/architecture/security-and-delivery.md',
+      'resources/architecture/anti-patterns.md',
+      'resources/architecture/SOURCES.md',
+      'resources/agentic-engineering/README.md',
+      'resources/agentic-engineering/context-and-memory.md',
+      'resources/agentic-engineering/skills-and-commands.md',
+      'resources/agentic-engineering/subagents-and-orchestration.md',
+      'resources/agentic-engineering/tools-mcp-and-security.md',
+      'resources/agentic-engineering/workflow-and-verification.md',
+      'resources/agentic-engineering/anti-patterns.md',
+      'resources/agentic-engineering/SOURCES.md',
       'resources/templates/PROCESS.md',
       'resources/templates/DELIVERY.md',
       'docs/REFERENCE-SKILL-ANALYSIS.md',
@@ -130,8 +146,9 @@ test('packed tarball installs and exposes thirteen skills plus scanner', { timeo
     const mod = await import(moduleUrl);
     assert.equal(mod.name, 'dsh-agent-prompts');
     assert.deepEqual(mod.inject, ['skills']);
-    assert.equal(mod.SKILLS.length, 13);
+    assert.equal(mod.SKILLS.length, 15);
     assert.deepEqual(mod.SKILLS.map((skill) => skill.name).sort(), [
+      'agentic-engineering',
       'alibaba-java-standards',
       'engineering-discipline',
       'f2e-spec',
@@ -141,6 +158,7 @@ test('packed tarball installs and exposes thirteen skills plus scanner', { timeo
       'fullstack-monolith-debug',
       'fullstack-monolith-dev',
       'python-engineering',
+      'software-architecture',
       'software-engineering-process',
       'spring-boot-engineering',
       'vue3-engineering',

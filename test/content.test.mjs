@@ -20,6 +20,8 @@ const SKILL_FILES = [
   'frontend-design-craft.md',
   'software-engineering-process.md',
   'engineering-discipline.md',
+  'software-architecture.md',
+  'agentic-engineering.md',
   'fullstack-monolith-dev.md',
   'fullstack-monolith-debug.md',
   'fullstack-microservice-dev.md',
@@ -52,7 +54,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.14.0');
+  assert.equal(pkg.version, '0.15.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -70,7 +72,7 @@ test('README carries the dsh-plugin.org listing badge', () => {
   }
 });
 
-test('all thirteen skills exist, are unique, and fit the catalog description cap', () => {
+test('all fifteen skills exist, are unique, and fit the catalog description cap', () => {
   const names = new Set();
   for (const file of SKILL_FILES) {
     const path = join(ROOT, 'skills', file);
@@ -82,7 +84,7 @@ test('all thirteen skills exist, are unique, and fit the catalog description cap
     assert.ok(!names.has(file), `duplicate skill file ${file}`);
     names.add(file);
   }
-  assert.equal(SKILL_FILES.length, 13);
+  assert.equal(SKILL_FILES.length, 15);
 });
 
 test('catalog descriptions are unique, version-agnostic, and under 500 chars', () => {
@@ -189,11 +191,25 @@ test('resource references in skill bodies resolve', () => {
     'engineering/writing-for-agents.md',
     'engineering/anti-patterns.md',
     'engineering/SOURCES.md',
+    'architecture/README.md',
+    'architecture/requirements-and-boundaries.md',
+    'architecture/api-data-reliability.md',
+    'architecture/security-and-delivery.md',
+    'architecture/anti-patterns.md',
+    'architecture/SOURCES.md',
+    'agentic-engineering/README.md',
+    'agentic-engineering/context-and-memory.md',
+    'agentic-engineering/skills-and-commands.md',
+    'agentic-engineering/subagents-and-orchestration.md',
+    'agentic-engineering/tools-mcp-and-security.md',
+    'agentic-engineering/workflow-and-verification.md',
+    'agentic-engineering/anti-patterns.md',
+    'agentic-engineering/SOURCES.md',
     'scan-redlines.mjs',
   ]);
   for (const file of SKILL_FILES) {
     const content = read(join('skills', file));
-    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|engineering)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
+    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|engineering|architecture|agentic-engineering)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
       const ref = match[1];
       assert.ok(known.has(ref), `${file} references unknown resource ${ref}`);
       assert.ok(existsSync(join(ROOT, 'resources', ref)), `${file} references missing ${ref}`);
@@ -472,6 +488,32 @@ test('engineering discipline skill and source review are wired', () => {
   assert.match(sources, /MIT/);
 });
 
+test('architecture and agentic engineering skills plus source review are wired', () => {
+  const arch = read('skills/software-architecture.md');
+  for (const token of ['技术栈无关', '质量属性', '模块边界', 'API', '数据所有权', '可观测性', '安全', 'CI/CD', 'spring-boot-engineering', 'python-engineering']) {
+    assert.ok(arch.includes(token), `architecture skill missing ${token}`);
+  }
+  const agentic = read('skills/agentic-engineering.md');
+  for (const token of ['AGENTS.md', '上下文', '子代理', 'MCP', 'DSH', '验证', '跨模型']) {
+    assert.ok(agentic.includes(token), `agentic skill missing ${token}`);
+  }
+  const review = read('docs/CLAUDE-CODE-BEST-PRACTICE-REVIEW.md');
+  for (const token of ['33d3e286d8f5805b23b58bbe917aed1b1c60fbad', '84 条', 'MIT', 'Spring Boot + Vue', '自动', 'Ralph']) {
+    assert.ok(review.includes(token), `claude-code-best-practice review missing ${token}`);
+  }
+});
+
+test('README positions the plugin as a complete stack-agnostic software development plugin', () => {
+  const readme = read('README.md');
+  for (const token of ['完整软件开发技能包', '技术栈无关', 'Go / Rust', '不是使用前提', 'software-architecture', 'agentic-engineering']) {
+    assert.ok(readme.includes(token), `README missing positioning token ${token}`);
+  }
+  const en = read('README.en.md');
+  for (const token of ['complete software-development skill pack', 'stack-agnostic', 'Go / Rust', 'not the default architecture', 'agentic-engineering']) {
+    assert.ok(en.includes(token), `README.en missing positioning token ${token}`);
+  }
+});
+
 test('WeChat mini program skill and official sources are wired', () => {
   const skill = read('skills/wechat-miniprogram-engineering.md');
   for (const token of ['WXML', 'WXSS', 'setData', 'wx.login', 'wx.requestPayment', '真机', '审核', '隐私', 'rpx', '安全区']) {
@@ -511,8 +553,12 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
+test('CHANGELOG records 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.15\.0/);
+  assert.match(changelog, /software-architecture/);
+  assert.match(changelog, /agentic-engineering/);
+  assert.match(changelog, /CLAUDE-CODE-BEST-PRACTICE-REVIEW/);
   assert.match(changelog, /## 0\.14\.0/);
   assert.match(changelog, /engineering-discipline/);
   assert.match(changelog, /MATTPOCOCK-SKILLS-REVIEW/);

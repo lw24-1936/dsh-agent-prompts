@@ -48,6 +48,8 @@ resources/frontend-design/check-design.mjs
 | `frontend-design/` | brief/方向、设计智能、评审/Finish、浏览器验收、反 AI 味、资源工作流/工具箱/布局/配色字体/图标头像/组件/动效 Shader、设计检查器 |
 | `python/` | Python 项目结构/pyproject/类型/测试/CLI/Web/数据/安全/反模式 |
 | `engineering/` | 交付纪律（证据/审查/简化） + 工程纪律（澄清/glossary/ADR/spec/tickets/TDD/诊断/评审/PR/交接/写给 agent） |
+| `architecture/` | 技术栈无关架构：质量属性/边界/API/数据/可靠性/安全/交付/反模式 |
+| `agentic-engineering/` | 上下文/记忆、技能、子代理/MCP、验证、跨模型、反模式 |
 | `wechat-miniprogram/` | 小程序开发流程/框架/WXML/WXSS/移动端规范/隐私审核发布/官方来源 |
 | `examples/` | before/after 示例 |
 | `reference/` | 历史原文（版本锁定不生效） |
@@ -63,7 +65,7 @@ dsh-agent-prompts:
 
 - `only` / `disabled` 必须是字符串数组；非法类型忽略并 warn；重复名去重；未知名 warn。
 - `only` 优先于 `disabled`。
-- 不传时注册全部 13 个技能。
+- 不传时注册全部 15 个技能。
 
 ## 6. 版本策略
 

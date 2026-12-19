@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.15.0 — 2026-12-19
+
+### Added
+
+- 新技能 **`software-architecture`**：技术栈无关的质量属性、模块边界、单体/服务取舍、API/事件契约、数据一致性、可靠性/可观测性、安全、CI/CD 与演进。
+- 新技能 **`agentic-engineering`**：AGENTS.md/上下文/记忆、技能与命令设计、子代理/编排、MCP/工具最小权限、计划→执行→验证、跨模型审查；适配 DSH。
+- 新增 `resources/architecture/`（5 篇）与 `resources/agentic-engineering/`（7 篇）。
+- 新增 `docs/CLAUDE-CODE-BEST-PRACTICE-REVIEW.md`：来源 commit、84 条技巧筛选、DSH 适配、安全/不复制清单。
+- README/README.en 重构定位为**完整软件开发技能包**：明确通用层 vs 技术栈专项；Spring Boot/Vue/微信小程序是内置专项而非前提；Go/Rust/.NET/Kotlin/Swift/Node 使用通用技能 + 项目规范。
+- 同步 15 技能到 AGENTS、AGENTS.snippet、ARCHITECTURE、TRIGGER-MATRIX 与测试。
+
 ## 0.14.0 — 2026-12-19
 
 ### Added

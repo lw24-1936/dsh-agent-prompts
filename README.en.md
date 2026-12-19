@@ -1,10 +1,12 @@
 # dsh-agent-prompts
 
-**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: thirteen skills cover full-stack monolith/microservice development and debugging, Alibaba Java/F2E standards, Spring Boot, Python engineering, Vue 3, WeChat Mini Program and mobile, frontend visual design and resource selection, automatic software-engineering process selection, and engineering discipline from clarification to review. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/pyproject/package.json — no hard pins, no forced upgrades.**
+> A **complete software-development skill pack** for real delivery: stack-agnostic architecture, process, engineering discipline, and AI-assisted engineering, plus on-demand language/framework deep dives.
+
+**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: fifteen skills cover software architecture, requirement clarification and engineering discipline, TDD/debugging/review/delivery, software-engineering process selection, AI-assisted engineering, frontend design and standards, Python, Java/Spring, Vue, WeChat Mini Program, and more. Spring Boot, Vue 3, and WeChat Mini Program are built-in deep dives, not prerequisites; Go/Rust/.NET/Kotlin/Swift/Node and other projects use the stack-agnostic architecture/process/discipline skills plus the project's own conventions. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/pyproject/package.json/go.mod, etc. — no hard pins, no forced upgrades.**
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.14.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.15.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -29,7 +31,33 @@ Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (npm) or
 
 > Published on npm: https://www.npmjs.com/package/dsh-agent-prompts . DSH Plugin Hub's in-app catalog will list it after its index refreshes.
 
+## Scope (read first)
+
+| Scenario | How to use |
+|---|---|
+| Any language/framework, new project/module | `software-architecture` + `engineering-discipline` (+ `software-engineering-process` to choose a process) |
+| Go / Rust / .NET / Kotlin / Swift / Node / others | Stack-agnostic architecture/process/discipline + project conventions; do not force Java/Spring/Vue |
+| Python project/CLI/Web/data/automation | `python-engineering` |
+| Java/Spring Boot (monolith/microservices) | `alibaba-java-standards` + `spring-boot-engineering` + matching fullstack skill |
+| Frontend (React/Next/vanilla/Django templates, etc.) | `f2e-spec` + `frontend-design-craft`; add `vue3-engineering` for Vue 3 |
+| WeChat Mini Program/mobile | `wechat-miniprogram-engineering` (+ `frontend-design-craft`) |
+| Configuring AGENTS.md/skills/subagents/MCP/long sessions | `agentic-engineering` |
+| Clarifying requirements, writing specs, TDD, hard bugs, review/PR/handoff | `engineering-discipline` |
+
+**Spring Boot + Vue are deep-dive specializations, not the default architecture or a prerequisite.**
+
 ## Skills
+
+### Stack-agnostic engineering layer
+
+| Skill | Loads when | Covers |
+|---|---|---|
+| `software-architecture` | New system/module, API/data/consistency/reliability/security/deployment design, architecture review | Quality attributes, module boundaries, monolith vs services, API/event contracts, data ownership, reliability/observability, security, CI/CD |
+| `software-engineering-process` | New project/module/major change, planning, "which process?" | Automatic selection, flow library, DoR/DoD, evidence/review/delivery discipline |
+| `engineering-discipline` | Unclear requirements/terms, spec/tickets, TDD, hard bugs, review/PR, handoff | Grilling/domain model, vertical slices, red-green loop, tight feedback loop, two-axis review, PR/research/handoff |
+| `agentic-engineering` | Configuring AGENTS.md/skills/subagents/MCP, long sessions, cross-model/multi-agent | Context/memory, skill design, subagents/orchestration, minimal tool permissions, plan→execute→verify |
+
+### Stack-specific deep dives (load by project)
 
 | Skill | Loads when | Covers |
 |---|---|---|
@@ -59,7 +87,9 @@ skills/<name>.md       triggers + decision tables + core rules + resource index 
         ├── resources/vue3/                reactivity/components/ecosystem/debugging
         ├── resources/wechat-miniprogram/  workflow/framework/WXML/WXSS/mobile/review
         ├── resources/frontend-design/     brief/review/browser check/design checker
-        ├── resources/engineering/         evidence/review/delivery/simplify
+        ├── resources/architecture/        requirements/boundaries/API/data/reliability/security/delivery
+        ├── resources/agentic-engineering/ context/skills/subagents/MCP/verification/cross-model
+        ├── resources/engineering/         evidence/review/delivery/simplify + clarification/domain/TDD/review/handoff
         ├── resources/templates/           PROCESS/REQUIREMENTS/DESIGN/REVIEW/DELIVERY
         └── resources/scan-redlines.mjs    P0 scanner
 ```
@@ -117,8 +147,10 @@ Conservative checks: purple gradients, `transition: all`, lorem ipsum, missing `
 ## Examples
 
 ```text
-Use software-engineering-process to choose a process for this project.
+Use software-architecture to design this Go service's module boundaries, API, and data consistency.
 Use engineering-discipline to clarify this requirement, write a spec, and split it into tickets.
+Use agentic-engineering to improve this project's AGENTS.md and subagent review flow.
+Use software-engineering-process to choose a process for this project.
 Use spring-boot-engineering to design this module's API and tests.
 Use python-engineering to refactor this package's config and tests.
 Use vue3-engineering to refactor this composable.
@@ -126,6 +158,8 @@ Use wechat-miniprogram-engineering to build a Mini Program with login/payment.
 Use frontend-design-craft to review this landing page.
 Use fullstack-microservice-dev to scaffold a microservice project.
 ```
+
+> Without a framework-specific skill (e.g. Go/Rust/.NET/Kotlin/Swift/Node), use `software-architecture` + `engineering-discipline` + `agentic-engineering` and follow the project's own style/build/test commands. Do not switch the project to Spring Boot + Vue just to use this plugin.
 
 More prompts and overlap handling: [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md).
 
@@ -138,7 +172,7 @@ dsh-agent-prompts:
   disabled: [fullstack-microservice-debug]
 ```
 
-`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all thirteen. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all fifteen. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 
 ## Version policy
 
@@ -159,12 +193,15 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Registration, progressive disclosure, config, compatibility |
 | [SCANNER.md](./docs/SCANNER.md) | Scanner rules/config/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | Design checker usage/rules/limits |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 25 trigger examples and overlap handling |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 27 trigger examples and overlap handling |
 | [Frontend toolbox](./resources/frontend-design/toolbox.md) | Layout/color/type/icon/avatar/component/motion/shader tools |
 | [Design intelligence](./resources/frontend-design/design-intelligence.md) | Product type → design system/style/palette/type/anti-patterns |
 | [Review & finish](./resources/frontend-design/polish-and-review.md) | Change-scoped review/viewport audit/Floor-Reflex-Finish/fresh-context |
 | [Design skill calibration](./docs/DESIGN-SKILL-CALIBRATION.md) | Source-by-source comparison, gaps, over-generalizations, deliberate exclusions |
 | [mattpocock/skills review](./docs/MATTPOCOCK-SKILLS-REVIEW.md) | Engineering-discipline source, adoption map, risks, exclusions |
+| [claude-code-best-practice review](./docs/CLAUDE-CODE-BEST-PRACTICE-REVIEW.md) | Agentic-engineering source, 84 tips screening, DSH adaptation, exclusions |
+| [Software architecture resources](./resources/architecture/README.md) | Requirements/boundaries/API/data/reliability/security/delivery |
+| [Agentic engineering resources](./resources/agentic-engineering/README.md) | Context/memory/skills/subagents/MCP/verification |
 | [Frontend workflow](./resources/frontend-design/workflow.md) | Resource order from brief to acceptance |
 | [Source & license ledger](./resources/frontend-design/SOURCES.md) | Third-party license notes and recording template |
 | [WeChat Mini Program resources](./resources/wechat-miniprogram/README.md) | Workflow/framework/mobile standards/privacy-review-release/official sources |
@@ -233,5 +270,5 @@ No. They read local files only, do not execute target code, and do not access th
 - Plugin code and execution-layer rewrites: MIT (see [LICENSE](./LICENSE)).
 - Java rules: *Java Development Manual (Huangshan edition)* v1.7.1, copyright Alibaba Group; wrapper inspired by [Sxuan-Coder/alibaba-java-development-guide](https://github.com/Sxuan-Coder/alibaba-java-development-guide) (MIT).
 - Frontend rules: [alibaba/f2e-spec](https://github.com/alibaba/f2e-spec) (MIT).
-- Eight reference skills studied since 0.6.0, with an adoption map: [REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md).
+- Eight early reference skills studied since 0.6.0, plus later design/engineering sources: [REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md); see separate reviews for engineering discipline and agentic engineering.
 - Full notices: [NOTICE.md](./NOTICE.md).

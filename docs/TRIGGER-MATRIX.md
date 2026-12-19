@@ -1,6 +1,6 @@
 # 技能触发矩阵
 
-> 用于检查 13 个技能是否在正确场景被加载。它不是自动化测试（DSH 不在测试里跑模型），而是**回归样例 + 人工核对表**：每次改 description/技能名/新增技能后，用这组 prompt 复核。
+> 用于检查 15 个技能是否在正确场景被加载。它不是自动化测试（DSH 不在测试里跑模型），而是**回归样例 + 人工核对表**：每次改 description/技能名/新增技能后，用这组 prompt 复核。
 
 ## 1. 判定原则
 
@@ -39,6 +39,8 @@
 | 23 | 新建微信小程序，接登录和支付，准备提审 | `wechat-miniprogram-engineering` | `frontend-design-craft`、`spring-boot-engineering` | 小程序流程/移动规范/隐私审核 |
 | 24 | 新建 Python 包，配 pyproject/uv、Ruff、mypy、pytest，准备发布 | `python-engineering` | — | 项目结构/打包/类型/测试/安全 |
 | 25 | 先别写代码，帮我把这个需求问清楚，再拆成 tickets | `engineering-discipline` | `software-engineering-process` | 澄清 → spec → 垂直切片 |
+| 26 | 用 Go 写一个新服务，设计模块边界、API 和数据一致性 | `software-architecture` | `engineering-discipline`、`agentic-engineering` | 技术栈无关；项目现有规范 |
+| 27 | 这个项目 AGENTS.md 太长，子代理怎么分、MCP 要不要装？ | `agentic-engineering` | `engineering-discipline` | 上下文/权限/编排 |
 
 ## 3. 已知重叠与处理
 
@@ -51,6 +53,8 @@
 | `alibaba-java-standards` vs `spring-boot-engineering` | Java 语言/SQL 红线 → alibaba；Spring 结构与测试 → spring-boot |
 | `spring-boot-engineering` vs `python-engineering` | Java/Spring → spring-boot；Python/pyproject/pytest/FastAPI → python |
 | `software-engineering-process` vs `engineering-discipline` | 选流程/排期/DoD → software-engineering-process；澄清/spec/tickets/TDD/诊断/review → engineering-discipline |
+| `software-architecture` vs `engineering-discipline` | 系统/模块/API/数据/可靠性/安全架构 → software-architecture；需求澄清/TDD/调试/评审 → engineering-discipline |
+| `agentic-engineering` vs `software-engineering-process` | agent 配置/上下文/子代理/MCP → agentic-engineering；团队开发流程选择 → software-engineering-process |
 | `wechat-miniprogram-engineering` vs `f2e-spec` / `vue3-engineering` | 原生小程序 WXML/WXSS/wx.* → wechat；普通 H5/Vue/React → f2e/vue3；Taro/uni-app 框架层以框架文档为主，真机/审核仍用 wechat |
 
 ## 4. 复核方法

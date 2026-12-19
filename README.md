@@ -1,10 +1,12 @@
 # dsh-agent-prompts
 
-**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：13 个技能覆盖全栈单体/微服务开发与排障、阿里 Java/F2E 规约、Spring Boot、Python 工程、Vue 3、微信小程序与移动端、前端视觉设计与资源选型、软件工程流程自动选择，以及从澄清到评审的工程纪律。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json，不硬绑、不强制升级。**
+> 面向真实交付的**完整软件开发技能包**：技术栈无关的架构、流程、工程纪律与 AI 辅助工程，加上按需加载的语言/框架专项。
+
+**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：15 个技能覆盖软件架构、需求澄清与工程纪律、TDD/调试/评审/交付、软件工程流程、AI 辅助工程、前端设计与规范、Python、Java/Spring、Vue、微信小程序等。Spring Boot、Vue 3、微信小程序是内置专项，不是使用前提；Go/Rust/.NET/Kotlin/Swift/Node 等项目使用通用架构/流程/纪律技能 + 项目现有约定。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json/go.mod 等，不硬绑、不强制升级。**
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.14.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.15.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -32,19 +34,42 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 
 ## 为什么
 
-原来的规范是几份长文档：单体 1978 行 + 微服务 2719 行 + Java 手册约 2500 行 + 前端规范。直接贴进对话会：
+原来的规范是几份长文档：单体 1978 行 + 微服务 2719 行 + Java 手册约 2500 行 + 前端规范。直接贴进对话会挤占上下文、把不同技术栈混在一起、让大部分条文变成噪音。
 
-- 挤占上下文，且每次新会话都要重来；
-- 开发/排查、单体/微服务、Java/前端混在一起，靠人记该用哪份；
-- 大量条文不可判定，真正执行时反而变成噪音。
+本插件把「完整软件开发」拆成 **15 个按场景触发的技能**，并做四件事：
 
-本插件把它们拆成 **13 个按场景触发的技能**，并做三件事：
+1. **技术栈无关的通用层**：软件架构、流程选择、需求澄清/领域模型/spec/TDD/调试/评审/交接、AI 辅助工程，任何语言/框架都能用。
+2. **按需加载的专项层**：Java/Spring、Python、JS/TS、Vue 3、微信小程序、前端视觉与设计系统；通过 `pom.xml`、`pyproject.toml`、`package.json` 等自动判断，不把某一栈强加给所有项目。
+3. **渐进披露**：技能正文只放触发、决策表、核心规则、资源索引；长文在 `resources/`，命中哪节读哪节。
+4. **可执行化**：P0 红线、两个零依赖检查器、测试/真机/审核/设计验收门禁；技术版本跟随项目，不硬绑。
 
-1. **渐进披露**：技能正文只放触发、决策表、核心规则、资源索引；长文在 `resources/`，命中哪节读哪节。
-2. **可执行化**：P0 红线 + 两个零依赖检查器 + 提交前门禁，把“注意质量”变成能跑的命令。
-3. **工程纵深**：不只代码风格，还覆盖 Spring Boot 结构/事务/测试、Vue 3 组件/状态/测试、微信小程序移动端流程与审核、视觉设计评审与交付证据。
+## 适用范围（先看这里）
+
+| 场景 | 使用方式 |
+|---|---|
+| 任意语言/框架的新项目/新模块 | `software-architecture` + `engineering-discipline`（+ `software-engineering-process` 选流程） |
+| Go / Rust / .NET / Kotlin / Swift / Node / 其他 | 通用架构/流程/纪律技能 + 项目现有规范；没有对应专项技能时不强行套 Java/Spring/Vue |
+| Python 项目/CLI/Web/数据/自动化 | `python-engineering` |
+| Java/Spring Boot（单体/微服务） | `alibaba-java-standards` + `spring-boot-engineering` + 对应 fullstack 技能 |
+| 前端（React/Next/原生/Django 模板等） | `f2e-spec` + `frontend-design-craft`；Vue 3 额外加载 `vue3-engineering` |
+| 微信小程序/移动端 | `wechat-miniprogram-engineering`（+ `frontend-design-craft`） |
+| 配置 AGENTS.md/技能/子代理/MCP/长会话 | `agentic-engineering` |
+| 需要澄清需求、写 spec、TDD、排难 bug、评审/PR/交接 | `engineering-discipline` |
+
+**Spring Boot + Vue 是内置的深度专项，不是插件的前提或默认架构。**
 
 ## 技能矩阵
+
+### 通用工程层（技术栈无关）
+
+| 技能 | 何时加载 | 覆盖 |
+|---|---|---|
+| `software-architecture` | 新系统/模块、接口/数据/一致性/可靠性/安全/部署设计、架构评审 | 质量属性、模块边界、单体/服务取舍、API/事件契约、数据所有权、可靠性/可观测性、安全、CI/CD |
+| `software-engineering-process` | 新项目/新模块/大改动、排期、问“用什么流程” | 自动选择算法、流程库、DoR/DoD、证据/审查/交付纪律 |
+| `engineering-discipline` | 需求/术语不清、拆 spec/tickets、TDD、难 bug、review/PR、交接 | grill/领域模型、垂直切片、红绿循环、紧反馈回路、双轴评审、PR/研究/交接 |
+| `agentic-engineering` | 配置 AGENTS.md/技能/子代理/MCP、长会话、跨模型/多代理 | 上下文/记忆、技能设计、子代理/编排、工具最小权限、计划→执行→验证 |
+
+### 技术栈专项（按项目加载）
 
 | 技能 | 何时加载 | 覆盖 |
 |---|---|---|
@@ -62,7 +87,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `fullstack-microservice-dev` | 微服务开发 | Nacos / Gateway / OpenFeign / Sentinel / Seata、Maven 多模块、拆分/网关/事务 |
 | `fullstack-microservice-debug` | 微服务链路故障 | 注册失败、网关 404、Feign 超时、熔断、Seata、MQ 堆积 |
 
-**组合方式**：全栈技能管架构/技术栈/门禁；Java/Spring 写法交给 `alibaba-java-standards` / `spring-boot-engineering`；Python 工程交给 `python-engineering`；前端/Vue 写法交给 `f2e-spec` / `vue3-engineering`；微信小程序交给 `wechat-miniprogram-engineering`（移动端设计与资源可联动 `frontend-design-craft`）；页面视觉与设计评审交给 `frontend-design-craft`；流程选择交给 `software-engineering-process`；流程内的澄清、spec、TDD、调试、评审交给 `engineering-discipline`。
+**组合方式**：先加载 `software-architecture`（怎么设计）与 `software-engineering-process`（怎么组织流程）；执行中用 `engineering-discipline`（澄清/spec/TDD/调试/评审）；Agent 配置与长任务用 `agentic-engineering`。语言/框架专项按项目叠加：Java/Spring 用 `alibaba-java-standards` / `spring-boot-engineering`；Python 用 `python-engineering`；前端用 `f2e-spec` / `frontend-design-craft`，Vue 3 再叠加 `vue3-engineering`；微信小程序用 `wechat-miniprogram-engineering`。没有对应专项技能时，不强行套用某一栈，按项目现有规范和构建/测试命令执行。
 
 ## 它如何工作
 
@@ -76,7 +101,9 @@ skills/<name>.md         触发条件 + 决策表 + 核心规则 + 资源索引 
         ├── resources/vue3/                响应式/组件/生态/调试
         ├── resources/wechat-miniprogram/  流程/框架/WXML/WXSS/移动规范/审核发布
         ├── resources/frontend-design/     brief/评审/浏览器验收/设计检查器
-        ├── resources/engineering/         证据/审查/交付/简化
+        ├── resources/architecture/        质量属性/边界/API/数据/可靠性/安全/交付
+        ├── resources/agentic-engineering/ 上下文/技能/子代理/MCP/验证/跨模型
+        ├── resources/engineering/         证据/审查/交付/简化 + 澄清/领域/TDD/评审/交接
         ├── resources/templates/           PROCESS/REQUIREMENTS/DESIGN/REVIEW/DELIVERY
         └── resources/scan-redlines.mjs    P0 红线扫描器
 ```
@@ -167,8 +194,11 @@ npx dsh-agent-prompts-design --root . --fail-on P1
 ## 快速示例
 
 ```text
-用 software-engineering-process 判断这个项目该用什么流程
+用 software-architecture 设计这个 Go 服务的模块边界、API 和数据一致性
 用 engineering-discipline 先澄清这个需求，写 spec 并拆成 tickets
+用 agentic-engineering 优化这个项目的 AGENTS.md 和子代理审查流程
+用 software-engineering-process 判断这个项目该用什么流程
+用 technology-specific 技能前先检测项目技术栈
 用 spring-boot-engineering 设计这个模块的 API 和测试
 用 python-engineering 重构这个包的配置和测试
 用 alibaba-java-standards 检查这个 Service
@@ -179,6 +209,8 @@ npx dsh-agent-prompts-design --root . --fail-on P1
 用 fullstack-microservice-dev 规范帮我搭骨架
 用 fullstack-monolith-debug 流程排查这个 500
 ```
+
+> 没有专门的 Go/Rust/.NET/Kotlin/Swift/Node 技能时，用 `software-architecture` + `engineering-discipline` + `agentic-engineering`，代码风格/构建/测试命令跟随项目；不要为了用插件强行改成 Spring Boot + Vue。
 
 更完整的触发样例（含“哪个技能优先”）见 [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md)。
 
@@ -222,17 +254,20 @@ dsh-agent-prompts:
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | 插件注册、渐进披露、配置、兼容性 |
 | [SCANNER.md](./docs/SCANNER.md) | 红线扫描器完整规则/配置/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | 设计检查器用法/规则/限制 |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 25 条触发样例与重叠处理 |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 27 条触发样例与重叠处理 |
 | [前端资源工具箱](./resources/frontend-design/toolbox.md) | 布局/配色/字体/图标/头像/组件/动效/Shader 工具与选型 |
 | [设计智能](./resources/frontend-design/design-intelligence.md) | 产品类型→设计系统/风格/色板/字体/反模式 |
 | [评审与 Finish](./resources/frontend-design/polish-and-review.md) | 变更范围评审/视口审计/Floor-Reflex-Finish/fresh-context |
 | [设计 Skill 比对](./docs/DESIGN-SKILL-CALIBRATION.md) | 5 个来源逐文件比对、缺失/过度概括/不照搬清单 |
 | [mattpocock/skills 审查](./docs/MATTPOCOCK-SKILLS-REVIEW.md) | 工程纪律来源、吸收映射、风险与不复制清单 |
+| [claude-code-best-practice 审查](./docs/CLAUDE-CODE-BEST-PRACTICE-REVIEW.md) | Agentic engineering 来源、84 条技巧筛选、DSH 适配与不复制清单 |
+| [软件架构资源](./resources/architecture/README.md) | 需求/边界/API/数据/可靠性/安全/交付 |
+| [Agentic engineering 资源](./resources/agentic-engineering/README.md) | 上下文/记忆/技能/子代理/MCP/验证 |
 | [前端资源工作流](./resources/frontend-design/workflow.md) | 从 brief 到验收的资源使用顺序 |
 | [资源来源与许可](./resources/frontend-design/SOURCES.md) | 第三方资源许可清单与记录模板 |
 | [微信小程序资源](./resources/wechat-miniprogram/README.md) | 开发流程/框架/移动规范/隐私审核发布/官方来源 |
 | [Python 工程资源](./resources/python/README.md) | 项目结构/类型/测试/CLI/Web/数据/安全/官方来源 |
-| [REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md) | 8 个参考 Skill 的吸收映射与“未照搬”清单 |
+| [REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md) | 早期 8 个参考 + 后续设计/工程来源的吸收映射与“未照搬”清单 |
 | [SKILL-AUTHORING.md](./docs/SKILL-AUTHORING.md) | 技能编写实践 |
 | [CHANGELOG.md](./CHANGELOG.md) | 版本变更 |
 | [PUBLISH.md](./PUBLISH.md) | 发布/市场提交记录 |
@@ -303,7 +338,7 @@ P3C/PMD/ESLint 是完整规则引擎；本包是**上下文加载 + 启发式门
 - 插件代码与执行层改写：MIT，见 [LICENSE](./LICENSE)。
 - Java 规约：《Java 开发手册（黄山版）》v1.7.1，版权归阿里巴巴集团；封装参考 [Sxuan-Coder/alibaba-java-development-guide](https://github.com/Sxuan-Coder/alibaba-java-development-guide)（MIT）。
 - 前端规约：[alibaba/f2e-spec](https://github.com/alibaba/f2e-spec)（MIT）。
-- 0.6.0 起参考的 8 个公开 Skill/仓库及“未照搬”清单：[REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md)。
+- 0.6.0 起参考的早期 8 个公开 Skill/仓库 + 后续设计/工程来源的吸收映射与“未照搬”清单：[REFERENCE-SKILL-ANALYSIS.md](./docs/REFERENCE-SKILL-ANALYSIS.md)（工程纪律与 Agentic engineering 另见各自审查记录）。
 - 完整第三方声明：[NOTICE.md](./NOTICE.md)。
 
 ---
