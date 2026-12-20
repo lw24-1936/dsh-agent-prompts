@@ -52,6 +52,7 @@ resources/frontend-design/check-design.mjs
 | `agentic-engineering/` | 上下文/记忆、技能、子代理/MCP、验证、跨模型、反模式 |
 | `security-assistant/` | Trivy 工作流、分诊/修复、CI/供应链、反模式 |
 | `wechat-ai-mode/` | 官方 wxa-skills-generate/validate 完整规则/refs/scripts、MIT LICENSE、适配说明 |
+| `ponytail/` | 最小完整改动、评审/审计、shortcut 债务、task-to-pr、反模式、来源 |
 | `wechat-miniprogram/` | 小程序开发流程/框架/WXML/WXSS/移动端规范/隐私审核发布/官方来源 |
 | `examples/` | before/after 示例 |
 | `reference/` | 历史原文（版本锁定不生效） |
@@ -67,7 +68,7 @@ dsh-agent-prompts:
 
 - `only` / `disabled` 必须是字符串数组；非法类型忽略并 warn；重复名去重；未知名 warn。
 - `only` 优先于 `disabled`。
-- 不传时注册全部 18 个技能。
+- 不传时注册全部 19 个技能。
 
 ## 6. 版本策略
 

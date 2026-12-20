@@ -2,11 +2,11 @@
 
 > A **complete software-development skill pack** for real delivery: stack-agnostic architecture, process, engineering discipline, and AI-assisted engineering, plus on-demand language/framework deep dives.
 
-**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: eighteen skills cover software architecture, requirement clarification and engineering discipline, TDD/debugging/review/delivery, software-engineering process selection, AI-assisted engineering, a Trivy-powered security assistant, frontend design and standards, Python, Java/Spring, Vue, WeChat Mini Program (including AI-mode generate/validate), and more. Spring Boot, Vue 3, and WeChat Mini Program are built-in deep dives, not prerequisites; Go/Rust/.NET/Kotlin/Swift/Node and other projects use the stack-agnostic architecture/process/discipline skills plus the project's own conventions. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/pyproject/package.json/go.mod, etc. — no hard pins, no forced upgrades.**
+**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: nineteen skills cover software architecture, requirement clarification and engineering discipline, TDD/debugging/review/delivery, software-engineering process selection, AI-assisted engineering, a Trivy-powered security assistant, Ponytail minimal-change delivery/quality audit, frontend design and standards, Python, Java/Spring, Vue, WeChat Mini Program (including AI-mode generate/validate), and more. Spring Boot, Vue 3, and WeChat Mini Program are built-in deep dives, not prerequisites; Go/Rust/.NET/Kotlin/Swift/Node and other projects use the stack-agnostic architecture/process/discipline skills plus the project's own conventions. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/pyproject/package.json/go.mod, etc. — no hard pins, no forced upgrades.**
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.17.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.18.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -45,6 +45,7 @@ Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (npm) or
 | Configuring AGENTS.md/skills/subagents/MCP/long sessions | `agentic-engineering` |
 | Dependency/image/IaC/secret/license scanning, SBOM, vulnerability triage | `security-assistant` (Trivy; install locally/in CI, never auto-downloaded) |
 | Clarifying requirements, writing specs, TDD, hard bugs, review/PR/handoff | `engineering-discipline` |
+| Minimal-change/YAGNI/de-bloat, Ponytail-style review/audit/debt/task-to-PR | `ponytail` |
 
 **Spring Boot + Vue are deep-dive specializations, not the default architecture or a prerequisite.**
 
@@ -59,6 +60,7 @@ Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (npm) or
 | `engineering-discipline` | Unclear requirements/terms, spec/tickets, TDD, hard bugs, review/PR, handoff | Grilling/domain model, vertical slices, red-green loop, tight feedback loop, two-axis review, PR/research/handoff |
 | `agentic-engineering` | Configuring AGENTS.md/skills/subagents/MCP, long sessions, cross-model/multi-agent | Context/memory, skill design, subagents/orchestration, minimal tool permissions, plan→execute→verify |
 | `security-assistant` | Dependency/image/IaC/K8s/secret/license scanning, SBOM, CI gate, triage | Trivy targets/scanners, SARIF/JSON, triage/fix/rescan, VEX/ignore, offline/supply chain |
+| `ponytail` | Minimal-change/YAGNI/de-bloat; connected-code review/whole-repo audit; shortcut debt; explicitly authorized task-to-PR | Six-step minimal-change ladder, lite/full/ultra, correctness/risk/scale first, concrete-case findings, read-only audit/ledger, fresh-reviewer loop |
 
 ### Stack-specific deep dives (load by project)
 
@@ -73,8 +75,6 @@ Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (npm) or
 | `wxa-skills-generate` | Turn Mini Program page capabilities into AI atomic APIs/skill subpackages | Tencent official: clarify→source/auth/JSAPI→atomic API design→skills/ generation→config; sensitive APIs excluded; generate only |
 | `wxa-skills-validate` | Validate/fix Mini Program AI skills output | Tencent official: V001–V021 static+preview, device execute, component render 5 checks, report/DELIVERY; sensitive APIs skipped by default |
 | `frontend-design-craft` | Designing/changing/reviewing pages, landing pages, dashboards, design systems | Brief/visual direction, design intelligence, review/finish, four-viewport browser check, anti-slop, frontend toolbox, design checker |
-| `software-engineering-process` | New project/module/major change, planning, "which process?" | Automatic selection, flow library, DoR/DoD, evidence/review/delivery discipline |
-| `engineering-discipline` | Unclear requirements/terms, spec/tickets, TDD, hard bugs, review/PR, handoff | Grilling/domain model, vertical slices, red-green loop, tight feedback loop, two-axis review, PR/research/handoff |
 | `fullstack-monolith-dev` | Monolith full-stack development | Vue + Spring Boot stack, environments, RBAC, docs, gates |
 | `fullstack-monolith-debug` | Monolith failures | 500/401/403/404, data inconsistency, slow queries, middleware |
 | `fullstack-microservice-dev` | Microservice development | Nacos/Gateway/OpenFeign/Sentinel/Seata, multi-module |
@@ -96,6 +96,7 @@ skills/<name>.md       triggers + decision tables + core rules + resource index 
         ├── resources/agentic-engineering/ context/skills/subagents/MCP/verification/cross-model
         ├── resources/security-assistant/  Trivy scanning/triage/CI supply-chain/anti-patterns
         ├── resources/wechat-ai-mode/     official wxa-skills-generate/validate rules/refs/scripts
+        ├── resources/ponytail/           minimal change/review+audit/debt/task-to-PR/anti-patterns
         ├── resources/engineering/         evidence/review/delivery/simplify + clarification/domain/TDD/review/handoff
         ├── resources/templates/           PROCESS/REQUIREMENTS/DESIGN/REVIEW/DELIVERY
         └── resources/scan-redlines.mjs    P0 scanner
@@ -160,6 +161,8 @@ Use agentic-engineering to improve this project's AGENTS.md and subagent review 
 Use security-assistant to scan dependencies, secrets, and container images and rank remediation.
 Use wxa-skills-generate to turn product search and order management into Mini Program AI skills.
 Use wxa-skills-validate to validate ./skills and verify atomic APIs/components.
+Use ponytail to fix this bug with the smallest complete change and point out deletable code.
+Use ponytail audit to audit this repository with concrete-case findings.
 Use software-engineering-process to choose a process for this project.
 Use spring-boot-engineering to design this module's API and tests.
 Use python-engineering to refactor this package's config and tests.
@@ -182,7 +185,7 @@ dsh-agent-prompts:
   disabled: [fullstack-microservice-debug]
 ```
 
-`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all eighteen. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all nineteen. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 
 ## Version policy
 
@@ -203,7 +206,7 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Registration, progressive disclosure, config, compatibility |
 | [SCANNER.md](./docs/SCANNER.md) | Scanner rules/config/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | Design checker usage/rules/limits |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 30 trigger examples and overlap handling |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 31 trigger examples and overlap handling |
 | [Frontend toolbox](./resources/frontend-design/toolbox.md) | Layout/color/type/icon/avatar/component/motion/shader tools |
 | [Design intelligence](./resources/frontend-design/design-intelligence.md) | Product type → design system/style/palette/type/anti-patterns |
 | [Review & finish](./resources/frontend-design/polish-and-review.md) | Change-scoped review/viewport audit/Floor-Reflex-Finish/fresh-context |
@@ -212,6 +215,8 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [claude-code-best-practice review](./docs/CLAUDE-CODE-BEST-PRACTICE-REVIEW.md) | Agentic-engineering source, 84 tips screening, DSH adaptation, exclusions |
 | [Trivy security-assistant review](./docs/TRIVY-SECURITY-REVIEW.md) | Security-scanning source, capabilities/risks/boundaries, license, exclusions |
 | [WeChat AI-mode skills review](./docs/WXA-AI-MODE-SKILLS-REVIEW.md) | Official generate/validate source, version mismatch, DSH adaptation, safety boundaries, not-yet-run items |
+| [Ponytail review](./docs/PONYTAIL-REVIEW.md) | Minimal-change/review/audit/debt/task-to-PR source, benchmark limits, risks, adaptation |
+| [Ponytail resources](./resources/ponytail/README.md) | Minimal-change/review+audit/debt/task-to-PR/anti-patterns |
 | [WeChat AI-mode resources](./resources/wechat-ai-mode/README.md) | Official rules/refs/scripts, prerequisites, flow, safety boundaries |
 | [Software architecture resources](./resources/architecture/README.md) | Requirements/boundaries/API/data/reliability/security/delivery |
 | [Agentic engineering resources](./resources/agentic-engineering/README.md) | Context/memory/skills/subagents/MCP/verification |

@@ -131,14 +131,23 @@ Further Notes
 
 摘要：`engineering/writing-for-agents.md`。
 
-## 十一、边界与不自带的东西
+## 十一、极简交付模式（Ponytail）
+
+当用户说「ponytail」「be lazy」「最简方案」「YAGNI」「过度设计/代码臃肿」，或要求按最省代码的方式实现、review/审计后给删减建议时，加载 `ponytail`：
+
+- 先读完改动触及的代码/调用方，再取最小可行方案；对方案懒，对完整改动（调用方/测试/fixture）不懒。
+- 本技能的双轴 review 仍负责 Standards/Spec；`ponytail` 的 review/audit 补充「正确→安全→预期负载→测试→性能→精简」的关联代码阅读与可执行 finding。
+- 不得用极简为由跳过信任边界校验、数据丢失处理、安全、可访问性、项目 P0 红线、必要测试/真机检查或用户明确要求。
+- 资源：`ponytail/README.md`。
+
+## 十二、边界与不自带的东西
 
 - 不自动操作外部 issue tracker、不自动关闭 issue、不自动创建 PR、不自动提交/推送；除非用户明确授权且环境可用。
 - 不依赖 Claude Code `Skill tool`、`/setup-matt-pocock-skills`、`agents/openai.yaml`、GitHub/GitLab MCP 或 Claude 插件清单；按 DSH 技能加载与现有工具适配。
 - 不复制其 `.scratch` 外部 tracker 绑定、`wizard` 的 bash/`.env` 自动写入、`wayfinder`/`triage` 的 issue 状态机实现；需要时作为独立、显式授权的操作。
 - 不把 `GLOSSARY.md` 变成 spec；不把 ADR 写成日记；不把测试写成实现镜像。
 
-## 十二、自检
+## 十三、自检
 
 - [ ] 需要澄清时，问题只问前沿决定；事实已先查；推荐答案明确。
 - [ ] glossary/ADR 只在真实术语/决策确定时更新；命名一致。
@@ -148,3 +157,4 @@ Further Notes
 - [ ] 难 bug 有紧、红、确定、快的反馈回路；根因有证据；清理完成。
 - [ ] 两轴评审独立执行，未合并排名；每条 finding 有引用。
 - [ ] 未越权修改 issue/提交/PR；交接/研究有引用与脱敏。
+- [ ] 使用极简模式时未削减安全/校验/错误处理/可访问性/必要测试；极简 finding 有具体触发案例。

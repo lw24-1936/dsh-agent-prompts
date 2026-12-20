@@ -2,11 +2,11 @@
 
 > 面向真实交付的**完整软件开发技能包**：技术栈无关的架构、流程、工程纪律与 AI 辅助工程，加上按需加载的语言/框架专项。
 
-**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：18 个技能覆盖软件架构、需求澄清与工程纪律、TDD/调试/评审/交付、软件工程流程、AI 辅助工程、安全助手（Trivy）、前端设计与规范、Python、Java/Spring、Vue、微信小程序（含 AI 开发模式生成/校验）等。Spring Boot、Vue 3、微信小程序是内置专项，不是使用前提；Go/Rust/.NET/Kotlin/Swift/Node 等项目使用通用架构/流程/纪律技能 + 项目现有约定。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json/go.mod 等，不硬绑、不强制升级。**
+**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：19 个技能覆盖软件架构、需求澄清与工程纪律、TDD/调试/评审/交付、软件工程流程、AI 辅助工程、安全助手（Trivy）、Ponytail 极简交付/质量审计、前端设计与规范、Python、Java/Spring、Vue、微信小程序（含 AI 开发模式生成/校验）等。Spring Boot、Vue 3、微信小程序是内置专项，不是使用前提；Go/Rust/.NET/Kotlin/Swift/Node 等项目使用通用架构/流程/纪律技能 + 项目现有约定。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json/go.mod 等，不硬绑、不强制升级。**
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.17.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.18.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -36,7 +36,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 
 原来的规范是几份长文档：单体 1978 行 + 微服务 2719 行 + Java 手册约 2500 行 + 前端规范。直接贴进对话会挤占上下文、把不同技术栈混在一起、让大部分条文变成噪音。
 
-本插件把「完整软件开发」拆成 **18 个按场景触发的技能**，并做四件事：
+本插件把「完整软件开发」拆成 **19 个按场景触发的技能**，并做四件事：
 
 1. **技术栈无关的通用层**：软件架构、流程选择、需求澄清/领域模型/spec/TDD/调试/评审/交接、AI 辅助工程，任何语言/框架都能用。
 2. **按需加载的专项层**：Java/Spring、Python、JS/TS、Vue 3、微信小程序、前端视觉与设计系统；通过 `pom.xml`、`pyproject.toml`、`package.json` 等自动判断，不把某一栈强加给所有项目。
@@ -57,6 +57,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | 配置 AGENTS.md/技能/子代理/MCP/长会话 | `agentic-engineering` |
 | 依赖/镜像/IaC/密钥/许可证安全扫描、SBOM、漏洞分诊 | `security-assistant`（Trivy，需本机/CI 安装；不自动下载） |
 | 需要澄清需求、写 spec、TDD、排难 bug、评审/PR/交接 | `engineering-discipline` |
+| 要求最简方案/YAGNI/去臃肿，或按 Ponytail 做量评审/审计/债务/任务到 PR | `ponytail` |
 
 **Spring Boot + Vue 是内置的深度专项，不是插件的前提或默认架构。**
 
@@ -71,6 +72,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `engineering-discipline` | 需求/术语不清、拆 spec/tickets、TDD、难 bug、review/PR、交接 | grill/领域模型、垂直切片、红绿循环、紧反馈回路、双轴评审、PR/研究/交接 |
 | `agentic-engineering` | 配置 AGENTS.md/技能/子代理/MCP、长会话、跨模型/多代理 | 上下文/记忆、技能设计、子代理/编排、工具最小权限、计划→执行→验证 |
 | `security-assistant` | 依赖/镜像/IaC/K8s/密钥/许可证扫描、SBOM、CI 安全门禁、漏洞分诊 | Trivy 目标/扫描器、SARIF/JSON、分诊/修复/重扫、VEX/ignore、离线/供应链 |
+| `ponytail` | 最简方案/YAGNI/去臃肿；关联代码的 review/whole-repo audit；shortcut 债务；显式授权 task-to-pr | 六级最小改动阶梯、lite/full/ultra、错误/风险/规模优先、具体案例 finding、只读审计/账本、fresh reviewer 循环 |
 
 ### 技术栈专项（按项目加载）
 
@@ -85,14 +87,12 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `wxa-skills-generate` | 把小程序页面能力做成 AI 原子接口/技能分包 | Tencent 官方：澄清→源码/鉴权/JSAPI→原子接口设计→skills/ 生成→配置；敏感接口默认不暴露；只生成，交棒 validate |
 | `wxa-skills-validate` | 校验/修复小程序 AI skills 产物 | Tencent 官方：V001–V021 静态+preview、真机 execute、组件 render 5 项核对、report/DELIVERY；敏感接口默认不执行 |
 | `frontend-design-craft` | 做/改/评审页面、落地页、后台、设计系统 | brief/视觉方向、设计智能、评审/Finish、多视口浏览器验收、反 AI 味、前端资源工具箱、设计检查器 |
-| `software-engineering-process` | 新项目/新模块/大改动、排期、问“用什么流程” | 自动选择算法、流程库、DoR/DoD、证据/审查/交付纪律 |
-| `engineering-discipline` | 需求/术语不清、拆 spec/tickets、TDD、难 bug、review/PR、交接 | grill/领域模型、垂直切片、红绿循环、紧反馈回路、双轴评审、PR/研究/交接 |
 | `fullstack-monolith-dev` | 单体全栈开发 | Vue + TS + Vite + Pinia / Spring Boot + JDK + MyBatis-Plus + Sa-Token、四套环境、RBAC、双文档、门禁 |
 | `fullstack-monolith-debug` | 单体故障 | 500/401/403/404、数据不一致、慢查询、中间件 |
 | `fullstack-microservice-dev` | 微服务开发 | Nacos / Gateway / OpenFeign / Sentinel / Seata、Maven 多模块、拆分/网关/事务 |
 | `fullstack-microservice-debug` | 微服务链路故障 | 注册失败、网关 404、Feign 超时、熔断、Seata、MQ 堆积 |
 
-**组合方式**：先加载 `software-architecture`（怎么设计）与 `software-engineering-process`（怎么组织流程）；执行中用 `engineering-discipline`（澄清/spec/TDD/调试/评审）；Agent 配置与长任务用 `agentic-engineering`。语言/框架专项按项目叠加：Java/Spring 用 `alibaba-java-standards` / `spring-boot-engineering`；Python 用 `python-engineering`；前端用 `f2e-spec` / `frontend-design-craft`，Vue 3 再叠加 `vue3-engineering`；微信小程序用 `wechat-miniprogram-engineering`。没有对应专项技能时，不强行套用某一栈，按项目现有规范和构建/测试命令执行。
+**组合方式**：先加载 `software-architecture`（怎么设计）与 `software-engineering-process`（怎么组织流程）；执行中用 `engineering-discipline`（澄清/spec/TDD/调试/评审）；Agent 配置与长任务用 `agentic-engineering`；要求最简/YAGNI/审计/债务/任务到 PR 时用 `ponytail`。语言/框架专项按项目叠加：Java/Spring 用 `alibaba-java-standards` / `spring-boot-engineering`；Python 用 `python-engineering`；前端用 `f2e-spec` / `frontend-design-craft`，Vue 3 再叠加 `vue3-engineering`；微信小程序用 `wechat-miniprogram-engineering`。没有对应专项技能时，不强行套用某一栈，按项目现有规范和构建/测试命令执行。
 
 ## 它如何工作
 
@@ -110,6 +110,7 @@ skills/<name>.md         触发条件 + 决策表 + 核心规则 + 资源索引 
         ├── resources/agentic-engineering/ 上下文/技能/子代理/MCP/验证/跨模型
         ├── resources/security-assistant/  Trivy 扫描/分诊/CI 供应链/反模式
         ├── resources/wechat-ai-mode/     官方 wxa-skills-generate/validate 完整规则/refs/scripts
+        ├── resources/ponytail/           最小改动/评审审计/债务/task-to-pr/反模式
         ├── resources/engineering/         证据/审查/交付/简化 + 澄清/领域/TDD/评审/交接
         ├── resources/templates/           PROCESS/REQUIREMENTS/DESIGN/REVIEW/DELIVERY
         └── resources/scan-redlines.mjs    P0 红线扫描器
@@ -207,6 +208,8 @@ npx dsh-agent-prompts-design --root . --fail-on P1
 用 security-assistant 扫描依赖、密钥和容器镜像，输出修复优先级
 用 wxa-skills-generate 把商品检索和订单管理做成小程序 AI 的 SKILL
 用 wxa-skills-validate 校验 ./skills 目录并跑通原子接口/组件
+用 ponytail 按最简方案修这个 bug，并指出可以删掉的代码
+用 ponytail audit 审这个仓库，只报有具体触发案例的问题
 用 software-engineering-process 判断这个项目该用什么流程
 用 technology-specific 技能前先检测项目技术栈
 用 spring-boot-engineering 设计这个模块的 API 和测试
@@ -264,7 +267,7 @@ dsh-agent-prompts:
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | 插件注册、渐进披露、配置、兼容性 |
 | [SCANNER.md](./docs/SCANNER.md) | 红线扫描器完整规则/配置/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | 设计检查器用法/规则/限制 |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 30 条触发样例与重叠处理 |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 31 条触发样例与重叠处理 |
 | [前端资源工具箱](./resources/frontend-design/toolbox.md) | 布局/配色/字体/图标/头像/组件/动效/Shader 工具与选型 |
 | [设计智能](./resources/frontend-design/design-intelligence.md) | 产品类型→设计系统/风格/色板/字体/反模式 |
 | [评审与 Finish](./resources/frontend-design/polish-and-review.md) | 变更范围评审/视口审计/Floor-Reflex-Finish/fresh-context |
@@ -273,6 +276,8 @@ dsh-agent-prompts:
 | [claude-code-best-practice 审查](./docs/CLAUDE-CODE-BEST-PRACTICE-REVIEW.md) | Agentic engineering 来源、84 条技巧筛选、DSH 适配与不复制清单 |
 | [Trivy 安全助手审查](./docs/TRIVY-SECURITY-REVIEW.md) | 安全扫描来源、能力/风险/边界、许可证与不复制清单 |
 | [微信小程序 AI Skills 审查](./docs/WXA-AI-MODE-SKILLS-REVIEW.md) | 官方 generate/validate 来源、版本不一致、DSH 适配、安全边界与未执行项 |
+| [Ponytail 审查](./docs/PONYTAIL-REVIEW.md) | 极简交付/评审/审计/债务/task-to-pr 来源、基准局限、风险与适配 |
+| [Ponytail 资源](./resources/ponytail/README.md) | 最小改动/评审审计/债务/task-to-pr/反模式 |
 | [微信 AI 开发模式资源](./resources/wechat-ai-mode/README.md) | 官方完整规则/refs/scripts、前置条件、流程与安全边界 |
 | [软件架构资源](./resources/architecture/README.md) | 需求/边界/API/数据/可靠性/安全/交付 |
 | [Agentic engineering 资源](./resources/agentic-engineering/README.md) | 上下文/记忆/技能/子代理/MCP/验证 |

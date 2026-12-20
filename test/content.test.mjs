@@ -22,6 +22,7 @@ const SKILL_FILES = [
   'frontend-design-craft.md',
   'software-engineering-process.md',
   'engineering-discipline.md',
+  'ponytail.md',
   'software-architecture.md',
   'agentic-engineering.md',
   'security-assistant.md',
@@ -57,7 +58,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.17.0');
+  assert.equal(pkg.version, '0.18.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -75,7 +76,7 @@ test('README carries the dsh-plugin.org listing badge', () => {
   }
 });
 
-test('all eighteen skills exist, are unique, and fit the catalog description cap', () => {
+test('all nineteen skills exist, are unique, and fit the catalog description cap', () => {
   const names = new Set();
   for (const file of SKILL_FILES) {
     const path = join(ROOT, 'skills', file);
@@ -87,7 +88,7 @@ test('all eighteen skills exist, are unique, and fit the catalog description cap
     assert.ok(!names.has(file), `duplicate skill file ${file}`);
     names.add(file);
   }
-  assert.equal(SKILL_FILES.length, 18);
+  assert.equal(SKILL_FILES.length, 19);
 });
 
 test('catalog descriptions are unique, version-agnostic, and under 500 chars', () => {
@@ -241,11 +242,18 @@ test('resource references in skill bodies resolve', () => {
     'wechat-ai-mode/official/wxa-skills-validate/scripts/lib.mjs',
     'wechat-ai-mode/official/wxa-skills-validate/scripts/render.mjs',
     'wechat-ai-mode/official/wxa-skills-validate/scripts/validate.mjs',
+    'ponytail/README.md',
+    'ponytail/minimal-change.md',
+    'ponytail/review-and-audit.md',
+    'ponytail/debt.md',
+    'ponytail/task-to-pr.md',
+    'ponytail/anti-patterns.md',
+    'ponytail/SOURCES.md',
     'scan-redlines.mjs',
   ]);
   for (const file of SKILL_FILES) {
     const content = read(join('skills', file));
-    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|wxa-skills-generate|wxa-skills-validate|wechat-ai-mode|engineering|architecture|agentic-engineering|security-assistant)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
+    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|wxa-skills-generate|wxa-skills-validate|wechat-ai-mode|engineering|ponytail|architecture|agentic-engineering|security-assistant)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
       const ref = match[1];
       assert.ok(known.has(ref), `${file} references unknown resource ${ref}`);
       assert.ok(existsSync(join(ROOT, 'resources', ref)), `${file} references missing ${ref}`);
@@ -564,6 +572,23 @@ test('security assistant skill and Trivy source review are wired', () => {
   assert.match(sources, /Apache/);
 });
 
+test('Ponytail minimal-change mode, review/audit/debt, and source review are wired', () => {
+  const skill = read('skills/ponytail.md');
+  for (const token of ['lite', 'full', 'ultra', 'YAGNI', 'shortcut:', 'ponytail-review', 'ponytail-audit', 'ponytail-debt', 'ponytail-task-to-pr', '不自动合并', '安全']) {
+    assert.ok(skill.includes(token), `ponytail skill missing ${token}`);
+  }
+  const review = read('docs/PONYTAIL-REVIEW.md');
+  for (const token of ['c01848810e995f356b91dfcf5d1d24fa8c5dda67', 'MIT', 'benchmark', 'task-to-pr', '未运行', 'hooks']) {
+    assert.ok(review.includes(token), `Ponytail review missing ${token}`);
+  }
+  const sources = read('resources/ponytail/SOURCES.md');
+  assert.match(sources, /DietrichGebert\/ponytail/);
+  assert.match(sources, /MIT/);
+  const discipline = read('skills/engineering-discipline.md');
+  assert.match(discipline, /ponytail/);
+  assert.match(discipline, /极简/);
+});
+
 test('WeChat AI-mode generate/validate and official MIT engines are wired', () => {
   const gen = read('skills/wxa-skills-generate.md');
   for (const token of ['wxa-skills-validate', 'lazyCodeLoading', 'requiredComponents', '独立分包', 'JSAPI', '不可逆', 'handoff', 'wxa-skills-generate/SKILL.md']) {
@@ -624,8 +649,11 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.17.0, 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
+test('CHANGELOG records 0.18.0, 0.17.0, 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.18\.0/);
+  assert.match(changelog, /ponytail/);
+  assert.match(changelog, /PONYTAIL-REVIEW/);
   assert.match(changelog, /## 0\.17\.0/);
   assert.match(changelog, /wxa-skills-generate/);
   assert.match(changelog, /WXA-AI-MODE-SKILLS-REVIEW/);

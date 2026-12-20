@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.18.0 — 2026-12-20
+
+### Added
+
+- 新技能 **`ponytail`**：吸收 DietrichGebert/ponytail（MIT）的极简交付模式、质量评审、全仓审计、shortcut 债务账本与显式授权的 task-to-pr 流程。
+- 新增 `resources/ponytail/`（7 篇：README、minimal-change、review-and-audit、debt、task-to-pr、anti-patterns、SOURCES）。
+- 新增 `docs/PONYTAIL-REVIEW.md`：来源/基准局限/风险/DSH 适配/未执行项。
+- `engineering-discipline` 增加极简交付模式联动与安全/测试不可削减自检。
+- 同步 19 技能到 README/README.en、AGENTS、AGENTS.snippet、ARCHITECTURE、TRIGGER-MATRIX 与测试。
+
 ## 0.17.0 — 2026-12-19
 
 ### Added

@@ -20,7 +20,7 @@ function runNpm(args, cwd) {
   return spawnSync(NPM, args, options);
 }
 
-test('packed tarball installs and exposes eighteen skills plus scanner', { timeout: 120000 }, async () => {
+test('packed tarball installs and exposes nineteen skills plus scanner', { timeout: 120000 }, async () => {
   const npmVersion = runNpm(['--version'], ROOT);
   if (npmVersion.status !== 0) {
     test.skip('npm not available');
@@ -51,7 +51,7 @@ test('packed tarball installs and exposes eighteen skills plus scanner', { timeo
 
     const installed = join(installDir, 'node_modules', 'dsh-agent-prompts');
     const pkg = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '0.17.0');
+    assert.equal(pkg.version, '0.18.0');
     assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
     assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
     for (const file of [
@@ -66,6 +66,7 @@ test('packed tarball installs and exposes eighteen skills plus scanner', { timeo
       'skills/wxa-skills-validate.md',
       'skills/software-engineering-process.md',
       'skills/engineering-discipline.md',
+      'skills/ponytail.md',
       'skills/software-architecture.md',
       'skills/agentic-engineering.md',
       'skills/security-assistant.md',
@@ -154,6 +155,13 @@ test('packed tarball installs and exposes eighteen skills plus scanner', { timeo
       'resources/wechat-ai-mode/official/wxa-skills-validate/scripts/lib.mjs',
       'resources/wechat-ai-mode/official/wxa-skills-validate/scripts/render.mjs',
       'resources/wechat-ai-mode/official/wxa-skills-validate/scripts/validate.mjs',
+      'resources/ponytail/README.md',
+      'resources/ponytail/minimal-change.md',
+      'resources/ponytail/review-and-audit.md',
+      'resources/ponytail/debt.md',
+      'resources/ponytail/task-to-pr.md',
+      'resources/ponytail/anti-patterns.md',
+      'resources/ponytail/SOURCES.md',
       'resources/templates/PROCESS.md',
       'resources/templates/DELIVERY.md',
       'docs/REFERENCE-SKILL-ANALYSIS.md',
@@ -180,7 +188,7 @@ test('packed tarball installs and exposes eighteen skills plus scanner', { timeo
     const mod = await import(moduleUrl);
     assert.equal(mod.name, 'dsh-agent-prompts');
     assert.deepEqual(mod.inject, ['skills']);
-    assert.equal(mod.SKILLS.length, 18);
+    assert.equal(mod.SKILLS.length, 19);
     assert.deepEqual(mod.SKILLS.map((skill) => skill.name).sort(), [
       'agentic-engineering',
       'alibaba-java-standards',
@@ -191,6 +199,7 @@ test('packed tarball installs and exposes eighteen skills plus scanner', { timeo
       'fullstack-microservice-dev',
       'fullstack-monolith-debug',
       'fullstack-monolith-dev',
+      'ponytail',
       'python-engineering',
       'security-assistant',
       'software-architecture',
