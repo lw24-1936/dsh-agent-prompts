@@ -12,7 +12,7 @@
 | 页面布局 | [CSS Layout Generator](https://layout.bradwoods.io/customize) | Grid/Flexbox 可视化，复制 CSS/HTML | 不要保留无意义 `div` 编号；检查 DOM 顺序 |
 | 配色/渐变 | [uiGradients](https://uigradients.com/#SexyBlue) | 找配色灵感，抄色值到 token | **不要默认紫渐变**；渐变只服务 brief；检查对比度 |
 | 字体 | [自由·字体 freefonts.space](https://freefonts.space/) | 查免费商用字体、作者、官网、授权摘录 | 授权以官方为准；自托管 woff2、subset、fallback |
-| 图标 | [IconPark](https://iconpark.oceanengine.com/home) | 选线性/填充/双色主题，导出 SVG 或组件 | 全站统一风格/粗细；不要 emoji 当图标；确认许可 |
+| 图标 | [Kubai Icons](https://icons.kubai.design/)（优先） / [IconPark](https://iconpark.oceanengine.com/home)（备选） | 先加载 `kubai-icons`，选 layered/duotone/line 之一并查 catalog；React/Vue/Svelte/Solid/静态 | 全站统一风格/粗细；不要 emoji 当图标；不编造名称；已有体系沿用；确认许可/依赖 |
 | 头像 | [DiceBear](https://www.dicebear.com/) | 用 seed 生成确定性头像；或本地库/自托管 | 托管 API 非商业免费；商业项目用库/自托管；尊重画风许可 |
 | 组件（React） | [shadcn/ui 中文文档](https://www.shadcn.net/zh/docs) | copy-in 组件、Radix 无障碍、Tailwind token | 先确认 React/Tailwind 版本；不要整库安装 |
 | 组件（动效） | [Magic UI](https://magicui.design/) | 营销页/落地页的动效组件参考 | React + Tailwind + Motion；静态页用 CSS 复刻；克制 |

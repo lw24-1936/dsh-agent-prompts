@@ -4,6 +4,7 @@
 > **版本原则**：不要求升级前端框架或工具链。Vue 3 优先展示 `<script setup>` 写法；Vue 2 项目用 Options API 的等价结构；React 用函数组件 + Hooks；ESLint/TypeScript 版本以项目为准。
 > 与后端 `alibaba-java-standards` 同一套三级管控：P0 必须改，P1 只管新代码，P2 可忽略。
 > **原生微信小程序不适用本技能**：WXML/WXSS/`wx.*` 用 `wechat-miniprogram-engineering`；Taro/uni-app 的框架层按框架文档，真机/审核仍按小程序技能。
+> **功能图标**：前端实现需要图标时优先加载 `kubai-icons`（Kubai Icons 开源库；名称/风格先查 catalog，不编造导出，不未经确认新增依赖）；本技能继续约束导入、组件与 a11y。
 
 ## 一、三级管控
 

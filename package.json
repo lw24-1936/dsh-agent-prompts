@@ -1,8 +1,8 @@
 {
   "name": "dsh-agent-prompts",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "type": "module",
-  "description": "DeepSeek Harness 完整软件开发技能包：19 个按场景自动加载的技能（技术栈无关的架构/流程/工程纪律/AI 辅助工程/Trivy 安全助手/Ponytail 极简交付 + Java/Spring、Python、F2E、Vue 3、微信小程序及其 AI 开发模式生成/校验、前端视觉设计），带渐进披露、P0 红线扫描、设计反模式检查、安全扫描与门禁；技术版本跟随项目，不硬绑。",
+  "description": "DeepSeek Harness 完整软件开发技能包：20 个按场景自动加载的技能（技术栈无关的架构/流程/工程纪律/AI 辅助工程/Trivy 安全助手/Ponytail 极简交付 + Java/Spring、Python、F2E、Vue 3、微信小程序及其 AI 开发模式生成/校验、前端视觉设计、Kubai Icons 图标选型），带渐进披露、P0 红线扫描、设计反模式检查、安全扫描与门禁；技术版本跟随项目，不硬绑。",
   "main": "lib/index.js",
   "bin": {
     "dsh-agent-prompts-scan": "./resources/scan-redlines.mjs",
@@ -81,6 +81,9 @@
     "yagni",
     "minimal-change",
     "code-audit",
+    "kubai-icons",
+    "icons",
+    "svg-icons",
     "spring-cloud",
     "spring-modulith",
     "vue3",

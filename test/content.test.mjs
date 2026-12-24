@@ -20,6 +20,7 @@ const SKILL_FILES = [
   'wxa-skills-generate.md',
   'wxa-skills-validate.md',
   'frontend-design-craft.md',
+  'kubai-icons.md',
   'software-engineering-process.md',
   'engineering-discipline.md',
   'ponytail.md',
@@ -58,7 +59,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.18.0');
+  assert.equal(pkg.version, '0.19.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -76,7 +77,7 @@ test('README carries the dsh-plugin.org listing badge', () => {
   }
 });
 
-test('all nineteen skills exist, are unique, and fit the catalog description cap', () => {
+test('all twenty skills exist, are unique, and fit the catalog description cap', () => {
   const names = new Set();
   for (const file of SKILL_FILES) {
     const path = join(ROOT, 'skills', file);
@@ -88,7 +89,7 @@ test('all nineteen skills exist, are unique, and fit the catalog description cap
     assert.ok(!names.has(file), `duplicate skill file ${file}`);
     names.add(file);
   }
-  assert.equal(SKILL_FILES.length, 19);
+  assert.equal(SKILL_FILES.length, 20);
 });
 
 test('catalog descriptions are unique, version-agnostic, and under 500 chars', () => {
@@ -249,11 +250,17 @@ test('resource references in skill bodies resolve', () => {
     'ponytail/task-to-pr.md',
     'ponytail/anti-patterns.md',
     'ponytail/SOURCES.md',
+    'kubai-icons/README.md',
+    'kubai-icons/usage.md',
+    'kubai-icons/catalog.md',
+    'kubai-icons/catalog.json',
+    'kubai-icons/LICENSE-ICONS',
+    'kubai-icons/SOURCES.md',
     'scan-redlines.mjs',
   ]);
   for (const file of SKILL_FILES) {
     const content = read(join('skills', file));
-    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|wxa-skills-generate|wxa-skills-validate|wechat-ai-mode|engineering|ponytail|architecture|agentic-engineering|security-assistant)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
+    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|wxa-skills-generate|wxa-skills-validate|wechat-ai-mode|engineering|ponytail|kubai-icons|architecture|agentic-engineering|security-assistant)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
       const ref = match[1];
       assert.ok(known.has(ref), `${file} references unknown resource ${ref}`);
       assert.ok(existsSync(join(ROOT, 'resources', ref)), `${file} references missing ${ref}`);
@@ -572,6 +579,40 @@ test('security assistant skill and Trivy source review are wired', () => {
   assert.match(sources, /Apache/);
 });
 
+test('Kubai Icons selection skill, catalog counts, style differences, and license boundaries are wired', () => {
+  const skill = read('skills/kubai-icons.md');
+  for (const token of ['layered', 'duotone', 'line', 'kubai-icons-react', 'kubai-icons-vue', 'catalog.json', 'aria-hidden', 'trigger', 'MIT', 'kubai-icons-style', '不自动']) {
+    assert.ok(skill.includes(token), `kubai skill missing ${token}`);
+  }
+  const catalog = JSON.parse(read('resources/kubai-icons/catalog.json'));
+  assert.equal(catalog.styles.layered.count, 3168);
+  assert.equal(catalog.styles.duotone.count, 822);
+  assert.equal(catalog.styles.line.count, 1463);
+  assert.equal(catalog.styles.layered.names.length, 3168);
+  const has = (style, name) => catalog.styles[style].names.includes(name);
+  assert.ok(has('layered', 'folder') && has('duotone', 'folder') && has('line', 'folder'));
+  assert.ok(has('line', 'plus') && !has('layered', 'plus') && !has('duotone', 'plus'));
+  assert.ok(has('layered', 'circle-check') && has('duotone', 'circle-check') && has('line', 'circle-check'));
+  assert.ok(has('layered', 'chevron-left') && !has('duotone', 'chevron-left') && has('line', 'chevron-left'));
+  assert.ok(!has('layered', 'upload') && has('duotone', 'upload') && has('line', 'upload'));
+  assert.ok(has('layered', 'cloud-upload') && has('duotone', 'cloud-upload') && has('line', 'cloud-upload'));
+  const usage = read('resources/kubai-icons/usage.md');
+  assert.match(usage, /MIT/);
+  assert.match(usage, /DynamicIcon/);
+  assert.match(usage, /prefers-reduced-motion/);
+  const license = read('resources/kubai-icons/LICENSE-ICONS');
+  assert.match(license, /MIT License/);
+  assert.match(license, /Kubai087/);
+  const review = read('docs/KUBAI-ICONS-REVIEW.md');
+  for (const token of ['8ca4c7eccc136f1b377ee7931d6927d45f0d5128', 'source-available', 'MIT', '0.33.1', '未']) {
+    assert.ok(review.includes(token), `Kubai review missing ${token}`);
+  }
+  const frontend = read('skills/frontend-design-craft.md');
+  assert.ok(frontend.includes('kubai-icons'));
+  const f2e = read('skills/f2e-spec.md');
+  assert.ok(f2e.includes('kubai-icons'));
+});
+
 test('Ponytail minimal-change mode, review/audit/debt, and source review are wired', () => {
   const skill = read('skills/ponytail.md');
   for (const token of ['lite', 'full', 'ultra', 'YAGNI', 'shortcut:', 'ponytail-review', 'ponytail-audit', 'ponytail-debt', 'ponytail-task-to-pr', '不自动合并', '安全']) {
@@ -649,8 +690,11 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.18.0, 0.17.0, 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
+test('CHANGELOG records 0.19.0, 0.18.0, 0.17.0, 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.19\.0/);
+  assert.match(changelog, /Kubai Icons/);
+  assert.match(changelog, /KUBAI-ICONS-REVIEW/);
   assert.match(changelog, /## 0\.18\.0/);
   assert.match(changelog, /ponytail/);
   assert.match(changelog, /PONYTAIL-REVIEW/);

@@ -24,7 +24,7 @@
 - **内容预算**：hero 只有 headline（≤7 词/50 字符）+ 一句（≤12 词）+ actions；一屏约 ≤80 words；全页 6–9 sections、≤450 words；不要 hero + 三卡 + CTA + footer 的默认骨架。
 - **材质**：边框/阴影/圆角统一 token；阴影有偏移+柔化；不要零偏移彩色光晕、硬偏移阴影、玻璃拟态当默认。
 - **动效**：一个 orchestrated moment，不是每段 fade-up；只动 transform/opacity；禁 `transition: all`、禁动画 width/height/top/left；尊重 `prefers-reduced-motion`；不做滚动劫持/随机闪烁；focus 环即时出现。
-- **图标**：统一线性/填充、粗细、圆角；不用 emoji/Unicode 字符当图标；不用画得像真 logo 的仿制品。
+- **图标**：做前端功能图标时，**优先加载 `kubai-icons`**（Kubai Icons 开源库：layered / duotone / line，先选一种统一风格，名称必须查 catalog，不能编造）；已有统一图标体系则沿用。统一粗细/圆角；不用 emoji/Unicode 字符当图标；不用画得像真 logo 的仿制品；未经确认不新增依赖。
 - **内容**：真实产品/场景/文案；没有就明确占位；不编客户 logo/评价/统计；不交付 lorem ipsum；表单没接后端不能显示“已发送”。
 
 ## 三、资源与工具（按任务选）
@@ -39,7 +39,7 @@
 | 页面布局 | `frontend-design/layout-recipes.md` + CSS Grid Generator / CSS Layout Generator | 生成器只做起点；语义结构、多视口、无溢出 |
 | 配色/渐变 | `frontend-design/color-and-type.md` + uiGradients（SexyBlue） | 先中性色；不默认紫渐变；正文 ≥4.5:1 |
 | 字体 | `frontend-design/color-and-type.md` + freefonts.space | 授权以官网为准；1–2 家族；自托管/fallback |
-| 图标/头像 | `frontend-design/asset-sources.md` + IconPark / DiceBear | 统一风格；许可；alt；固定尺寸 |
+| 图标/头像 | `kubai-icons` + `frontend-design/asset-sources.md` + DiceBear | **功能图标优先 Kubai Icons**（React/Vue/Svelte/Solid/静态，MIT 图标/包）；名称查 catalog；统一风格；a11y；固定尺寸；IconPark 为备选 |
 | 组件 | `frontend-design/component-sources.md` + shadcn/ui / Magic UI / Uiverse / LeiBox | 已有组件优先；不整库装；逐个核对许可/a11y |
 | 动效/Shader | `frontend-design/motion-and-effects.md` + Anime.js / Shaders | 一个 orchestrated moment；reduced-motion；shader 有 fallback |
 | 来源/许可 | `frontend-design/SOURCES.md` | 字体/图标/头像/组件/shader 都记录 |
@@ -135,6 +135,6 @@ node "<资源目录>/frontend-design/check-design.mjs" --root . --fail-on P1
 - [ ] 排版/色彩/布局/动效有体系，无默认 AI 套路。
 - [ ] 四态、八态、键盘、对比度、reduced-motion 覆盖。
 - [ ] 无假数据/假 logo/假发送/未授权资产；占位有标注。
-- [ ] 字体/图标/头像/组件/shader 的来源与许可已记录；没有未确认依赖。
+- [ ] 字体/图标/头像/组件/shader 的来源与许可已记录；功能图标优先选用 `kubai-icons`（未编造名称/未擅自换全站体系）；没有未确认依赖。
 - [ ] 动效/shaders 有 reduced-motion/静态 fallback；没有为效果牺牲性能。
 - [ ] 设计评审发现已分级并处理/记录。

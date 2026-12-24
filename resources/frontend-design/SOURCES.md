@@ -11,7 +11,8 @@
 | [Shaders](https://shaders.com/) | WebGPU shader 效果 | 页面称组件 MIT；桌面 app 另有条款 | 需 WebGPU；必须有静态/透明 fallback；性能与电量 |
 | [LeiBox](https://leibox.pantoria.cn/) | UI 灵感/交互参考 | 页面声明仅供学习；第三方权利归原权利人 | 不当免费素材库；复用代码/资产前核对原始许可 |
 | [Uiverse](https://uiverse.io/) | HTML/CSS/Tailwind 组件 | 站点称个人/商业免费，但每个元素授权可能不同 | 逐条核对元素页；适配 token/a11y；不要整段 `!important` |
-| [IconPark](https://iconpark.oceanengine.com/home) | 图标 | 许可以官方仓库/站点为准 | 统一主题/粗细；SVG/按需组件；`currentColor`；可访问名称 |
+| [Kubai Icons](https://github.com/kubai087/kubai-icons) | 功能图标（首选） | 图标/元数据/框架包 MIT（2026-12-24 commit `8ca4c7e`，v0.33.1）；绘制 skill/风格引擎 `kubai-icons-style` 自定义 source-available；网站/工具/文档 all rights reserved | 使用现有开源图标库，加载 `kubai-icons`；名称查 catalog；不复制/不自动安装绘制引擎；已有项目图标体系沿用 |
+| [IconPark](https://iconpark.oceanengine.com/home) | 图标（备选） | 许可以官方仓库/站点为准 | 统一主题/粗细；SVG/按需组件；`currentColor`；可访问名称 |
 | [DiceBear](https://www.dicebear.com/) | 头像 | 代码 MIT；画风 CC0/CC BY 等；托管 API 非商业免费，商业用库/自托管 | 确认画风许可；seed 稳定；隐私；固定尺寸/alt |
 | [自由·字体 freefonts.space](https://freefonts.space/) | 免费商用字体索引 | 索引站，非法律意见；授权以字体官网为准 | 核对网页/App/Logo/PDF 场景；自托管/subset/fallback |
 | [CSS Grid Generator](https://cssgrid-generator.netlify.app/) | Grid 布局生成 | 工具；生成 CSS | 替换语义结构；移动端重排；检查溢出 |

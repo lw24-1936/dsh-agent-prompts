@@ -35,7 +35,7 @@
 
 方向要能回答“为什么适合这个 subject”，而不是“今年流行”。
 
-具体资源选型按 `frontend-design/workflow.md`：布局用 CSS Grid/Layout Generator，颜色参考 uiGradients/SexyBlue，字体查 freefonts.space，图标/头像用 IconPark/DiceBear，组件看 shadcn/Magic UI/Uiverse/LeiBox，动效/Shader 见 Anime.js/Shaders；来源与许可见 `SOURCES.md`。
+具体资源选型按 `frontend-design/workflow.md`：布局用 CSS Grid/Layout Generator，颜色参考 uiGradients/SexyBlue，字体查 freefonts.space，图标/头像优先用 Kubai Icons（加载 `kubai-icons` 查名接入）/DiceBear，备选 IconPark，组件看 shadcn/Magic UI/Uiverse/LeiBox，动效/Shader 见 Anime.js/Shaders；来源与许可见 `SOURCES.md`。
 
 ## 4. 排版
 

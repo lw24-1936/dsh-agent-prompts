@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.19.0 — 2026-12-24
+
+### Added
+
+- 新技能 **`kubai-icons`**：Kubai Icons 前端功能图标选型与接入（layered/duotone/line；React/Vue/Svelte/Solid/核心/静态 SVG）。
+- 新增 `resources/kubai-icons/`：`catalog.md` 常用速查、`catalog.json` 名称索引（3168 layered + 822 duotone + 1463 line，来自 MIT 元数据）、`usage.md`、`README.md`、`SOURCES.md`、MIT `LICENSE-ICONS`。
+- 新增 `docs/KUBAI-ICONS-REVIEW.md`：MIT 图标/包 vs 自定义 source-available 绘制 skill/风格引擎/网站许可边界、版本/数据/风险/未测试项。
+- `frontend-design-craft`（含 asset-sources/workflow/brief/toolbox/SOURCES）与 `f2e-spec` 联动：前端功能图标优先 Kubai Icons；已有图标体系沿用、不混用/不擅自整站替换。
+- 同步 20 技能到 README/README.en、AGENTS、AGENTS.snippet、ARCHITECTURE、TRIGGER-MATRIX、NOTICE 与测试。
+
 ## 0.18.0 — 2026-12-20
 
 ### Added

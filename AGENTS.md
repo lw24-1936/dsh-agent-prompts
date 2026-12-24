@@ -6,7 +6,7 @@
 
 `dsh-agent-prompts` 是一个 **DeepSeek Harness（DSH）Host-only 技能包**：
 
-- 19 个按场景自动加载的技能：通用层（软件架构、流程、工程纪律、AI 辅助工程、安全助手、Ponytail 极简交付）+ 全栈单体/微服务 × 开发/排查、阿里 Java、Spring Boot、Python、F2E、Vue 3、微信小程序（含 AI 开发模式 generate/validate）、前端视觉设计。
+- 20 个按场景自动加载的技能：通用层（软件架构、流程、工程纪律、AI 辅助工程、安全助手、Ponytail 极简交付）+ 全栈单体/微服务 × 开发/排查、阿里 Java、Spring Boot、Python、F2E、Vue 3、微信小程序（含 AI 开发模式 generate/validate）、前端视觉设计 + Kubai Icons 图标选型。
 - 技能正文在 `skills/`，长内容在 `resources/`，按需读取。
 - 零运行时依赖；`lib/index.js` 通过 `ctx.skills.register` 注册，`resourceBase` 指向 `resources/`。
 - 附带 Java/前端 P0 红线扫描器 `resources/scan-redlines.mjs`。
@@ -65,7 +65,7 @@ dsh-agent-prompts:
 
 - `only` / `disabled` 必须是字符串数组；非法类型会被忽略并 warn。
 - 未知技能名会 warn，不阻断其它技能。
-- 不传时注册全部 19 个技能。
+- 不传时注册全部 20 个技能。
 
 ## 6. 版本与发布
 
@@ -80,7 +80,7 @@ dsh-agent-prompts:
   7. 安装到 desktop profile 验证技能目录；如市场需要，更新 `PUBLISH.md` 与市场条目。
 - 不登录 npm / 不发布 npm，除非用户明确授权。
 
-## 7. 当前 19 个技能
+## 7. 当前 20 个技能
 
 | 技能 | 职责 |
 |---|---|
@@ -97,6 +97,7 @@ dsh-agent-prompts:
 | `agentic-engineering` | AGENTS.md/上下文/技能/子代理/MCP/验证/跨模型 |
 | `security-assistant` | Trivy 安全扫描/漏洞分诊/密钥/许可证/SBOM/CI 门禁 |
 | `ponytail` | 极简交付/最小改动阶梯/关联代码 review/全仓 audit/shortcut 债务/显式 task-to-pr |
+| `kubai-icons` | 前端功能图标选型：Kubai Icons layered/duotone/line、React/Vue/Svelte/Solid/静态、catalog 查名、a11y/许可；已装依赖需确认 |
 | `wxa-skills-generate` | 微信小程序 AI 开发模式：生成原子接口/技能分包（官方 MIT） |
 | `wxa-skills-validate` | 微信小程序 AI 开发模式：静态/真机 execute/render 校验（官方 MIT） |
 | `fullstack-monolith-dev` | 单体全栈架构/技术栈/门禁 |

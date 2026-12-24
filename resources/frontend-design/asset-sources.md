@@ -1,10 +1,20 @@
 # 图标与头像
 
-> 图标：[IconPark](https://iconpark.oceanengine.com/home)（字节跳动图标库，线性/填充/双色等主题）。
+> **图标首选**：[Kubai Icons](https://icons.kubai.design/)（功能图标，layered/duotone/line；React/Vue/Svelte/Solid/静态；MIT 图标与框架包）——加载 `kubai-icons`，先读 `kubai-icons/catalog.md` 并在对应风格中确认名称。
+> 备选图标：[IconPark](https://iconpark.oceanengine.com/home)（字节跳动图标库，线性/填充/双色等主题）；项目已有图标体系优先沿用，不混用多套。
 > 头像：[DiceBear](https://www.dicebear.com/)（用 seed 生成确定性头像，69 种风格，HTTP API + 多语言库）。
-> 两者都要确认许可、统一风格、处理可访问性。
+> 都要确认许可、统一风格、处理可访问性；未经确认不新增依赖/不整站替换。
 
-## 1. IconPark
+## 0. Kubai Icons（功能图标优先）
+
+- 三种风格：**layered**（默认，分层动态，网页/营销页，24–96px）、**duotone**（双色面性，16–48px 小图标）、**line**（线性、可调描边与变体，16–32px 与文字并排）；全站统一一种，不混用。
+- 先查 `kubai-icons/catalog.md` / `catalog.json` 确认图标名；同名图标不是每种风格都有（如 `plus`/`x`/`check` 仅 line，layered/duotone 用 `circle-plus`/`circle-x`/`circle-check`）。
+- React `kubai-icons-react`、Vue 3 `kubai-icons-vue`、Svelte `kubai-icons-svelte`、Solid `kubai-icons-solid`、原生 `kubai-icons`、静态 `kubai-icons-static`；优先具名导入；具体 props/accessibility/trigger 见 `kubai-icons/usage.md`。
+- 动效：`trigger="hover"` 默认，`none`/静态版用于 reduced-motion/不需要 JS 的场景；装饰图标隐藏、交互按钮有可访问名称。
+- 许可：图标/包 MIT（保留声明）；上游绘制 skill/风格引擎 `kubai-icons-style` 是自定义 source-available 许可，本插件不复制/不自动安装/不执行。
+- 选型与实现细节由 `kubai-icons` 技能 + 其资源承载，不在本文件重复维护完整目录。
+
+## 1. IconPark（备选）
 
 - 先确定一种主题（线性/填充/双色/圆角），全站统一；不要混用多套图标。
 - 用官方站点导出 SVG 或 React/Vue 组件；按需 tree-shake，不要整包引入。

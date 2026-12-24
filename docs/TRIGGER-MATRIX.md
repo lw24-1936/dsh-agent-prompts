@@ -1,6 +1,6 @@
 # 技能触发矩阵
 
-> 用于检查 19 个技能是否在正确场景被加载。它不是自动化测试（DSH 不在测试里跑模型），而是**回归样例 + 人工核对表**：每次改 description/技能名/新增技能后，用这组 prompt 复核。
+> 用于检查 20 个技能是否在正确场景被加载。它不是自动化测试（DSH 不在测试里跑模型），而是**回归样例 + 人工核对表**：每次改 description/技能名/新增技能后，用这组 prompt 复核。
 
 ## 1. 判定原则
 
@@ -45,6 +45,7 @@
 | 29 | 把这个小程序的商品检索和订单管理做成小程序 AI 的 SKILL | `wxa-skills-generate` | `wechat-miniprogram-engineering`、`wxa-skills-validate` | 先澄清/源码，再生成；交棒校验 |
 | 30 | 校验 ./skills 目录并跑通原子接口、组件 render | `wxa-skills-validate` | `wxa-skills-generate` | 静态→execute→render→report/DELIVERY |
 | 31 | 按 ponytail 用最小改动修这个 bug，别加框架 | `ponytail` | `engineering-discipline`、对应语言技能 | 六级阶梯/极简但不砍安全与测试 |
+| 32 | 给这个 React 页面做导航和工具栏图标，用 Kubai Icons | `kubai-icons` | `frontend-design-craft`、`f2e-spec` | 先选 layered/duotone/line、查 catalog、按栈接入/a11y/许可 |
 
 ## 3. 已知重叠与处理
 
@@ -62,6 +63,7 @@
 | `security-assistant` vs 代码 P0 扫描器 | 依赖/镜像/IaC/密钥/许可证 → security-assistant(Trivy)；代码规范/危险 API → alibaba-java-standards/python-engineering/f2e-spec 扫描器 |
 | `wechat-miniprogram-engineering` vs `wxa-skills-generate`/`validate` | 普通小程序开发/排障 → wechat-miniprogram-engineering；小程序 AI 开发模式原子接口/技能分包 → generate + validate（官方专用流程） |
 | `ponytail` vs `engineering-discipline` | 明确要求最简/YAGNI/去臃肿、Ponytail审计/债务 → ponytail；一般澄清/spec/TDD/双轴评审 → engineering-discipline；可组合，极简不能跳过 P0/安全/测试 |
+| `frontend-design-craft` vs `kubai-icons` | 页面视觉/布局/动效 → frontend-design-craft；*功能图标*选型/图标库/去 emoji → kubai-icons；页面任务做图标时由 frontend-design-craft 联动加载；已有 IconPark 等统一体系沿用、不混用 |
 | `wechat-miniprogram-engineering` vs `f2e-spec` / `vue3-engineering` | 原生小程序 WXML/WXSS/wx.* → wechat；普通 H5/Vue/React → f2e/vue3；Taro/uni-app 框架层以框架文档为主，真机/审核仍用 wechat |
 
 ## 4. 复核方法

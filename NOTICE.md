@@ -47,6 +47,7 @@
 | [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | Apache-2.0 | 安全助手（依赖/镜像/IaC/密钥/许可证扫描与分诊）的方法总结；不随插件分发 |
 | [wechat-miniprogram/ai-mode-skills](https://github.com/wechat-miniprogram/ai-mode-skills) | MIT | 微信小程序 AI 开发模式 generate/validate 官方技能（完整规则/脚本随插件保留，许可证见 resources/wechat-ai-mode/official/LICENSE） |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | 极简交付、关联代码 review/审计、shortcut 债务与 task-to-pr 的方法总结 |
+| [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons) | 图标/元数据/框架包 MIT；上游绘制 skill/风格引擎为 source-available（未复制） | 前端功能图标选型/接入技能；`catalog.json` 由 MIT 图标元数据精简生成，许可原文见 `resources/kubai-icons/LICENSE-ICONS` |
 | [interfaces.dev/magazine/skills](https://interfaces.dev/magazine/skills) | 站点文章/部分技能需订阅 | 变更评审/视口审计/设计系统/UI 打磨流程的学习总结 |
 如权利人认为某处使用不当，请开 issue，我们会调整或移除。
 

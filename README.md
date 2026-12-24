@@ -2,11 +2,11 @@
 
 > 面向真实交付的**完整软件开发技能包**：技术栈无关的架构、流程、工程纪律与 AI 辅助工程，加上按需加载的语言/框架专项。
 
-**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：19 个技能覆盖软件架构、需求澄清与工程纪律、TDD/调试/评审/交付、软件工程流程、AI 辅助工程、安全助手（Trivy）、Ponytail 极简交付/质量审计、前端设计与规范、Python、Java/Spring、Vue、微信小程序（含 AI 开发模式生成/校验）等。Spring Boot、Vue 3、微信小程序是内置专项，不是使用前提；Go/Rust/.NET/Kotlin/Swift/Node 等项目使用通用架构/流程/纪律技能 + 项目现有约定。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json/go.mod 等，不硬绑、不强制升级。**
+**dsh-agent-prompts 是一套面向真实交付的 DeepSeek Harness 技能包：20 个技能覆盖软件架构、需求澄清与工程纪律、TDD/调试/评审/交付、软件工程流程、AI 辅助工程、安全助手（Trivy）、Ponytail 极简交付/质量审计、前端设计/规范与 Kubai Icons 图标选型、Python、Java/Spring、Vue、微信小程序（含 AI 开发模式生成/校验）等。Spring Boot、Vue 3、微信小程序是内置专项，不是使用前提；Go/Rust/.NET/Kotlin/Swift/Node 等项目使用通用架构/流程/纪律技能 + 项目现有约定。它把长规范拆成按需加载的渐进披露资源，把 P0 红线、设计反模式检查、测试/真机/审核门禁做成可执行或可核对的门禁；技术版本始终跟随项目 POM/BOM/pyproject/package.json/go.mod 等，不硬绑、不强制升级。**
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.18.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.19.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -36,7 +36,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 
 原来的规范是几份长文档：单体 1978 行 + 微服务 2719 行 + Java 手册约 2500 行 + 前端规范。直接贴进对话会挤占上下文、把不同技术栈混在一起、让大部分条文变成噪音。
 
-本插件把「完整软件开发」拆成 **19 个按场景触发的技能**，并做四件事：
+本插件把「完整软件开发」拆成 **20 个按场景触发的技能**，并做四件事：
 
 1. **技术栈无关的通用层**：软件架构、流程选择、需求澄清/领域模型/spec/TDD/调试/评审/交接、AI 辅助工程，任何语言/框架都能用。
 2. **按需加载的专项层**：Java/Spring、Python、JS/TS、Vue 3、微信小程序、前端视觉与设计系统；通过 `pom.xml`、`pyproject.toml`、`package.json` 等自动判断，不把某一栈强加给所有项目。
@@ -52,6 +52,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | Python 项目/CLI/Web/数据/自动化 | `python-engineering` |
 | Java/Spring Boot（单体/微服务） | `alibaba-java-standards` + `spring-boot-engineering` + 对应 fullstack 技能 |
 | 前端（React/Next/原生/Django 模板等） | `f2e-spec` + `frontend-design-craft`；Vue 3 额外加载 `vue3-engineering` |
+| 前端功能图标/图标库选型（去 emoji、统一风格） | `kubai-icons`（Kubai Icons MIT 图标/包；由 `frontend-design-craft` 优先联动；已有体系沿用） |
 | 微信小程序/移动端 | `wechat-miniprogram-engineering`（+ `frontend-design-craft`） |
 | 小程序 AI 开发模式：原子接口/技能分包/真机校验 | `wxa-skills-generate` → `wxa-skills-validate`（官方 MIT 引擎，需源码/开发者工具/AI 开发模式） |
 | 配置 AGENTS.md/技能/子代理/MCP/长会话 | `agentic-engineering` |
@@ -86,7 +87,8 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `wechat-miniprogram-engineering` | 微信小程序/WXML/WXSS/页面组件/登录支付/移动适配/提审发布 | 注册→工具→结构→页面/组件→网络/登录/支付→分包/性能→隐私/审核/发布 |
 | `wxa-skills-generate` | 把小程序页面能力做成 AI 原子接口/技能分包 | Tencent 官方：澄清→源码/鉴权/JSAPI→原子接口设计→skills/ 生成→配置；敏感接口默认不暴露；只生成，交棒 validate |
 | `wxa-skills-validate` | 校验/修复小程序 AI skills 产物 | Tencent 官方：V001–V021 静态+preview、真机 execute、组件 render 5 项核对、report/DELIVERY；敏感接口默认不执行 |
-| `frontend-design-craft` | 做/改/评审页面、落地页、后台、设计系统 | brief/视觉方向、设计智能、评审/Finish、多视口浏览器验收、反 AI 味、前端资源工具箱、设计检查器 |
+| `frontend-design-craft` | 做/改/评审页面、落地页、后台、设计系统 | brief/视觉方向、设计智能、评审/Finish、多视口浏览器验收、反 AI 味、前端资源工具箱、设计检查器；功能图标联动 `kubai-icons` |
+| `kubai-icons` | 前端功能图标选型/接入、统一图标库、去 emoji 图标；用户提到 Kubai Icons | layered/duotone/line、React/Vue/Svelte/Solid/核心/静态 SVG、`catalog.json` 3168+822+1463 名称表、props/trigger/a11y/许可边界；不编造导出、不擅自装依赖、已有体系沿用 |
 | `fullstack-monolith-dev` | 单体全栈开发 | Vue + TS + Vite + Pinia / Spring Boot + JDK + MyBatis-Plus + Sa-Token、四套环境、RBAC、双文档、门禁 |
 | `fullstack-monolith-debug` | 单体故障 | 500/401/403/404、数据不一致、慢查询、中间件 |
 | `fullstack-microservice-dev` | 微服务开发 | Nacos / Gateway / OpenFeign / Sentinel / Seata、Maven 多模块、拆分/网关/事务 |
@@ -111,6 +113,7 @@ skills/<name>.md         触发条件 + 决策表 + 核心规则 + 资源索引 
         ├── resources/security-assistant/  Trivy 扫描/分诊/CI 供应链/反模式
         ├── resources/wechat-ai-mode/     官方 wxa-skills-generate/validate 完整规则/refs/scripts
         ├── resources/ponytail/           最小改动/评审审计/债务/task-to-pr/反模式
+        ├── resources/kubai-icons/        Kubai Icons catalog/用法/许可（MIT 图标元数据）
         ├── resources/engineering/         证据/审查/交付/简化 + 澄清/领域/TDD/评审/交接
         ├── resources/templates/           PROCESS/REQUIREMENTS/DESIGN/REVIEW/DELIVERY
         └── resources/scan-redlines.mjs    P0 红线扫描器
@@ -210,6 +213,7 @@ npx dsh-agent-prompts-design --root . --fail-on P1
 用 wxa-skills-validate 校验 ./skills 目录并跑通原子接口/组件
 用 ponytail 按最简方案修这个 bug，并指出可以删掉的代码
 用 ponytail audit 审这个仓库，只报有具体触发案例的问题
+用 kubai-icons 给这个 React 页面挑一套导航和工具栏功能图标并接入
 用 software-engineering-process 判断这个项目该用什么流程
 用 technology-specific 技能前先检测项目技术栈
 用 spring-boot-engineering 设计这个模块的 API 和测试
@@ -267,7 +271,7 @@ dsh-agent-prompts:
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | 插件注册、渐进披露、配置、兼容性 |
 | [SCANNER.md](./docs/SCANNER.md) | 红线扫描器完整规则/配置/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | 设计检查器用法/规则/限制 |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 31 条触发样例与重叠处理 |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 32 条触发样例与重叠处理 |
 | [前端资源工具箱](./resources/frontend-design/toolbox.md) | 布局/配色/字体/图标/头像/组件/动效/Shader 工具与选型 |
 | [设计智能](./resources/frontend-design/design-intelligence.md) | 产品类型→设计系统/风格/色板/字体/反模式 |
 | [评审与 Finish](./resources/frontend-design/polish-and-review.md) | 变更范围评审/视口审计/Floor-Reflex-Finish/fresh-context |
@@ -278,6 +282,8 @@ dsh-agent-prompts:
 | [微信小程序 AI Skills 审查](./docs/WXA-AI-MODE-SKILLS-REVIEW.md) | 官方 generate/validate 来源、版本不一致、DSH 适配、安全边界与未执行项 |
 | [Ponytail 审查](./docs/PONYTAIL-REVIEW.md) | 极简交付/评审/审计/债务/task-to-pr 来源、基准局限、风险与适配 |
 | [Ponytail 资源](./resources/ponytail/README.md) | 最小改动/评审审计/债务/task-to-pr/反模式 |
+| [Kubai Icons 审查](./docs/KUBAI-ICONS-REVIEW.md) | 图标/包 MIT 与 skill/engine 自定义许可边界、版本/元数据、风险与未测试项 |
+| [Kubai Icons 资源](./resources/kubai-icons/README.md) | 常用图标速查、全量名称索引、各栈接入/a11y/许可 |
 | [微信 AI 开发模式资源](./resources/wechat-ai-mode/README.md) | 官方完整规则/refs/scripts、前置条件、流程与安全边界 |
 | [软件架构资源](./resources/architecture/README.md) | 需求/边界/API/数据/可靠性/安全/交付 |
 | [Agentic engineering 资源](./resources/agentic-engineering/README.md) | 上下文/记忆/技能/子代理/MCP/验证 |
