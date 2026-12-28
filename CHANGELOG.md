@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.20.0 — 2026-12-28
+
+### Added
+
+- 新技能 **`huashu-design`**：吸收 alchaincyf/huashu-design v4.1.0（MIT）的高保真设计交付能力：七窄桥、六候选三方向门、真实资产/画面先行、逐屏截图打磨、六维评审与 gate 文件。
+- 新增 `resources/huashu-design/`：README、workflow、modules（web/PPT/信息图/小红书/App+小程序/App Store/动画视频）、polish-and-review、anti-patterns、SOURCES、MIT LICENSE。
+- 新增 `docs/HUASHU-DESIGN-REVIEW.md`：来源/许可/236MB 未打包边界、脚本依赖/联网/隐私风险、平台规格时效与未执行项。
+- `frontend-design-craft` + 其 toolbox/workflow 增加高保真跨媒介交付联动；不重复维护上游样张/字体/音效/脚本，不新增运行时依赖。
+- 同步 21 技能到 README/README.en、AGENTS、AGENTS.snippet、ARCHITECTURE、TRIGGER-MATRIX、NOTICE 与测试。
+
 ## 0.19.0 — 2026-12-24
 
 ### Added

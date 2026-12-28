@@ -20,7 +20,7 @@ function runNpm(args, cwd) {
   return spawnSync(NPM, args, options);
 }
 
-test('packed tarball installs and exposes twenty skills plus scanner', { timeout: 120000 }, async () => {
+test('packed tarball installs and exposes twenty-one skills plus scanner', { timeout: 120000 }, async () => {
   const npmVersion = runNpm(['--version'], ROOT);
   if (npmVersion.status !== 0) {
     test.skip('npm not available');
@@ -51,7 +51,7 @@ test('packed tarball installs and exposes twenty skills plus scanner', { timeout
 
     const installed = join(installDir, 'node_modules', 'dsh-agent-prompts');
     const pkg = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
-    assert.equal(pkg.version, '0.19.0');
+    assert.equal(pkg.version, '0.20.0');
     assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
     assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
     for (const file of [
@@ -61,6 +61,7 @@ test('packed tarball installs and exposes twenty skills plus scanner', { timeout
       'skills/python-engineering.md',
       'skills/vue3-engineering.md',
       'skills/frontend-design-craft.md',
+      'skills/huashu-design.md',
       'skills/kubai-icons.md',
       'skills/wechat-miniprogram-engineering.md',
       'skills/wxa-skills-generate.md',
@@ -169,6 +170,13 @@ test('packed tarball installs and exposes twenty skills plus scanner', { timeout
       'resources/kubai-icons/catalog.json',
       'resources/kubai-icons/LICENSE-ICONS',
       'resources/kubai-icons/SOURCES.md',
+      'resources/huashu-design/README.md',
+      'resources/huashu-design/workflow.md',
+      'resources/huashu-design/modules.md',
+      'resources/huashu-design/polish-and-review.md',
+      'resources/huashu-design/anti-patterns.md',
+      'resources/huashu-design/SOURCES.md',
+      'resources/huashu-design/LICENSE',
       'resources/templates/PROCESS.md',
       'resources/templates/DELIVERY.md',
       'docs/REFERENCE-SKILL-ANALYSIS.md',
@@ -195,7 +203,7 @@ test('packed tarball installs and exposes twenty skills plus scanner', { timeout
     const mod = await import(moduleUrl);
     assert.equal(mod.name, 'dsh-agent-prompts');
     assert.deepEqual(mod.inject, ['skills']);
-    assert.equal(mod.SKILLS.length, 20);
+    assert.equal(mod.SKILLS.length, 21);
     assert.deepEqual(mod.SKILLS.map((skill) => skill.name).sort(), [
       'agentic-engineering',
       'alibaba-java-standards',
@@ -206,6 +214,7 @@ test('packed tarball installs and exposes twenty skills plus scanner', { timeout
       'fullstack-microservice-dev',
       'fullstack-monolith-debug',
       'fullstack-monolith-dev',
+      'huashu-design',
       'kubai-icons',
       'ponytail',
       'python-engineering',

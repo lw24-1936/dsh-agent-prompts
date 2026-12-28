@@ -2,7 +2,8 @@
 
 > 目标：从 brief 到上线，按固定顺序使用布局、配色、字体、图标/头像、组件、动效/Shader，避免“先找炫效果再拼页面”。
 >
-> **默认工具链**：布局先用 CSS Grid/Layout Generator 试结构；颜色从 uiGradients/SexyBlue 取灵感并落 token；字体查 freefonts.space；图标优先用 Kubai Icons（加载 `kubai-icons`，选 layered/duotone/line 一种并查 catalog），备选 IconPark；头像用 DiceBear；React 原语看 shadcn/ui；CSS 小元素看 Uiverse；动效用 Anime.js；Shader 用 Shaders。没有合适项或与 brief 冲突时再自建/换方案，并在 `DESIGN.md` 说明原因。
+> **默认工具链**：布局先用 CSS Grid/Layout Generator 试结构；颜色从 uiGradients/SexyBlue 取灵感并落 token；字体查 freefonts.space；图标用 Kubai Icons（加载 `kubai-icons`），备选 IconPark；头像用 DiceBear；React 原语看 shadcn/ui；CSS 小元素看 Uiverse；动效用 Anime.js；Shader 用 Shaders。没有合适项或与 brief 冲突时再自建/换方案，并在 `DESIGN.md` 说明原因。
+> **高保真跨媒介交付**：需要三个真实方向初稿、原生 PPTX、信息图/小红书/App Store 图、动画视频、逐屏截图打磨时，联动 `huashu-design`；不要让本流程的三方向/工具链互相打架。
 
 ## 1. Brief 与方向（先做）
 

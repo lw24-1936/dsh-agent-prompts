@@ -20,6 +20,7 @@ const SKILL_FILES = [
   'wxa-skills-generate.md',
   'wxa-skills-validate.md',
   'frontend-design-craft.md',
+  'huashu-design.md',
   'kubai-icons.md',
   'software-engineering-process.md',
   'engineering-discipline.md',
@@ -59,7 +60,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.19.0');
+  assert.equal(pkg.version, '0.20.0');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -77,7 +78,7 @@ test('README carries the dsh-plugin.org listing badge', () => {
   }
 });
 
-test('all twenty skills exist, are unique, and fit the catalog description cap', () => {
+test('all twenty-one skills exist, are unique, and fit the catalog description cap', () => {
   const names = new Set();
   for (const file of SKILL_FILES) {
     const path = join(ROOT, 'skills', file);
@@ -89,7 +90,7 @@ test('all twenty skills exist, are unique, and fit the catalog description cap',
     assert.ok(!names.has(file), `duplicate skill file ${file}`);
     names.add(file);
   }
-  assert.equal(SKILL_FILES.length, 20);
+  assert.equal(SKILL_FILES.length, 21);
 });
 
 test('catalog descriptions are unique, version-agnostic, and under 500 chars', () => {
@@ -256,11 +257,18 @@ test('resource references in skill bodies resolve', () => {
     'kubai-icons/catalog.json',
     'kubai-icons/LICENSE-ICONS',
     'kubai-icons/SOURCES.md',
+    'huashu-design/README.md',
+    'huashu-design/workflow.md',
+    'huashu-design/modules.md',
+    'huashu-design/polish-and-review.md',
+    'huashu-design/anti-patterns.md',
+    'huashu-design/SOURCES.md',
+    'huashu-design/LICENSE',
     'scan-redlines.mjs',
   ]);
   for (const file of SKILL_FILES) {
     const content = read(join('skills', file));
-    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|wxa-skills-generate|wxa-skills-validate|wechat-ai-mode|engineering|ponytail|kubai-icons|architecture|agentic-engineering|security-assistant)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
+    for (const match of content.matchAll(/`((?:alibaba-java|f2e-spec|reference|examples|templates|spring-boot|python|vue3|frontend-design|wechat-miniprogram|wxa-skills-generate|wxa-skills-validate|wechat-ai-mode|engineering|ponytail|kubai-icons|huashu-design|architecture|agentic-engineering|security-assistant)\/[^`\s]+|scan-redlines\.mjs|AGENTS\.snippet\.md)`/g)) {
       const ref = match[1];
       assert.ok(known.has(ref), `${file} references unknown resource ${ref}`);
       assert.ok(existsSync(join(ROOT, 'resources', ref)), `${file} references missing ${ref}`);
@@ -579,6 +587,34 @@ test('security assistant skill and Trivy source review are wired', () => {
   assert.match(sources, /Apache/);
 });
 
+test('Huashu Design workflow, gates, medium specs, license review, and frontend routing are wired', () => {
+  const skill = read('skills/huashu-design.md');
+  for (const token of ['三方向', '六个候选', 'direction-approved.md', 'product-facts.md', 'polish-log.md', 'ask_user_question', 'subagent', 'kubai-icons', 'PPTX', 'App Store', '不随本插件', 'MIT']) {
+    assert.ok(skill.includes(token), `huashu skill missing ${token}`);
+  }
+  const workflow = read('resources/huashu-design/workflow.md');
+  for (const token of ['spec.md', '三方向', '不要问了', '方向批准', 'polish-log.md', 'load_workspace_dependencies', '未随本插件']) {
+    assert.ok(workflow.includes(token), `huashu workflow missing ${token}`);
+  }
+  const modules = read('resources/huashu-design/modules.md');
+  for (const token of ['1320×2868', '1242×1660', '1920×1080', '5:4', 'PolyForm Shield', 'prefers-reduced-motion']) {
+    assert.ok(modules.includes(token), `huashu modules missing ${token}`);
+  }
+  const polish = read('resources/huashu-design/polish-and-review.md');
+  for (const token of ['最伤的三处', '概念', '一致性', 'Quick Wins', '没有经过看图打磨']) {
+    assert.ok(polish.includes(token), `huashu polish missing ${token}`);
+  }
+  const license = read('resources/huashu-design/LICENSE');
+  assert.match(license, /MIT License/);
+  assert.match(license, /alchaincyf/);
+  const review = read('docs/HUASHU-DESIGN-REVIEW.md');
+  for (const token of ['ba83cc2e3b6554b353edda6bc1cf2254a1c697f7', 'MIT', 'PolyForm Shield', '236', '未安装', '0.20.0']) {
+    assert.ok(review.includes(token), `huashu review missing ${token}`);
+  }
+  const frontend = read('skills/frontend-design-craft.md');
+  assert.match(frontend, /huashu-design/);
+});
+
 test('Kubai Icons selection skill, catalog counts, style differences, and license boundaries are wired', () => {
   const skill = read('skills/kubai-icons.md');
   for (const token of ['layered', 'duotone', 'line', 'kubai-icons-react', 'kubai-icons-vue', 'catalog.json', 'aria-hidden', 'trigger', 'MIT', 'kubai-icons-style', '不自动']) {
@@ -690,8 +726,11 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.19.0, 0.18.0, 0.17.0, 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
+test('CHANGELOG records 0.20.0, 0.19.0, 0.18.0, 0.17.0, 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.20\.0/);
+  assert.match(changelog, /huashu-design/);
+  assert.match(changelog, /HUASHU-DESIGN-REVIEW/);
   assert.match(changelog, /## 0\.19\.0/);
   assert.match(changelog, /Kubai Icons/);
   assert.match(changelog, /KUBAI-ICONS-REVIEW/);

@@ -54,6 +54,7 @@ resources/frontend-design/check-design.mjs
 | `wechat-ai-mode/` | 官方 wxa-skills-generate/validate 完整规则/refs/scripts、MIT LICENSE、适配说明 |
 | `ponytail/` | 最小完整改动、评审/审计、shortcut 债务、task-to-pr、反模式、来源 |
 | `kubai-icons/` | Kubai Icons 常用速查/全量名称索引/接入/a11y/许可（仅 MIT 图标元数据） |
+| `huashu-design/` | 高保真设计工作流/媒介规格/打磨评审/反模式/来源与 MIT 许可 |
 | `wechat-miniprogram/` | 小程序开发流程/框架/WXML/WXSS/移动端规范/隐私审核发布/官方来源 |
 | `examples/` | before/after 示例 |
 | `reference/` | 历史原文（版本锁定不生效） |
@@ -69,7 +70,7 @@ dsh-agent-prompts:
 
 - `only` / `disabled` 必须是字符串数组；非法类型忽略并 warn；重复名去重；未知名 warn。
 - `only` 优先于 `disabled`。
-- 不传时注册全部 20 个技能。
+- 不传时注册全部 21 个技能。
 
 ## 6. 版本策略
 

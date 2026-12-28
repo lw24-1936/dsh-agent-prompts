@@ -19,6 +19,7 @@
 - 把小程序页面能力改造成 AI 开发模式（`wx.modelContext` 原子接口/技能分包 `skills/`）时，先 `wxa-skills-generate`（需源码/澄清/开发者工具），生成后必须交棒 `wxa-skills-validate`；不自动执行敏感接口/提交/发布。
 - 用户要求最简方案/YAGNI/去臃肿，或按 Ponytail 做关联代码 review/全仓 audit/shortcut 债务/任务到 PR 时，加载 `ponytail`；极简不得削减校验/安全/错误处理/可访问性/必要测试，review/audit 只报有具体触发案例的 finding。
 - 前端功能图标（导航/按钮/工具栏/表单/空态/状态）优先加载 `kubai-icons`（Kubai Icons 开源图标库，MIT 图标/包）：先选 layered/duotone/line 一种风格，按 `kubai-icons/catalog.json` 查证名称，按项目栈接入；已有图标体系沿用，不编造导出、不自动装依赖、不复制/执行受限 style 引擎。
+- 需要高保真视觉交付（三方向真实初稿、网页/原型、原生可编辑PPTX、信息图、小红书、App Store 图、动画视频、设计评审）时加载 `huashu-design`：事实/真实资产先行，三方向由用户选，画面先行，逐屏截图打磨；不自动安装/生成/上传/发布，不把未打包的上游脚本当已运行。
 - 技术版本以项目 `pom.xml` / `build.gradle` / `pyproject.toml` / `package.json` / 父 POM / BOM 为准；Python 还要看 `requires-python` 与锁文件；不要求升级，没有版本信息时先问用户。
 - 修复线上问题时同样受 P0 约束：不得用「先让它不报错」绕过空 catch、SQL 拼接、线程池红线。
 - 「被本次改动触碰的代码」= `git diff --name-only` + `git diff --cached --name-only` + 新增未跟踪文件；P0 在这份清单内发现即修复，P1 只约束新增/重写行。
@@ -32,6 +33,6 @@
 
 ## 说明
 
-- 技能名必须与目录中的完全一致：`alibaba-java-standards`、`spring-boot-engineering`、`python-engineering`、`f2e-spec`、`vue3-engineering`、`wechat-miniprogram-engineering`、`wxa-skills-generate`、`wxa-skills-validate`、`frontend-design-craft`、`kubai-icons`、`software-engineering-process`、`engineering-discipline`、`ponytail`、`software-architecture`、`agentic-engineering`、`security-assistant`、`fullstack-monolith-dev`、`fullstack-monolith-debug`、`fullstack-microservice-dev`、`fullstack-microservice-debug`。
+- 技能名必须与目录中的完全一致：`alibaba-java-standards`、`spring-boot-engineering`、`python-engineering`、`f2e-spec`、`vue3-engineering`、`wechat-miniprogram-engineering`、`wxa-skills-generate`、`wxa-skills-validate`、`frontend-design-craft`、`kubai-icons`、`huashu-design`、`software-engineering-process`、`engineering-discipline`、`ponytail`、`software-architecture`、`agentic-engineering`、`security-assistant`、`fullstack-monolith-dev`、`fullstack-monolith-debug`、`fullstack-microservice-dev`、`fullstack-microservice-debug`。
 - 作为 DSH 插件安装时，扫描器在技能资源目录的 `scan-redlines.mjs`；只有把本包装进项目 devDependencies 时才有 `dsh-agent-prompts-scan` 这个 bin。
 - 扫描器是启发式提示，正式门禁仍以 P3C / PMD / ESLint 与人工 review 为准。

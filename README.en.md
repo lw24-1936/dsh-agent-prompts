@@ -2,11 +2,11 @@
 
 > A **complete software-development skill pack** for real delivery: stack-agnostic architecture, process, engineering discipline, and AI-assisted engineering, plus on-demand language/framework deep dives.
 
-**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: twenty skills cover software architecture, requirement clarification and engineering discipline, TDD/debugging/review/delivery, software-engineering process selection, AI-assisted engineering, a Trivy-powered security assistant, Ponytail minimal-change delivery/quality audit, frontend design/standards with Kubai Icons selection, Python, Java/Spring, Vue, WeChat Mini Program (including AI-mode generate/validate), and more. Spring Boot, Vue 3, and WeChat Mini Program are built-in deep dives, not prerequisites; Go/Rust/.NET/Kotlin/Swift/Node and other projects use the stack-agnostic architecture/process/discipline skills plus the project's own conventions. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/pyproject/package.json/go.mod, etc. — no hard pins, no forced upgrades.**
+**dsh-agent-prompts is a delivery-focused skill pack for DeepSeek Harness: twenty-one skills cover software architecture, requirement clarification and engineering discipline, TDD/debugging/review/delivery, software-engineering process selection, AI-assisted engineering, a Trivy-powered security assistant, Ponytail minimal-change delivery/quality audit, Huashu Design high-fidelity design delivery, frontend design/standards with Kubai Icons selection, Python, Java/Spring, Vue, WeChat Mini Program (including AI-mode generate/validate), and more. Spring Boot, Vue 3, and WeChat Mini Program are built-in deep dives, not prerequisites; Go/Rust/.NET/Kotlin/Swift/Node and other projects use the stack-agnostic architecture/process/discipline skills plus the project's own conventions. It turns long specifications into progressive-disclosure resources and makes P0 red lines, design anti-pattern checks, and test/real-device/review gates executable or verifiable; technology versions always follow the project's POM/BOM/pyproject/package.json/go.mod, etc. — no hard pins, no forced upgrades.**
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.19.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.20.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -41,6 +41,7 @@ Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (npm) or
 | Java/Spring Boot (monolith/microservices) | `alibaba-java-standards` + `spring-boot-engineering` + matching fullstack skill |
 | Frontend (React/Next/vanilla/Django templates, etc.) | `f2e-spec` + `frontend-design-craft`; add `vue3-engineering` for Vue 3; use `kubai-icons` for functional icons |
 | Functional icons/icon library selection (replace emoji, unify style) | `kubai-icons` (Kubai Icons MIT icons/packages; preferred by `frontend-design-craft`; keep existing system) |
+| High-fidelity cross-medium design delivery (three directions, PPT/PPTX, infographics, Xiaohongshu, App Store, motion/video) | `huashu-design` (high-fidelity design production; everyday web/design systems still use `frontend-design-craft`) |
 | WeChat Mini Program/mobile | `wechat-miniprogram-engineering` (+ `frontend-design-craft`) |
 | Mini Program AI mode: atomic APIs/skill subpackages/device validation | `wxa-skills-generate` → `wxa-skills-validate` (official MIT engines; requires source/devtools/AI mode) |
 | Configuring AGENTS.md/skills/subagents/MCP/long sessions | `agentic-engineering` |
@@ -77,6 +78,7 @@ Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (npm) or
 | `wxa-skills-validate` | Validate/fix Mini Program AI skills output | Tencent official: V001–V021 static+preview, device execute, component render 5 checks, report/DELIVERY; sensitive APIs skipped by default |
 | `frontend-design-craft` | Designing/changing/reviewing pages, landing pages, dashboards, design systems | Brief/visual direction, design intelligence, review/finish, four-viewport browser check, anti-slop, frontend toolbox, design checker; functional icons link to `kubai-icons` |
 | `kubai-icons` | Frontend functional icon selection/integration, unify icon library, replace emoji; user mentions Kubai Icons | layered/duotone/line, React/Vue/Svelte/Solid/core/static SVG, catalog.json 3168+822+1463 name index, props/trigger/a11y/license boundaries; never invent exports or install dependencies without confirmation; keep existing system |
+| `huashu-design` | High-fidelity visual delivery: landing pages/prototypes, PPT/PPTX, infographics, Xiaohongshu, app/miniprogram prototypes, App Store images, motion/video, design review; Huashu/three directions | Seven gates (facts/real assets/three directions/image-first/honest readability/screenshot polish/verification), six-candidate→three directions, native PPTX & medium specs, eight-question polish/six-dimension review, DSH gates/subagents; upstream scripts/specimens not bundled; never auto-install/publish |
 | `fullstack-monolith-dev` | Monolith full-stack development | Vue + Spring Boot stack, environments, RBAC, docs, gates |
 | `fullstack-monolith-debug` | Monolith failures | 500/401/403/404, data inconsistency, slow queries, middleware |
 | `fullstack-microservice-dev` | Microservice development | Nacos/Gateway/OpenFeign/Sentinel/Seata, multi-module |
@@ -100,6 +102,7 @@ skills/<name>.md       triggers + decision tables + core rules + resource index 
         ├── resources/wechat-ai-mode/     official wxa-skills-generate/validate rules/refs/scripts
         ├── resources/ponytail/           minimal change/review+audit/debt/task-to-PR/anti-patterns
         ├── resources/kubai-icons/        Kubai Icons catalog/usage/license (MIT icon metadata)
+        ├── resources/huashu-design/      high-fidelity design workflow/medium specs/polish review/anti-patterns/license
         ├── resources/engineering/         evidence/review/delivery/simplify + clarification/domain/TDD/review/handoff
         ├── resources/templates/           PROCESS/REQUIREMENTS/DESIGN/REVIEW/DELIVERY
         └── resources/scan-redlines.mjs    P0 scanner
@@ -167,6 +170,7 @@ Use wxa-skills-validate to validate ./skills and verify atomic APIs/components.
 Use ponytail to fix this bug with the smallest complete change and point out deletable code.
 Use ponytail audit to audit this repository with concrete-case findings.
 Use kubai-icons to choose and integrate navigation/toolbar functional icons for this React page.
+Use huashu-design to build a high-fidelity landing page for this product, with three initial directions first.
 Use software-engineering-process to choose a process for this project.
 Use spring-boot-engineering to design this module's API and tests.
 Use python-engineering to refactor this package's config and tests.
@@ -189,7 +193,7 @@ dsh-agent-prompts:
   disabled: [fullstack-microservice-debug]
 ```
 
-`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all twenty. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+`only`/`disabled` must be string arrays; invalid shapes are ignored with a warning; duplicates are de-duplicated; unknown names warn. `only` wins over `disabled`. Omit to register all twenty-one. See [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
 
 ## Version policy
 
@@ -210,7 +214,7 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Registration, progressive disclosure, config, compatibility |
 | [SCANNER.md](./docs/SCANNER.md) | Scanner rules/config/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | Design checker usage/rules/limits |
-| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 32 trigger examples and overlap handling |
+| [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 33 trigger examples and overlap handling |
 | [Frontend toolbox](./resources/frontend-design/toolbox.md) | Layout/color/type/icon/avatar/component/motion/shader tools |
 | [Design intelligence](./resources/frontend-design/design-intelligence.md) | Product type → design system/style/palette/type/anti-patterns |
 | [Review & finish](./resources/frontend-design/polish-and-review.md) | Change-scoped review/viewport audit/Floor-Reflex-Finish/fresh-context |
@@ -223,6 +227,8 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | [Ponytail resources](./resources/ponytail/README.md) | Minimal-change/review+audit/debt/task-to-PR/anti-patterns |
 | [Kubai Icons review](./docs/KUBAI-ICONS-REVIEW.md) | MIT icons/packages vs source-available skill/engine licensing, versions/metadata, risks, untested items |
 | [Kubai Icons resources](./resources/kubai-icons/README.md) | Icon quick reference, full name index, framework usage/a11y/licensing |
+| [Huashu Design review](./docs/HUASHU-DESIGN-REVIEW.md) | High-fidelity design source/license/security boundaries, dependencies, unbundled content, untested items |
+| [Huashu Design resources](./resources/huashu-design/README.md) | Workflow/gates, medium specs, eight-question polish and six-dimension review, anti-patterns |
 | [WeChat AI-mode resources](./resources/wechat-ai-mode/README.md) | Official rules/refs/scripts, prerequisites, flow, safety boundaries |
 | [Software architecture resources](./resources/architecture/README.md) | Requirements/boundaries/API/data/reliability/security/delivery |
 | [Agentic engineering resources](./resources/agentic-engineering/README.md) | Context/memory/skills/subagents/MCP/verification |
