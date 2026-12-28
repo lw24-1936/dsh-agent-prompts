@@ -1,6 +1,6 @@
 # 发布与市场提交记录
 
-## 当前状态（2026-12-14）
+## 当前状态（2026-12-29）
 
 | 项 | 状态 | 说明 |
 |---|---|---|
@@ -8,30 +8,27 @@
 | GitHub 仓库 | ✅ 已上线 | https://github.com/lw24-1936/dsh-agent-prompts |
 | GitHub topics | ✅ 已设置 | `dsh-plugin`、`deepseek-harness`、`cordis-plugin`、`skill`、`prompt`、`fullstack`、`spring-boot`、`spring-cloud`、`vue3`、`alibaba-java`、`f2e-spec`、`coding-standards`、`eslint`、`p0-redlines` |
 | DSH Market 收录 | ✅ 已收录 | 条目 `lw24-1936/dsh-agent-prompts`，类型 `cordis-plugin` |
-| 市场安装命令 | ⏳ 待刷新 | npm 已发布；索引刷新后可直接用 `dsh-agent-prompts` |
-| DSH Plugin Hub 收录 | ⏳ 待刷新 | issue [#581](https://github.com/dshplugin/dsh-plugin-hub/issues/581) 已源码收录；npm 发布后需更新安装命令才能进插件中心 |
-| npm 发布 | ⏳ 待发布 0.20.0 | npm latest 为 `0.13.2`；0.14.0–0.20.0 待发布 |
+| 市场安装命令 | ⏳ 待刷新 | npm 公共 latest 为 `0.13.2`；0.20.0 批准上线后再更新为 npm 包名 |
+| DSH Plugin Hub 收录 | ⏳ 待刷新 | issue [#581](https://github.com/dshplugin/dsh-plugin-hub/issues/581) 已源码收录；npm 0.20.0 上线后需更新安装命令才能进插件中心 |
+| npm 发布 | ⏳ 0.20.0 已暂存（staged），待维护者批准 | npm 公共 latest 仍为 `0.13.2`；2026-12-29 交互式 `npm publish` 返回 202 并进入暂存区，需在 npmjs.com「Staged Packages」用 2FA 批准；再次发布同版本会报 `E409 Cannot publish over previously staged version` |
 | DSH Market 数据修正 | ⏳ 需再修正 | issue [#313](https://github.com/2BingLing/dsh-market/issues/313) 原改为 GitHub；现在应改回 npm 包名 |
 
-**结论**：npm 包已可用，优先用 `dsh plugin --profile web add dsh-agent-prompts`；GitHub 安装保留为备用。插件中心/市场索引刷新后即可搜索 npm 包。
+**结论**：npm 公共当前可用版本为 `0.13.2`；`0.20.0` 已进入 npm 暂存区，等待维护者用安全密钥/2FA 批准后才会成为 latest。批准前要使用 21 技能版本请用 GitHub 或本地源码安装；批准后优先用 npm 包名安装。
 
 ## 一、安装方式（与 README 一致）
 
 ```bash
-# npm（推荐）
-dsh plugin --profile web add dsh-agent-prompts
-
-# GitHub（备用）
+# GitHub（当前 0.20.0，暂存批准前推荐）
 dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
 
 # 本地开发
 dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 
-# npm（发布后）
+# npm（0.20.0 批准上线后推荐；当前 npm 为 0.13.2）
 dsh plugin --profile web add dsh-agent-prompts
 ```
 
-桌面版通过「插件设置 → 安装」填 GitHub 地址或本地目录。
+桌面版通过「插件设置 → 安装」填 GitHub 地址或本地目录（当前获取 0.20.0）；npm 0.20.0 上线后可填 `dsh-agent-prompts`。
 
 ## 二、市场收录机制
 
@@ -71,12 +68,13 @@ $plugins.plugins | Where-Object id -eq "lw24-1936/dsh-agent-prompts" | ConvertTo
 
 已提交：[#581](https://github.com/dshplugin/dsh-plugin-hub/issues/581)（源码安装）。npm 发布后需要再更新安装命令为 npm 包名，才能进入插件中心。
 
-## 四、npm 发布（0.13.1 已完成）
+## 四、npm 发布（0.20.0 已暂存，待批准）
 
 - registry：`https://registry.npmjs.org/`
 - 账号：`lw9599`
 - 包名：`dsh-agent-prompts`
-- 已发布：`0.13.1`（118 files）
+- 已公开：`0.13.1`（118 files）、`0.13.2`（当前 npm latest）
+- 已暂存待批准：`0.20.0`（213 files，约 2.2 MB；2026-12-29 提交）
 - npm 页面：https://www.npmjs.com/package/dsh-agent-prompts
 
 后续版本发布：
@@ -94,6 +92,13 @@ npm publish --access public
 - 在 npm 网站生成 **Granular Access Token**，选 `Read and write` + **Bypass 2FA**；
 - 写入用户级 `.npmrc` 后发布，发布完撤销 token。
 
+若发布返回 `202`、提示 `Your package is being processed and may take a few minutes to become available`，或后续再发同版本返回 `E409 Cannot publish over previously staged version "0.20.0"`：
+
+- 这不是重复冲突或失败，而是 `0.20.0` 已进入 npm **staged publishing** 暂存区，等待维护者批准；
+- 登录 npmjs.com → 左侧 **Staged Packages**（或包页面 Staged 标签）→ 找到 `dsh-agent-prompts@0.20.0` → **Approve**，按提示用安全密钥/2FA 确认；
+- 不要在批准前重复执行 `npm publish`；批准后版本才会出现在 registry 的 `versions` 并成为 `latest`；
+- 新版 npm CLI（v12+）也可用 `npm stage list` 查看、`npm stage approve <stage-id>` 批准。
+
 发布后验证：
 
 ```powershell
@@ -102,7 +107,7 @@ npm view dsh-agent-prompts dist.tarball
 npm pack dsh-agent-prompts@<version> --pack-destination <临时目录>
 ```
 
-预期当前版本 `0.20.0`（0.13.2 已发布；0.14.0–0.20.0 待发布）。
+预期：批准前 latest 为 `0.13.2`，`0.20.0` 在暂存区；批准后 latest 变为 `0.20.0`，且 `npm view dsh-agent-prompts@0.20.0 dist.tarball` 可下载。
 
 ## 五、发布后自检
 
@@ -117,7 +122,7 @@ npm i "E:\projectWorkspace\ai-work\deepseek-harness\skill-work\dsh-agent-prompts
 node -e "import('dsh-agent-prompts').then(m=>console.log(Object.keys(m), m.name, m.inject, m.SKILLS.length))"
 ```
 
-期望：`[ 'SKILLS', 'apply', 'inject', 'name' ] dsh-agent-prompts [ 'skills' ] 10`。
+期望：`[ 'SKILLS', 'apply', 'inject', 'name' ] dsh-agent-prompts [ 'skills' ] 21`。
 
 ### 2. GitHub 安装
 
@@ -144,12 +149,13 @@ node -e "import('dsh-agent-prompts').then(m=>console.log(m.name, m.SKILLS.map(s=
 2. `CHANGELOG.md` 增加条目；README 的技能表、目录、兼容性同步。
 3. 跑 `npm run verify` 与 `npm pack --dry-run`。
 4. `git add -A && git commit && git push`；打 tag：`git tag v<version> && git push --tags`。`release.yml` 会自动跑 `npm run verify` 并创建 GitHub Release（不发布 npm）。
-5. npm 发布（若已登录）：`npm publish --access public`。
+5. npm 发布（若已登录）：`npm publish --access public`；若进入暂存区，在 npmjs.com「Staged Packages」用 2FA 批准 `0.20.0` 后才算上线。
 6. 市场：README 安装段保持 GitHub 命令在首位；必要时提交 `[数据修正]` issue。npm 发布后同步更新 DSH Plugin Hub 的安装命令。
 
 ## 七、踩坑记录
 
 - **npm 镜像**：npmmirror 不支持 publish；项目级 `.npmrc` 必须指向 `https://registry.npmjs.org`。
+- **npm staged publishing**：发布返回 202 仅表示已暂存；再次发布同版本报 `E409 Cannot publish over previously staged version`。需维护者在 npmjs.com「Staged Packages」批准，批准后才会出现在 `npm view` 的 versions/latest 中。
 - **desktop profile**：命令行 `dsh plugin --profile web` 只对 web profile 有效；桌面版走插件设置。
 - **市场解析**：安装命令来自 README 安装段。GitHub 命令要放在 npm 命令之前，且写明完整 `git+https://…` 地址。
 - **资源路径**：技能注册的 `resourceBase` 用绝对路径（由 `import.meta.url` 解析），npm / git 安装都能定位到 `resources/`。
