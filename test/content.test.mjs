@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -585,6 +585,18 @@ test('security assistant skill and Trivy source review are wired', () => {
   const sources = read('resources/security-assistant/SOURCES.md');
   assert.match(sources, /aquasecurity\/trivy/);
   assert.match(sources, /Apache/);
+});
+
+test('both project READMEs embed all three architecture/loading/process diagrams', () => {
+  for (const file of ['README.md', 'README.en.md']) {
+    const text = read(file);
+    for (const image of ['dsh-architecture.png', 'dsh-skill-load-flow.png', 'dsh-process-select.png']) {
+      assert.ok(text.includes(`](./docs/images/${image})`), `${file} missing diagram ${image}`);
+      const imagePath = `docs/images/${image}`;
+      assert.ok(existsSync(join(ROOT, imagePath)), `${imagePath} missing`);
+      assert.ok(statSync(join(ROOT, imagePath)).size > 100000, `${imagePath} too small`);
+    }
+  }
 });
 
 test('Huashu Design workflow, gates, medium specs, license review, and frontend routing are wired', () => {

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="draw.io" agent="Hermes" version="32.6.10">
+  <diagram id="dsharch" name="dsh-agent-prompts 插件架构">
+    <mxGraphModel dx="1500" dy="900" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1190" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="dsh-agent-prompts 插件架构" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#0F2A44;" vertex="1" parent="1">
+          <mxGeometry x="20" y="14" width="1460" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="DSH 宿主 skills 服务 → 插件入口 lib/index.js → 21 个技能（skills/*.md）→ 18 个领域资源目录（147 篇 md）→ 3 项可执行门禁 → 交付" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#6B7280;" vertex="1" parent="1">
+          <mxGeometry x="20" y="50" width="1460" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="b1_lbl" value="DSH 宿主&lt;br&gt;（DeepSeek Harness）" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fillColor=#5B7C99;strokeColor=#5B7C99;" vertex="1" parent="1">
+          <mxGeometry x="40" y="96" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;container=1;fillColor=#F4F7FA;strokeColor=#5B7C99;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="200" y="96" width="1270" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="skills_svc" value="skills 服务：ctx.skills.register" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5B7C99;fontSize=13;fontColor=#1F2937;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;" vertex="1" parent="b1">
+          <mxGeometry x="375" y="18" width="520" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="b2_lbl" value="插件入口&lt;br&gt;lib/index.js" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fillColor=#6C8EBF;strokeColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="246" width="150" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;container=1;fillColor=#EAF2FB;strokeColor=#6C8EBF;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="200" y="246" width="1270" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n_apply" value="apply(ctx, config)" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=13;fontColor=#1F2937;align=center;verticalAlign=middle;fontFamily=Courier New;" vertex="1" parent="b2">
+          <mxGeometry x="20" y="22" width="380" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n_skills" value="&lt;b&gt;SKILLS 清单（21 个技能）&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#6B7280&quot;&gt;name / description / whenToUse&lt;/font&gt;" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=13;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b2">
+          <mxGeometry x="420" y="22" width="420" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="n_filter" value="only / disabled 配置过滤" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontSize=13;fontColor=#1F2937;align=center;verticalAlign=middle;fontFamily=Courier New;" vertex="1" parent="b2">
+          <mxGeometry x="860" y="22" width="390" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="b3_lbl" value="技能层&lt;br&gt;skills/*.md × 21" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fillColor=#2E75B6;strokeColor=#2E75B6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="426" width="150" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;container=1;fillColor=#E8F1FA;strokeColor=#2E75B6;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="200" y="426" width="1270" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n_s3cap" value="每份技能 md 的结构：" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#6B7280;" vertex="1" parent="b3">
+          <mxGeometry x="20" y="8" width="500" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="n_sk0" value="触发条件" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E75B6;fontSize=12;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b3">
+          <mxGeometry x="20" y="46" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n_sk1" value="决策表" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E75B6;fontSize=12;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b3">
+          <mxGeometry x="270" y="46" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n_sk2" value="核心规则" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E75B6;fontSize=12;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b3">
+          <mxGeometry x="520" y="46" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n_sk3" value="资源索引" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E75B6;fontSize=12;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b3">
+          <mxGeometry x="770" y="46" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n_sk4" value="自检" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E75B6;fontSize=12;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b3">
+          <mxGeometry x="1020" y="46" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b4_lbl" value="资源层&lt;br&gt;resources/&lt;br&gt;（18 个领域目录，147 篇 md）" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fillColor=#82B366;strokeColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="40" y="626" width="150" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;container=1;fillColor=#EDF7ED;strokeColor=#82B366;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="200" y="626" width="1270" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir0" value="alibaba-java" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="20" y="14" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir1" value="spring-boot" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="270" y="14" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir2" value="vue3" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="520" y="14" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir3" value="python" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="770" y="14" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir4" value="wechat-ai-mode" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="1020" y="14" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir5" value="frontend-design" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="20" y="72" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir6" value="engineering" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="270" y="72" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir7" value="architecture" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="520" y="72" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir8" value="security-assistant" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="770" y="72" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir9" value="agentic-engineering" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="1020" y="72" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir10" value="ponytail" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="20" y="130" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir11" value="huashu-design" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="270" y="130" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir12" value="kubai-icons" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="520" y="130" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir13" value="wechat-miniprogram" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="770" y="130" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_dir14" value="templates" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82B366;fontSize=12;fontFamily=Courier New;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b4">
+          <mxGeometry x="1020" y="130" width="230" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="n_s4cap" value="＋ 其余 3 个领域目录（共 18 个目录 / 147 篇 md）　·　技能按 resourceBase 索引按需读取" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#6B7280;" vertex="1" parent="b4">
+          <mxGeometry x="20" y="186" width="900" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b5_lbl" value="可执行门禁" style="rounded=1;arcSize=10;whiteSpace=wrap;html=1;fontSize=13;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fillColor=#D79B00;strokeColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="40" y="896" width="150" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="b5" value="" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;container=1;fillColor=#FFF4E6;strokeColor=#D79B00;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="200" y="896" width="1270" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="n_scan" value="&lt;b&gt;scan-redlines.mjs&lt;/b&gt;&lt;br&gt;30 条规则（java 15 / frontend 15）" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;fontSize=13;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b5">
+          <mxGeometry x="20" y="26" width="390" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="n_design" value="&lt;b&gt;check-design.mjs&lt;/b&gt;&lt;br&gt;7 条规则（D001–D007）" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;fontSize=13;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b5">
+          <mxGeometry x="430" y="26" width="380" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="n_verify" value="&lt;b&gt;npm run verify&lt;/b&gt;&lt;br&gt;一次跑全部门禁" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D79B00;fontSize=13;fontColor=#1F2937;align=center;verticalAlign=middle;" vertex="1" parent="b5">
+          <mxGeometry x="830" y="26" width="420" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="deliver" value="交付（提交 / PR）" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=15;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="685" y="1086" width="300" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e_activate" value="激活插件（inject: [&#x27;skills&#x27;]）" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#5A7085;strokeWidth=2;fontSize=12;fontColor=#374151;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;entryX=0.398;entryY=0;" edge="1" parent="1" source="skills_svc" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_register" value="ctx.skills.register（21 个）" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#5A7085;strokeWidth=2;fontSize=12;fontColor=#374151;labelBackgroundColor=#FFFFFF;exitX=0.6;exitY=0;entryX=0.744;entryY=0;" edge="1" parent="1" source="b2" target="skills_svc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_read" value="读取技能正文" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#5A7085;strokeWidth=2;fontSize=12;fontColor=#374151;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b2" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_res" value="按资源索引按需读取（resourceBase）" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#5A7085;strokeWidth=2;fontSize=12;fontColor=#374151;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b3" target="b4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gate" value="执行后自检 / 提交前扫描" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#5A7085;strokeWidth=2;fontSize=12;fontColor=#374151;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b4" target="b5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_deliver" value="门禁通过 → 交付" style="edgeStyle=none;html=1;endArrow=block;endFill=1;strokeColor=#5A7085;strokeWidth=2;fontSize=12;fontColor=#374151;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="b5" target="deliver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" value="读图：自上而下 5 层 —— 宿主 / 插件入口 / 技能层 / 资源层 / 可执行门禁；箭头 = 激活、注册、读取、扫描、交付" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#9CA3AF;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1156" width="1000" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

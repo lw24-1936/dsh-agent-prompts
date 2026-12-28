@@ -88,6 +88,21 @@ Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (public 
 
 ## How it works
 
+### Architecture overview
+
+![dsh-agent-prompts plugin architecture: DSH skills service, plugin entry, 21 skills, resource layer, executable gates](./docs/images/dsh-architecture.png)
+
+*Figure 1｜Plugin architecture. Top to bottom: DSH host `skills` service → plugin entry `lib/index.js` → 21 skill files and 18 resource directories → 30 red-line rules / 7 design rules → delivery. Arrows show activation/registration, resource reads, self-checks and pre-commit scans.*
+
+**Reading the diagram:**
+
+1. The plugin declares `inject: ['skills']` and registers in `apply(ctx, config)`; it does not activate when the DSH `skills` service is unavailable.
+2. Skill files stay short (triggers, decision tables, core rules, resource index, self-check). Details live in `resources/` and are read on demand instead of filling the context at once.
+3. `lib/index.js` registers skills with `ctx.skills.register`; each skill declares a `resourceBase` directory. Optional `only` / `disabled` filters control registration; see [ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+4. Zero runtime dependencies, no network access; the scanners are read-only local-file checks.
+
+The directory view below maps each skill body to its resources:
+
 ```text
 skills/<name>.md       triggers + decision tables + core rules + resource index + self-check
         │
@@ -112,9 +127,25 @@ skills/<name>.md       triggers + decision tables + core rules + resource index 
 
 `lib/index.js` registers skills with `ctx.skills.register`; each skill declares `resourceBase`. Long references are read on demand. Zero runtime dependencies, no network access; the scanners are read-only.
 
+## How a request loads a skill
+
+![Skill loading flow for one request: user prompt, scan 21 skill descriptions, match, load skill body and resources on demand, execute, self-check and deliver](./docs/images/dsh-skill-load-flow.png)
+
+*Figure 2｜Skill loading for one request. If nothing matches, follow existing project conventions; after a match, load only the matching skill body, read resource files only when details are needed, then self-check/gates before delivery.*
+
+- **Match, then load**: the model scans the 21 skills' `description` / `whenToUse` (trigger words and scenarios). If nothing matches, use the project's existing conventions without loading a skill.
+- **Progressive disclosure**: on a match, read `skills/<name>.md` (triggers, decision tables, core rules); for details, read the indexed files under `resources/<domain>/` instead of loading every reference at once.
+- **Verify after execution**: self-check the skill, then run applicable executable gates; static checks do not replace real tests, browser checks, or on-device validation.
+
 ## Process auto-selection
 
-`software-engineering-process` reads project constraints (requirement stability, compliance/safety, contract/delivery cadence, team size, legacy share, feedback channel) and chooses a primary process: Waterfall, V-Model, Incremental, Iterative, Spiral, Scrum, Kanban, XP, DevOps, or a hybrid with stage gates. It states cadence, artifacts, gates, and re-selection triggers, then proceeds — it does not ask the user to pick a methodology first. Record the result with [PROCESS.md](./resources/templates/PROCESS.md).
+`software-engineering-process` reads project constraints (requirement stability, compliance/safety, contract/delivery cadence, team size, legacy share, feedback channel) and chooses a primary process, with hard constraints taking precedence:
+
+![Process auto-selection: compliance, contract, uncertainty, changing requirements, operations, and fallback selecting V-Model, incremental, Spiral, Scrum, Kanban, or lightweight iteration](./docs/images/dsh-process-select.png)
+
+*Figure 3｜Process auto-selection (`software-engineering-process`). Hard constraints are checked top to bottom; the first Yes wins; if none match, fall back to lightweight iteration for 1–3 person one-off/internal tools.*
+
+It states cadence, artifacts, gates, and re-selection triggers, then proceeds — it does not ask the user to pick a methodology first. Record the result with [PROCESS.md](./resources/templates/PROCESS.md).
 
 ## WeChat Mini Program & mobile
 
@@ -214,6 +245,7 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 |---|---|
 | [AGENTS.md](./AGENTS.md) | Repository agent instructions, commands, release |
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Registration, progressive disclosure, config, compatibility |
+| [Diagrams and editable sources](./docs/images/) | PNGs and `.drawio` / `.excalidraw` sources for the three architecture/loading/process diagrams |
 | [SCANNER.md](./docs/SCANNER.md) | Scanner rules/config/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | Design checker usage/rules/limits |
 | [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 33 trigger examples and overlap handling |

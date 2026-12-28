@@ -102,6 +102,21 @@ dsh plugin --profile web add dsh-agent-prompts
 
 ## 它如何工作
 
+### 架构总览
+
+![dsh-agent-prompts 插件架构：DSH 宿主技能服务、插件入口、21 个技能、资源层与可执行门禁五层结构](./docs/images/dsh-architecture.png)
+
+*图 1｜插件架构。自上而下依次是：DSH 宿主 `skills` 服务 → 插件入口 `lib/index.js` → 21 个技能正文与 18 个资源目录 → 30 条红线规则/7 条设计规则 → 交付。实线箭头表示激活/注册、按资源索引读取、执行自检与提交前扫描。*
+
+**读图要点：**
+
+1. 插件通过 `inject: ['skills']` 依赖 DSH 技能服务，在 `apply(ctx, config)` 中注册技能；没有 `skills` 服务则不激活。
+2. 技能正文只保留触发条件、决策表、核心规则、资源索引与自检；细节在 `resources/`，由模型按需读取，避免一次塞满上下文。
+3. `lib/index.js` 用 `ctx.skills.register` 注册；每个技能声明 `resourceBase`，DSH 加载时给出资源基准目录。
+4. 运行时零依赖、不访问网络；扫描器/设计检查器只读本地文件。可选 `only` / `disabled` 控制注册哪些技能，见 [架构文档](./docs/ARCHITECTURE.md)。
+
+从目录视角看，技能与资源的对应关系如下：
+
 ```text
 skills/<name>.md         触发条件 + 决策表 + 核心规则 + 资源索引 + 自检
         │
@@ -129,9 +144,23 @@ skills/<name>.md         触发条件 + 决策表 + 核心规则 + 资源索引 
 - 运行时零依赖、不访问网络；扫描器/设计检查器只读本地文件。
 - 可选 `only` / `disabled` 控制注册哪些技能，见 [架构文档](./docs/ARCHITECTURE.md)。
 
+## 一次请求如何加载技能
+
+![一次请求的技能加载流程：用户 prompt、扫描 21 个技能描述、判断命中、按需加载技能正文和资源、执行、自检与交付](./docs/images/dsh-skill-load-flow.png)
+
+*图 2｜一次请求的技能加载流程。未命中时按项目现有约定执行；命中后只加载对应技能正文，需要细节再按资源索引读取，最后经过自检/门禁再交付。*
+
+- **先匹配，再加载**：模型先扫描 21 个技能的 `description` / `whenToUse`（触发词与场景），判断是否命中；未命中就按项目现有约定执行，不加载技能。
+- **渐进披露**：命中后读取 `skills/<name>.md`（触发条件、决策表、核心规则）；需要细节时再读取 `resources/<domain>/` 下对应文件，不是一次性把所有长文塞进上下文。
+- **执行后验证**：写代码、评审、排障或设计后，先做技能自检，再按需运行可执行门禁；静态检查不替代实际测试、浏览器验收或真机验证。
+
 ## 流程自动选择
 
 `software-engineering-process` 开工前读项目约束（需求稳定性、合规/安全、合同/交付节奏、团队规模、存量占比、反馈通道），按**硬约束优先**自动选择：
+
+![开发流程自动选择：合规、合同、不确定性、需求变化、运维与兜底条件依次判断 V-Model、增量、Spiral、Scrum、Kanban、轻量迭代](./docs/images/dsh-process-select.png)
+
+*图 3｜开发流程自动选择（`software-engineering-process`）。按硬约束自上而下判断，命中第一个「是」即选定；全部不命中才落到 1–3 人一次性/内部工具的轻量迭代。*
 
 | 条件 | 主流程 |
 |---|---|
@@ -275,6 +304,7 @@ dsh-agent-prompts:
 |---|---|
 | [AGENTS.md](./AGENTS.md) | 本仓库的 agent 维护指南（命令、技能编写、发布） |
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | 插件注册、渐进披露、配置、兼容性 |
+| [图示与可编辑源文件](./docs/images/) | 三张架构/加载/流程图的 PNG 与 `.drawio` / `.excalidraw` 源文件 |
 | [SCANNER.md](./docs/SCANNER.md) | 红线扫描器完整规则/配置/baseline |
 | [DESIGN-CHECK.md](./docs/DESIGN-CHECK.md) | 设计检查器用法/规则/限制 |
 | [TRIGGER-MATRIX.md](./docs/TRIGGER-MATRIX.md) | 33 条触发样例与重叠处理 |
