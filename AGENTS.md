@@ -31,6 +31,13 @@ npm run check:design # 对本仓库跑设计反模式检查
 6. 更新 `README.md`、`README.en.md`、`CHANGELOG.md`、`resources/AGENTS.snippet.md`（如果影响下游接入）；
 7. 跑 `npm run verify` 与 `npm pack --dry-run`。
 
+修改文档或图示后：
+
+1. 改架构图/加载流程图/流程选择图时，同步更新 `docs/images/` 下的 PNG 与可编辑源文件（`.drawio` / `.excalidraw`）；
+2. 同步更新 `README.md`、`README.en.md` 中的图片嵌入、图注与读图说明；
+3. 图片引用由 `test/content.test.mjs` 验证，PNG 打包由 `test/tarball.test.mjs` 验证；
+4. 跑 `npm run verify` 与 `npm pack --dry-run`。
+
 ## 3. 技能编写规则
 
 - **description 是加载触发器**：写“什么时候加载 + 覆盖什么 + 关键约束”，≤500 字符；不要写“本技能介绍……”。
@@ -47,7 +54,7 @@ npm run check:design # 对本仓库跑设计反模式检查
 - `skills/`：技能正文；改文案不需要改代码。
 - `resources/`：长文、模板、扫描器（`resources/scan-redlines.mjs`）、设计检查器（`resources/frontend-design/check-design.mjs`）；路径相对 `resources/`。
 - `test/`：Node 内置 `node:test`，不引测试框架。
-- `docs/`：面向维护者/使用者的说明；`docs/SCANNER.md`、`docs/DESIGN-CHECK.md`、`docs/TRIGGER-MATRIX.md`、`docs/ARCHITECTURE.md`、`docs/REFERENCE-SKILL-ANALYSIS.md`、`docs/SKILL-AUTHORING.md`。
+- `docs/`：面向维护者/使用者的说明；`docs/SCANNER.md`、`docs/DESIGN-CHECK.md`、`docs/TRIGGER-MATRIX.md`、`docs/ARCHITECTURE.md`、`docs/REFERENCE-SKILL-ANALYSIS.md`、`docs/SKILL-AUTHORING.md`；`docs/images/` 存放 README 图示的 PNG 与可编辑源文件，随 `package.json` 的 `files` 一起打包。
 - `cordis.patch.yml`：profile 补丁；Host-only，无 client 半。
 - 不在运行时访问网络；扫描器/检查器只读本地文件，不执行目标代码。
 
@@ -73,12 +80,13 @@ dsh-agent-prompts:
 - 发布前：
   1. 更新 `package.json` `version`；
   2. 更新 `CHANGELOG.md`（Added/Changed/Fixed/Credits）；
-  3. 更新 README/README.en 的版本、技能表、目录、兼容性；
+  3. 更新 README/README.en 的版本、技能表、目录、兼容性；架构/流程/图示有变化时同步更新图片与源文件；
   4. `npm run verify` + `npm pack --dry-run`；
   5. 提交、打 `v<version>` tag、推 GitHub；
   6. 等 CI 与 Release workflow 绿；
   7. 安装到 desktop profile 验证技能目录；如市场需要，更新 `PUBLISH.md` 与市场条目。
 - 不登录 npm / 不发布 npm，除非用户明确授权。
+- 纯文档修正不强制递增版本号；发版时保持 `package.json`、README、CHANGELOG 与 npm 实际状态一致。
 
 ## 7. 当前 21 个技能
 
@@ -111,7 +119,7 @@ dsh-agent-prompts:
 1. **触发命中率**：用 `docs/TRIGGER-MATRIX.md` 的样例 prompt 检查是否加载正确技能；重叠时先改 description，不继续加技能。
 2. **CI 防线**：链接/名称/资源可达性/版本中立测试；新增资源必须进测试 known 集合。
 3. **内容深度**：Spring Security 已补；设计检查器已补；高级工作流（worktree/多轴审查）仍可继续。
-4. **发布**：npm 未发布是 DSH Plugin Hub「插件中心」不可见的唯一原因；需要账号交互。
+4. **发布**：npm 公共最新版本是 `0.13.2`，不包含 `0.14.0–0.20.0` 新增技能；当前仓库为 `0.20.0`，要使用 21 技能版本请用 GitHub 或本地源码安装。发布新版到 npm 需要用户明确授权与账号交互；`PUBLISH.md` 记录待发布范围。
 
 ## 9. 审查清单
 
@@ -122,4 +130,6 @@ dsh-agent-prompts:
 - [ ] 没有硬编码技术版本/密钥/绝对路径。
 - [ ] 来源与许可更新；没有复制大段原文。
 - [ ] CHANGELOG/README/PUBLISH 同步。
+- [ ] README/README.en 的图片引用存在，且 `docs/images/` 中 PNG 已进 tarball。
+- [ ] 文档中的版本号、技能数量、npm 公开版本与仓库实际一致。
 - [ ] 扫描器/检查器只读，不执行目标代码。
