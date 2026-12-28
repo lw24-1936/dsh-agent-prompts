@@ -16,22 +16,22 @@
 
 ## Quick start
 
-> **Version note (0.20.0)**: the latest public npm release is still `0.13.2` and does not include the skills added in `0.14.0–0.20.0` (engineering discipline, security assistant, Ponytail, WeChat Mini Program AI mode, Kubai Icons, Huashu Design, etc.). To use the 21-skill version described in this README, install from GitHub or a local source first; use npm once it is updated.
+> **Version note**: `dsh-agent-prompts@0.20.0` (21 skills) is now published on npm, matching this README.
 
 ```bash
-# Current repository version (GitHub; 0.20.0)
+# DSH web profile (npm, recommended; 0.20.0)
+dsh plugin --profile web add dsh-agent-prompts
+
+# GitHub (fallback)
 dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
 
 # Local development / local package
 dsh plugin --profile web add file:/path/to/dsh-agent-prompts
-
-# Public npm version (currently 0.13.2; does not include 0.14+ skills)
-dsh plugin --profile web add dsh-agent-prompts
 ```
 
-Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (public npm) or a GitHub URL/local directory. Refresh the page; the skills appear in the skill catalog. Choose the GitHub URL or local directory to use 0.20.0.
+Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` or a GitHub URL/local directory. Refresh the page; the skills appear in the skill catalog.
 
-> Published on npm (latest `0.13.2`): https://www.npmjs.com/package/dsh-agent-prompts . DSH Plugin Hub's in-app catalog will list it after its index refreshes; newer repository versions are pending publication to npm.
+> Published on npm (latest `0.20.0`): https://www.npmjs.com/package/dsh-agent-prompts . DSH Plugin Hub's in-app catalog will list it after its index refreshes.
 
 ## Scope (read first)
 
@@ -299,7 +299,7 @@ No dependencies; Node.js >= 20. Adding a skill requires updating `lib/index.js`,
 <details>
 <summary><b>Why can't I find it in DSH Plugin Hub's in-app marketplace?</b></summary>
 
-`dsh-agent-prompts` is published on npm, but the DSH Plugin Hub / DSH Market index may not have refreshed yet. Install directly with:
+`dsh-agent-prompts@0.20.0` is published on npm, but the DSH Plugin Hub / DSH Market index may not have refreshed yet. Install directly with:
 
 ```bash
 dsh plugin --profile web add dsh-agent-prompts
@@ -311,10 +311,10 @@ Use GitHub as a fallback while the index catches up. See [PUBLISH.md](./PUBLISH.
 <details>
 <summary><b>How do I install the npm package?</b></summary>
 
-> Note: the latest public npm version is `0.13.2`; install from GitHub or a local source as shown above to use the skills added in 0.14–0.20.
+The latest npm release is `0.20.0` (21 skills).
 
 ```bash
-# DSH plugin (public npm version)
+# DSH plugin (npm 0.20.0)
 dsh plugin --profile web add dsh-agent-prompts
 
 # Project dev dependency (scanners only)

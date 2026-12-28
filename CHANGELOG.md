@@ -10,6 +10,10 @@
 - `frontend-design-craft` + 其 toolbox/workflow 增加高保真跨媒介交付联动；不重复维护上游样张/字体/音效/脚本，不新增运行时依赖。
 - 同步 21 技能到 README/README.en、AGENTS、AGENTS.snippet、ARCHITECTURE、TRIGGER-MATRIX、NOTICE 与测试。
 
+### Published
+
+- npm 公共发布 `dsh-agent-prompts@0.20.0`（2026-12-29 通过 2FA 批准上线；213 files，约 2.2 MB）。
+
 ## 0.19.0 — 2026-12-24
 
 ### Added

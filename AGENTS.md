@@ -87,6 +87,7 @@ dsh-agent-prompts:
   7. 安装到 desktop profile 验证技能目录；如市场需要，更新 `PUBLISH.md` 与市场条目。
 - 不登录 npm / 不发布 npm，除非用户明确授权。
 - 纯文档修正不强制递增版本号；发版时保持 `package.json`、README、CHANGELOG 与 npm 实际状态一致。
+- npm 使用 staged publishing：`npm publish` 返回 202 仅表示已提交暂存，维护者需在 npmjs.com「Staged Packages」用 2FA 批准后才成为 latest；不要重复发布同版本（E409）。
 
 ## 7. 当前 21 个技能
 
@@ -119,7 +120,7 @@ dsh-agent-prompts:
 1. **触发命中率**：用 `docs/TRIGGER-MATRIX.md` 的样例 prompt 检查是否加载正确技能；重叠时先改 description，不继续加技能。
 2. **CI 防线**：链接/名称/资源可达性/版本中立测试；新增资源必须进测试 known 集合。
 3. **内容深度**：Spring Security 已补；设计检查器已补；高级工作流（worktree/多轴审查）仍可继续。
-4. **发布**：npm 公共最新版本是 `0.13.2`，不包含 `0.14.0–0.20.0` 新增技能；当前仓库为 `0.20.0`，要使用 21 技能版本请用 GitHub 或本地源码安装。发布新版到 npm 需要用户明确授权与账号交互；`PUBLISH.md` 记录待发布范围。
+4. **发布**：npm 公共最新版本已更新为 `0.20.0`（2026-12-29 批准上线，21 技能）。发布新版到 npm 需要用户明确授权与账号交互，并注意 staged publishing（返回 202 后需在 Staged Packages 用 2FA 批准）；`PUBLISH.md` 记录发布状态。
 
 ## 9. 审查清单
 
