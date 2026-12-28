@@ -17,20 +17,22 @@
 
 ## 30 秒上手
 
-```bash
-# DSH Web profile（npm，推荐）
-dsh plugin --profile web add dsh-agent-prompts
+> **版本说明（0.20.0）**：npm 公开最新版本仍是 `0.13.2`，不包含 `0.14.0–0.20.0` 新增的工程纪律、安全助手、Ponytail、微信小程序 AI 开发模式、Kubai Icons、Huashu Design 等技能。要使用本 README 描述的 21 技能版本，请优先用 GitHub 或本地源码安装；npm 更新后再用 npm 命令。
 
-# GitHub（备用）
+```bash
+# 当前仓库最新版（GitHub；0.20.0）
 dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
 
-# 本地开发
+# 本地开发 / 本地发布包
 dsh plugin --profile web add file:/path/to/dsh-agent-prompts
+
+# npm 公开版本（当前 0.13.2；不包含 0.14+ 新技能）
+dsh plugin --profile web add dsh-agent-prompts
 ```
 
-桌面版：**插件设置 → 安装**，填 `dsh-agent-prompts`（npm）或 GitHub 地址/本地目录；装完刷新页面，技能会出现在技能目录。
+桌面版：**插件设置 → 安装**，填插件名 `dsh-agent-prompts`（npm 公开版）或 GitHub 地址 / 本地目录；装完刷新页面，技能会出现在技能目录。要使用 0.20.0 请选择 GitHub 地址或本地目录。
 
-> npm 已发布：https://www.npmjs.com/package/dsh-agent-prompts 。DSH Plugin Hub 的「插件中心」索引刷新后即可直接搜索。
+> npm 已发布（最新 `0.13.2`）：https://www.npmjs.com/package/dsh-agent-prompts 。DSH Plugin Hub 的「插件中心」索引刷新后即可直接搜索；本仓库更高版本待发布到 npm。
 
 ## 为什么
 
@@ -339,8 +341,10 @@ dsh plugin --profile web add dsh-agent-prompts
 <details>
 <summary><b>npm 包怎么装？</b></summary>
 
+> 注意：npm 公开最新版是 `0.13.2`；要使用 0.14–0.20 的新技能请用上面的 GitHub 或本地源码安装。
+
 ```bash
-# DSH 插件
+# DSH 插件（npm 公开版）
 dsh plugin --profile web add dsh-agent-prompts
 
 # 只作为项目开发依赖（扫描器/设计检查器）

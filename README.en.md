@@ -16,20 +16,22 @@
 
 ## Quick start
 
-```bash
-# DSH web profile (npm, recommended)
-dsh plugin --profile web add dsh-agent-prompts
+> **Version note (0.20.0)**: the latest public npm release is still `0.13.2` and does not include the skills added in `0.14.0–0.20.0` (engineering discipline, security assistant, Ponytail, WeChat Mini Program AI mode, Kubai Icons, Huashu Design, etc.). To use the 21-skill version described in this README, install from GitHub or a local source first; use npm once it is updated.
 
-# GitHub fallback
+```bash
+# Current repository version (GitHub; 0.20.0)
 dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
 
-# Local development
+# Local development / local package
 dsh plugin --profile web add file:/path/to/dsh-agent-prompts
+
+# Public npm version (currently 0.13.2; does not include 0.14+ skills)
+dsh plugin --profile web add dsh-agent-prompts
 ```
 
-Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (npm) or a GitHub URL/local path. Refresh the page; the skills appear in the skill catalog.
+Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (public npm) or a GitHub URL/local directory. Refresh the page; the skills appear in the skill catalog. Choose the GitHub URL or local directory to use 0.20.0.
 
-> Published on npm: https://www.npmjs.com/package/dsh-agent-prompts . DSH Plugin Hub's in-app catalog will list it after its index refreshes.
+> Published on npm (latest `0.13.2`): https://www.npmjs.com/package/dsh-agent-prompts . DSH Plugin Hub's in-app catalog will list it after its index refreshes; newer repository versions are pending publication to npm.
 
 ## Scope (read first)
 
@@ -277,8 +279,10 @@ Use GitHub as a fallback while the index catches up. See [PUBLISH.md](./PUBLISH.
 <details>
 <summary><b>How do I install the npm package?</b></summary>
 
+> Note: the latest public npm version is `0.13.2`; install from GitHub or a local source as shown above to use the skills added in 0.14–0.20.
+
 ```bash
-# DSH plugin
+# DSH plugin (public npm version)
 dsh plugin --profile web add dsh-agent-prompts
 
 # Project dev dependency (scanners only)
