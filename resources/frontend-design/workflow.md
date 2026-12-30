@@ -12,6 +12,7 @@
 ```text
 subject / audience / primary job
 surface 模式：Persuade / Operate / Read / Experience
+density：默认中高密度（内容/工具）；营销/品牌/展示页才放宽
 关键词 3 个 + 反关键词 3 个
 布局/色彩/字体/图像/动效方向
 真实内容/资产/约束
@@ -28,6 +29,7 @@ surface 模式：Persuade / Operate / Read / Experience
 
 ## 2. 布局
 
+- 默认中高密度：按 `design-intelligence.md` 的默认间距表落 token（内容/工具：卡片内边距 14–18px、卡片间距 10–14px、区块间距 20–28px；营销/品牌才放宽；卡片间距 < 卡片内边距 < 区块间距）；不要用大 padding 补内容不足。
 - 先画区块与主次，再用 [CSS Grid Generator](https://cssgrid-generator.netlify.app/) 或 [CSS Layout Generator](https://layout.bradwoods.io/customize) 试 Grid/Flex。
 - 把生成 CSS 改成语义结构 + token；移动端重新排，不靠 `transform: scale`。
 - 检查 1280×800（hero 完整）、1440/1024/820/768/390/320、长文本、空数据、超多数据。

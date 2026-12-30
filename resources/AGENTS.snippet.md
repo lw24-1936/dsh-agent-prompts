@@ -9,7 +9,7 @@
 - 写、改或 review Python、新建包/CLI/Web/数据任务前，加载 `python-engineering`；按 `python/` 的 pyproject/类型/测试/安全清单执行，P0 红线（eval/exec、不可信 pickle、shell=True、verify=False、硬编码密钥、裸 except pass）发现即修。
 - 写、改或 review 前端（JS/TS/React/Vue，框架版本按项目）前，先加载技能 `f2e-spec`；Vue 3 组件/响应式/Router/Pinia/测试同时加载 `vue3-engineering`，按需读 `vue3/`。Vue SFC 块顺序必须 `template → script setup → style scoped`；违规由 `F2E_SFC_ORDER` 扫描提示。
 - 做/改微信小程序、WXML/WXSS、页面/组件、登录/支付、移动端适配或提审发布前，加载 `wechat-miniprogram-engineering`；不要把小程序的 DOM/Vue 写法混用，按 `wechat-miniprogram/` 的流程/框架/移动规范/审核清单执行，真机 iOS+Android 验证。
-- 做/改/评审页面、落地页、后台或设计系统前，加载 `frontend-design-craft`；先按 `frontend-design/design-intelligence.md` 定产品/设计系统，再用 `frontend-design/polish-and-review.md` 做变更范围评审、视口审计、状态工作台/压力测试与 Floor/Reflex/Finish 收尾；UI 改动按 1280/1440/1024/820/768/390/320、八态、键盘/对比度/reduced-motion 验收。
+- 做/改/评审页面、落地页、后台或设计系统前，加载 `frontend-design-craft`；先按 `frontend-design/design-intelligence.md` 定产品/设计系统与默认中高密度间距（内容/工具：卡片内边距 14–18px、卡片间距 10–14px、区块 20–28px；营销/品牌才放宽；卡片间距 < 卡片内边距 < 区块间距），再用 `frontend-design/polish-and-review.md` 做变更范围评审、视口审计、状态工作台/压力测试与 Floor/Reflex/Finish 收尾；UI 改动按 1280/1440/1024/820/768/390/320、八态、键盘/对比度/reduced-motion 验收。
 - 前端项目按 `frontend-design/workflow.md` 的顺序选资源：布局（CSS Grid/Layout Generator）→ 颜色（uiGradients/SexyBlue）→ 字体（freefonts.space）→ 图标/头像（IconPark/DiceBear）→ 组件（shadcn/Magic UI/Uiverse/LeiBox）→ 动效/Shader（Anime.js/Shaders）；来源与许可见 `frontend-design/SOURCES.md`，不确认不装依赖。
 - 开始新项目/新模块/大改动前，先加载 `software-engineering-process`，由它按项目约束自动选择开发流程；不要先问用户选 Scrum 还是瀑布。
 - 需求/术语不清、要写 spec/拆 tickets、做 TDD、诊断难 bug、review 分支/PR 或交接时，加载 `engineering-discipline`；按 `engineering/` 的澄清、领域模型、垂直切片、双轴评审清单执行。

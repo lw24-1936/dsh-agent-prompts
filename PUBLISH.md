@@ -1,27 +1,27 @@
 # 发布与市场提交记录
 
-## 当前状态（2026-12-29）
+## 当前状态（2026-12-30）
 
 | 项 | 状态 | 说明 |
 |---|---|---|
-| 插件代码 / 文档 | ✅ 0.20.0 | 21 技能（通用架构/流程/工程纪律/agentic engineering/Trivy 安全助手/Ponytail 极简交付 + 微信小程序 AI 生成/校验 + 全栈/Spring/Python/Vue/小程序/前端设计/Kubai Icons 图标选型/Huashu Design 高保真设计交付） |
+| 插件代码 / 文档 | ✅ 0.20.1 | 21 技能（通用架构/流程/工程纪律/agentic engineering/Trivy 安全助手/Ponytail 极简交付 + 微信小程序 AI 生成/校验 + 全栈/Spring/Python/Vue/小程序/前端设计（含默认中高密度间距规范）/Kubai Icons 图标选型/Huashu Design 高保真设计交付） |
 | GitHub 仓库 | ✅ 已上线 | https://github.com/lw24-1936/dsh-agent-prompts |
 | GitHub topics | ✅ 已设置 | `dsh-plugin`、`deepseek-harness`、`cordis-plugin`、`skill`、`prompt`、`fullstack`、`spring-boot`、`spring-cloud`、`vue3`、`alibaba-java`、`f2e-spec`、`coding-standards`、`eslint`、`p0-redlines` |
 | DSH Market 收录 | ✅ 已收录 | 条目 `lw24-1936/dsh-agent-prompts`，类型 `cordis-plugin` |
 | 市场安装命令 | ⏳ 待刷新 | npm 0.20.0 已上线；索引/条目刷新后可直接用 `dsh-agent-prompts` |
 | DSH Plugin Hub 收录 | ⏳ 待刷新 | issue [#581](https://github.com/dshplugin/dsh-plugin-hub/issues/581) 已源码收录；npm 0.20.0 已上线，需更新安装命令为 npm 包名才能进插件中心 |
-| npm 发布 | ✅ 0.20.0 已上线 | 2026-12-29 批准；npm latest = `0.20.0`；213 files，约 2.2 MB；`0.13.2` 为上一公开版本 |
+| npm 发布 | ✅ 0.20.0 已上线；⏳ 0.20.1 待发布 | npm latest = `0.20.0`（2026-12-29 批准；213 files，约 2.2 MB）；当前仓库 `0.20.1` 新增默认中高密度间距规范，待用户授权发布 |
 | DSH Market 数据修正 | ⏳ 需再修正 | issue [#313](https://github.com/2BingLing/dsh-market/issues/313) 原改为 GitHub；现在应改回 npm 包名 |
 
-**结论**：npm 已发布 `dsh-agent-prompts@0.20.0` 并成为 latest；优先用 `dsh plugin --profile web add dsh-agent-prompts` 安装，GitHub 或本地源码保留为备用。插件中心/市场索引刷新后即可搜索 npm 包。
+**结论**：npm 已发布 `dsh-agent-prompts@0.20.0` 并成为 latest；当前仓库 `0.20.1`（`frontend-design-craft` 默认间距规范）待发布。要使用 0.20.1 请用 GitHub 或本地源码；npm 更新后再用 `dsh plugin --profile web add dsh-agent-prompts`。插件中心/市场索引刷新后即可搜索 npm 包。
 
 ## 一、安装方式（与 README 一致）
 
 ```bash
-# npm（推荐；0.20.0）
+# npm（公开最新 0.20.0）
 dsh plugin --profile web add dsh-agent-prompts
 
-# GitHub（备用）
+# GitHub（当前仓库 0.20.1，含最新间距规范）
 dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
 
 # 本地开发
@@ -68,13 +68,14 @@ $plugins.plugins | Where-Object id -eq "lw24-1936/dsh-agent-prompts" | ConvertTo
 
 已提交：[#581](https://github.com/dshplugin/dsh-plugin-hub/issues/581)（源码安装）。npm 0.20.0 已上线，需要将安装命令更新为 npm 包名才能进入插件中心。
 
-## 四、npm 发布（0.20.0 已上线）
+## 四、npm 发布（0.20.0 已上线；0.20.1 待发布）
 
 - registry：`https://registry.npmjs.org/`
 - 账号：`lw9599`
 - 包名：`dsh-agent-prompts`
 - 已公开：`0.13.1`（118 files）、`0.13.2`（上一 latest）、`0.20.0`（当前 npm latest，213 files，约 2.2 MB）
 - `0.20.0` 于 2026-12-29 通过交互式 2FA 发布：首次 PUT 返回 202 进入暂存区，随后在 npmjs.com「Staged Packages」批准上线
+- 待发布：`0.20.1`（当前仓库；`frontend-design-craft` 默认中高密度间距规范）；发布前运行 `npm run verify` + `npm pack --dry-run`，发布后同步批准 staged 版本
 - npm 页面：https://www.npmjs.com/package/dsh-agent-prompts
 
 后续版本发布：

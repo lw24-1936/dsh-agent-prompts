@@ -6,7 +6,7 @@
 
 [English](./README.en.md) · 简体中文
 
-[![version](https://img.shields.io/badge/version-0.20.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.20.1-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -17,22 +17,22 @@
 
 ## 30 秒上手
 
-> **版本说明**：npm 已发布 `dsh-agent-prompts@0.20.0`（21 个技能），与本 README 一致。
+> **版本说明**：当前仓库为 `dsh-agent-prompts@0.20.1`（含 `frontend-design-craft` 默认中高密度间距规范）；npm 最新公开版本为 `0.20.0`（21 个技能）。要获取 0.20.1 的间距规范，请用 GitHub 或本地源码安装；npm 更新后再用 npm 命令。
 
 ```bash
-# DSH Web profile（npm，推荐；0.20.0）
+# DSH Web profile（npm，公开最新 0.20.0）
 dsh plugin --profile web add dsh-agent-prompts
 
-# GitHub（备用）
+# GitHub（当前仓库 0.20.1，含最新间距规范）
 dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
 
 # 本地开发 / 本地发布包
 dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 ```
 
-桌面版：**插件设置 → 安装**，填插件名 `dsh-agent-prompts` 或 GitHub 地址 / 本地目录；装完刷新页面，技能会出现在技能目录。
+桌面版：**插件设置 → 安装**，填插件名 `dsh-agent-prompts`（npm 0.20.0）或 GitHub 地址 / 本地目录（0.20.1）；装完刷新页面，技能会出现在技能目录。
 
-> npm 已发布（最新 `0.20.0`）：https://www.npmjs.com/package/dsh-agent-prompts 。DSH Plugin Hub 的「插件中心」索引刷新后即可直接搜索。
+> npm 已发布（最新 `0.20.0`）：https://www.npmjs.com/package/dsh-agent-prompts 。当前仓库 `0.20.1` 的间距规范待发布；DSH Plugin Hub 的「插件中心」索引刷新后即可直接搜索 npm 包。
 
 ## 为什么
 
@@ -90,7 +90,7 @@ dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 | `wechat-miniprogram-engineering` | 微信小程序/WXML/WXSS/页面组件/登录支付/移动适配/提审发布 | 注册→工具→结构→页面/组件→网络/登录/支付→分包/性能→隐私/审核/发布 |
 | `wxa-skills-generate` | 把小程序页面能力做成 AI 原子接口/技能分包 | Tencent 官方：澄清→源码/鉴权/JSAPI→原子接口设计→skills/ 生成→配置；敏感接口默认不暴露；只生成，交棒 validate |
 | `wxa-skills-validate` | 校验/修复小程序 AI skills 产物 | Tencent 官方：V001–V021 静态+preview、真机 execute、组件 render 5 项核对、report/DELIVERY；敏感接口默认不执行 |
-| `frontend-design-craft` | 做/改/评审页面、落地页、后台、设计系统 | brief/视觉方向、设计智能、评审/Finish、多视口浏览器验收、反 AI 味、前端资源工具箱、设计检查器；功能图标联动 `kubai-icons` |
+| `frontend-design-craft` | 做/改/评审页面、落地页、后台、设计系统 | brief/视觉方向、设计智能、默认中高密度间距、评审/Finish、多视口浏览器验收、反 AI 味、前端资源工具箱、设计检查器；功能图标联动 `kubai-icons` |
 | `kubai-icons` | 前端功能图标选型/接入、统一图标库、去 emoji 图标；用户提到 Kubai Icons | layered/duotone/line、React/Vue/Svelte/Solid/核心/静态 SVG、`catalog.json` 3168+822+1463 名称表、props/trigger/a11y/许可边界；不编造导出、不擅自装依赖、已有体系沿用 |
 | `huashu-design` | 高保真视觉交付：落地页/原型、PPT/PPTX、信息图/长图、小红书、App/小程序界面原型、App Store 图、动画视频、设计评审；花叔/huashu/三方向 | 七窄桥（事实/真实资产/三方向/画面先行/诚实可读/逐屏打磨/验证）、六候选三方向、原生 PPTX 与媒介规格、八问打磨/六维评审、DSH gate/子代理；不随包上游脚本/样张、不自动安装/发布 |
 | `fullstack-monolith-dev` | 单体全栈开发 | Vue + TS + Vite + Pinia / Spring Boot + JDK + MyBatis-Plus + Sa-Token、四套环境、RBAC、双文档、门禁 |
@@ -371,7 +371,7 @@ dsh plugin --profile web add dsh-agent-prompts
 <details>
 <summary><b>npm 包怎么装？</b></summary>
 
-npm 已发布最新版 `0.20.0`（21 个技能）。
+npm 已发布最新版 `0.20.0`（21 个技能）；当前仓库 `0.20.1` 的默认中高密度间距规范待发布。
 
 ```bash
 # DSH 插件（npm 0.20.0）

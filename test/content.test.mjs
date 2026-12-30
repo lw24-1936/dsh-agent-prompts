@@ -60,7 +60,7 @@ function read(path) {
 }
 
 test('package metadata advertises the scanner and Node 20+', () => {
-  assert.equal(pkg.version, '0.20.0');
+  assert.equal(pkg.version, '0.20.1');
   assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
   assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
   assert.equal(pkg.exports['./scan'], './resources/scan-redlines.mjs');
@@ -501,6 +501,32 @@ test('frontend design method sources are wired into the workflow', () => {
   }
 });
 
+test('frontend design default spacing favors medium-high density with explicit marketing exceptions', () => {
+  const skill = read('skills/frontend-design-craft.md');
+  for (const token of ['默认中高密度', '卡片间距 < 卡片内边距 < 区块间距', '14–18px', '10–14px', '20–28px', '>48px', '44×44px']) {
+    assert.ok(skill.includes(token), `design skill missing spacing rule ${token}`);
+  }
+  const intelligence = read('resources/frontend-design/design-intelligence.md');
+  for (const token of ['默认间距（内容/工具优先）', '卡片内边距', '卡片间距', '区块间距', '营销/品牌/展示页', '>48px', '4/8/12/16/24/32/48/64']) {
+    assert.ok(intelligence.includes(token), `design intelligence missing spacing token ${token}`);
+  }
+  const antiSlop = read('resources/frontend-design/anti-slop.md');
+  for (const token of ['## 间距与密度', '32–40px', '24–32px', '96–128px', '40–44px']) {
+    assert.ok(antiSlop.includes(token), `anti-slop missing spacing token ${token}`);
+  }
+  const review = read('resources/frontend-design/visual-review.md');
+  for (const token of ['默认中高密度', '卡片间距 < 卡片内边距 < 区块间距', '32px+', '24px+', '96px+']) {
+    assert.ok(review.includes(token), `visual review missing spacing token ${token}`);
+  }
+  for (const file of ['resources/frontend-design/brief-and-direction.md', 'resources/frontend-design/polish-and-review.md', 'resources/frontend-design/workflow.md', 'resources/AGENTS.snippet.md']) {
+    assert.match(read(file), /默认中高密度/, `${file} missing spacing guidance`);
+  }
+  const index = read('resources/frontend-design/README.md');
+  for (const token of ['四条底线', '默认中高密度', '间距与密度反模式']) {
+    assert.ok(index.includes(token), `frontend resource index missing ${token}`);
+  }
+});
+
 test('design skill calibration records the fresh pull and corrected counts', () => {
   const doc = read('docs/DESIGN-SKILL-CALIBRATION.md');
   for (const token of ['2.5.1', '4.13.8', '2.0.0', '80 可检索', '23 栈', '16 条 Floor', 'state-machine', '51 个主题']) {
@@ -738,8 +764,10 @@ test('Vue SFC order is mandatory in the active skills', () => {
   assert.match(read('resources/examples/vue-sfc-order.md'), /F2E_SFC_ORDER/);
 });
 
-test('CHANGELOG records 0.20.0, 0.19.0, 0.18.0, 0.17.0, 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
+test('CHANGELOG records 0.20.1, 0.20.0, 0.19.0, 0.18.0, 0.17.0, 0.16.0, 0.15.0, 0.14.0, 0.13.2, 0.13.1, 0.13.0 and earlier releases', () => {
   const changelog = read('CHANGELOG.md');
+  assert.match(changelog, /## 0\.20\.1/);
+  assert.match(changelog, /默认中高密度/);
   assert.match(changelog, /## 0\.20\.0/);
   assert.match(changelog, /huashu-design/);
   assert.match(changelog, /HUASHU-DESIGN-REVIEW/);

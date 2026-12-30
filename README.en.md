@@ -6,7 +6,7 @@
 
 [中文](./README.md) · English
 
-[![version](https://img.shields.io/badge/version-0.20.0-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
+[![version](https://img.shields.io/badge/version-0.20.1-4D6BFE)](https://github.com/lw24-1936/dsh-agent-prompts/releases)
 [![npm](https://img.shields.io/npm/v/dsh-agent-prompts)](https://www.npmjs.com/package/dsh-agent-prompts)
 [![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/lw24-1936/dsh-agent-prompts)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -16,22 +16,22 @@
 
 ## Quick start
 
-> **Version note**: `dsh-agent-prompts@0.20.0` (21 skills) is now published on npm, matching this README.
+> **Version note**: the repository is now `dsh-agent-prompts@0.20.1` (adds default medium-high density spacing guidance to `frontend-design-craft`); the latest public npm release is `0.20.0` (21 skills). Use GitHub or a local source for the 0.20.1 spacing rules; use npm after it is updated.
 
 ```bash
-# DSH web profile (npm, recommended; 0.20.0)
+# DSH web profile (npm, latest public 0.20.0)
 dsh plugin --profile web add dsh-agent-prompts
 
-# GitHub (fallback)
+# GitHub (current repository 0.20.1 with the latest spacing guidance)
 dsh plugin --profile web add git+https://github.com/lw24-1936/dsh-agent-prompts.git
 
 # Local development / local package
 dsh plugin --profile web add file:/path/to/dsh-agent-prompts
 ```
 
-Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` or a GitHub URL/local directory. Refresh the page; the skills appear in the skill catalog.
+Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` (npm 0.20.0) or a GitHub URL/local directory (0.20.1). Refresh the page; the skills appear in the skill catalog.
 
-> Published on npm (latest `0.20.0`): https://www.npmjs.com/package/dsh-agent-prompts . DSH Plugin Hub's in-app catalog will list it after its index refreshes.
+> Published on npm (latest `0.20.0`): https://www.npmjs.com/package/dsh-agent-prompts . The repository's `0.20.1` spacing guidance is pending npm publication; DSH Plugin Hub's in-app catalog will list the npm package after its index refreshes.
 
 ## Scope (read first)
 
@@ -78,7 +78,7 @@ Desktop app: **Plugin Settings → Install**, enter `dsh-agent-prompts` or a Git
 | `wechat-miniprogram-engineering` | WeChat Mini Program/WXML/WXSS/pages/components/login/payment/mobile/review | Registration→tools→structure→pages/components→network/login/payment→subpackages/performance→privacy/review/release |
 | `wxa-skills-generate` | Turn Mini Program page capabilities into AI atomic APIs/skill subpackages | Tencent official: clarify→source/auth/JSAPI→atomic API design→skills/ generation→config; sensitive APIs excluded; generate only |
 | `wxa-skills-validate` | Validate/fix Mini Program AI skills output | Tencent official: V001–V021 static+preview, device execute, component render 5 checks, report/DELIVERY; sensitive APIs skipped by default |
-| `frontend-design-craft` | Designing/changing/reviewing pages, landing pages, dashboards, design systems | Brief/visual direction, design intelligence, review/finish, four-viewport browser check, anti-slop, frontend toolbox, design checker; functional icons link to `kubai-icons` |
+| `frontend-design-craft` | Designing/changing/reviewing pages, landing pages, dashboards, design systems | Brief/visual direction, design intelligence, compact medium-high density spacing defaults, review/finish, four-viewport browser check, anti-slop, frontend toolbox, design checker; functional icons link to `kubai-icons` |
 | `kubai-icons` | Frontend functional icon selection/integration, unify icon library, replace emoji; user mentions Kubai Icons | layered/duotone/line, React/Vue/Svelte/Solid/core/static SVG, catalog.json 3168+822+1463 name index, props/trigger/a11y/license boundaries; never invent exports or install dependencies without confirmation; keep existing system |
 | `huashu-design` | High-fidelity visual delivery: landing pages/prototypes, PPT/PPTX, infographics, Xiaohongshu, app/miniprogram prototypes, App Store images, motion/video, design review; Huashu/three directions | Seven gates (facts/real assets/three directions/image-first/honest readability/screenshot polish/verification), six-candidate→three directions, native PPTX & medium specs, eight-question polish/six-dimension review, DSH gates/subagents; upstream scripts/specimens not bundled; never auto-install/publish |
 | `fullstack-monolith-dev` | Monolith full-stack development | Vue + Spring Boot stack, environments, RBAC, docs, gates |
@@ -311,7 +311,7 @@ Use GitHub as a fallback while the index catches up. See [PUBLISH.md](./PUBLISH.
 <details>
 <summary><b>How do I install the npm package?</b></summary>
 
-The latest npm release is `0.20.0` (21 skills).
+The latest npm release is `0.20.0` (21 skills); the repository's `0.20.1` compact medium-high density spacing guidance is pending npm publication.
 
 ```bash
 # DSH plugin (npm 0.20.0)

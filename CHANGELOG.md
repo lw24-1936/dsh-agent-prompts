@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.20.1 — 2026-12-30
+
+### Changed
+
+- `frontend-design-craft` 增加默认间距与密度规范：内容/工具/后台默认中高密度（4px 基数；卡片内边距 14–18px、卡片间距 10–14px、区块间距 20–28px），营销/品牌/展示页才放宽；明确「卡片间距 < 卡片内边距 < 区块间距」、同屏 ≤4 档、>48px 常规间距需展示型 brief 依据。
+- `frontend-design/design-intelligence.md` 增加默认间距表并重写 density 旋钮；`anti-slop.md` 增加「间距与密度」AI 套路与替代；`visual-review.md` / `brief-and-direction.md` / `polish-and-review.md` / `workflow.md` 同步检查项。
+- `AGENTS.snippet`、`frontend-design-craft` 注册描述、README/README.en 技能表与测试同步；`SCANNER_VERSION`、`check-design.mjs` 与 DESIGN-CHECK 版本号同步到 0.20.1。
+
+### Release status
+
+- npm 公共最新仍为 `0.20.0`；`0.20.1` 为待发布 patch，未自动发布。
+
 ## 0.20.0 — 2026-12-28
 
 ### Added

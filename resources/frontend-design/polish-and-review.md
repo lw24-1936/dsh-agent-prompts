@@ -109,7 +109,7 @@ GATE: PASS / OPEN / DONE / SETUP / ERROR / OFF
 
 - 对比度：正文/placeholder ≥4.5:1，大字 ≥3:1；彩色表面上的次级文字从该 hue 取，不用灰。
 - 阴影有 offset + 柔化；零偏移彩色光晕是装饰。
-- 间距：组内紧、组间松；标题上方空间大于下方；看 computed value。
+- 间距与密度：默认中高密度；4px 体系；卡片内边距 14–18、卡片间距 10–14、区块间距 20–28；卡片间距 < 卡片内边距 < 区块间距；组内紧、组间松；标题上方留白大于下方；同屏 ≤4 档；>48px 的常规间距需展示型 brief 依据；看 computed value。
 - 字号：正文 measure 65–75ch；display max 6rem；tracking ≥-0.04em；标题 balance；每个断点真实文案测试。
 - 动效：一个 authored moment，不是每节 fade；ease-out 指数；可动 blur/clip/mask/shadow，不只 transform/opacity。
 - 状态：hover/disabled/loading/error/empty + 真实内容/可用控件/响应式/键盘 focus。

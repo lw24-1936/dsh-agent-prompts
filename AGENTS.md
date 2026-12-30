@@ -99,7 +99,7 @@ dsh-agent-prompts:
 | `f2e-spec` | F2E 前端代码规范与安全红线 |
 | `vue3-engineering` | Vue 3 组件/响应式/Router/Pinia/测试 |
 | `wechat-miniprogram-engineering` | 小程序开发流程/WXML/WXSS/移动规范/隐私审核发布 |
-| `frontend-design-craft` | 视觉方向/评审/四视口验收/反 AI 味 |
+| `frontend-design-craft` | 视觉方向/默认中高密度间距/评审/四视口验收/反 AI 味 |
 | `software-engineering-process` | 流程自动选择 + 证据/审查/交付纪律 |
 | `engineering-discipline` | 澄清/领域模型/spec/tickets/TDD/调试/双轴评审/PR/交接 |
 | `software-architecture` | 技术栈无关架构、边界/API/数据/可靠性/安全/交付 |
@@ -120,7 +120,7 @@ dsh-agent-prompts:
 1. **触发命中率**：用 `docs/TRIGGER-MATRIX.md` 的样例 prompt 检查是否加载正确技能；重叠时先改 description，不继续加技能。
 2. **CI 防线**：链接/名称/资源可达性/版本中立测试；新增资源必须进测试 known 集合。
 3. **内容深度**：Spring Security 已补；设计检查器已补；高级工作流（worktree/多轴审查）仍可继续。
-4. **发布**：npm 公共最新版本已更新为 `0.20.0`（2026-12-29 批准上线，21 技能）。发布新版到 npm 需要用户明确授权与账号交互，并注意 staged publishing（返回 202 后需在 Staged Packages 用 2FA 批准）；`PUBLISH.md` 记录发布状态。
+4. **发布**：npm 公共最新版本为 `0.20.0`（2026-12-29 批准上线，21 技能）；当前仓库 `0.20.1` 含 `frontend-design-craft` 默认间距规范，待发布。发布新版到 npm 需要用户明确授权与账号交互，并注意 staged publishing（返回 202 后需在 Staged Packages 用 2FA 批准）；`PUBLISH.md` 记录发布状态。
 
 ## 9. 审查清单
 

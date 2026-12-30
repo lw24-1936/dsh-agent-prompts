@@ -20,7 +20,8 @@
 
 - **排版**：1–2 个字体家族（最多 3 个，且第三个只做 outlier）；正文 ≥16px、行高 1.5–1.65、行宽 65–75ch；display ≤6rem、tracking ≥-0.04em；标题不溢出；不要系统字体当 display，不要标题单词换色/全大写小标签/无意义 eyebrow/编号。
 - **色彩**：颜色只走 token；先中性色再强调色；正文对比度 ≥4.5:1，大字/图标/ring ≥3:1；彩色表面次级文字从色相/前景推导，不用灰；暗色模式单独验证；不要纯黑/纯白裸色（token 内除外）、不要默认紫/淡紫渐变。
-- **布局**：一屏一个主任务/一个 section；hero 独占首屏，1280×800 内 headline/lede/primary action 全可见；左右边缘对齐；组内紧、组间松；卡片不是默认容器，禁止嵌套卡片；容器有 max-width（约 1360–1520）居中，宽屏增长 gutter 不是 measure。
+- **布局**：一屏一个主任务/一个 section；hero 独占首屏，1280×800 内 headline/lede/primary action 全可见；左右边缘对齐；卡片不是默认容器，禁止嵌套卡片；容器有 max-width（约 1360–1520）居中，宽屏增长 gutter 不是 measure。
+- **间距与密度**：默认中高密度（内容/工具/后台先紧凑再谈留白）。用 4px 基数：页面左右留白移动 12–16 / 桌面 20–24px，卡片内边距 14–18px（紧凑 10–14），卡片间距 10–14px（默认 12），区块间距 20–28px（默认 24），标题/标签内部 4–8px。保持「卡片间距 < 卡片内边距 < 区块间距」、组内紧组间松、标题上方留白大于下方；同屏 ≤4 档，>48px 的常规间距必须能用展示型 brief 说明。营销/品牌页可放宽到区块 48–64px，Hero/关键视觉才用 72–96px+；紧凑不牺牲 44×44px 触控目标、对比度与可读性。
 - **内容预算**：hero 只有 headline（≤7 词/50 字符）+ 一句（≤12 词）+ actions；一屏约 ≤80 words；全页 6–9 sections、≤450 words；不要 hero + 三卡 + CTA + footer 的默认骨架。
 - **材质**：边框/阴影/圆角统一 token；阴影有偏移+柔化；不要零偏移彩色光晕、硬偏移阴影、玻璃拟态当默认。
 - **动效**：一个 orchestrated moment，不是每段 fade-up；只动 transform/opacity；禁 `transition: all`、禁动画 width/height/top/left；尊重 `prefers-reduced-motion`；不做滚动劫持/随机闪烁；focus 环即时出现。
@@ -80,6 +81,7 @@
 - 渐变文字、玻璃拟态、单边色条、硬偏移阴影、幽灵卡片、过度圆角
 - emoji 当图标、系统字体当 display、假 logo/评价/统计、参考站资产
 - `transition: all`、布局属性动画、滚动劫持
+- 全站大留白：卡片内边距 ≥32px、卡片 gap ≥24px、区块 padding ≥96px 而内容很少；首屏空心或全页同一 gap
 
 每条都要能被 brief 证明；否则替换，而不是“稍微调一下”。详见 `frontend-design/anti-slop.md`。
 
@@ -130,6 +132,7 @@ node "<资源目录>/frontend-design/check-design.mjs" --root . --fail-on P1
 - [ ] 产品类型→设计系统方向（pattern/style/palette/type/effects）有依据；PRODUCT/DESIGN 已记录。
 - [ ] 设计系统单一事实源；页面覆盖只写偏离；组件索引/语义 token 可复用。
 - [ ] 1280×800 hero 完整；320–1920 无横向滚动；一屏 ≤80 words、6–9 sections。
+- [ ] 默认中高密度：间距按 4px 体系，卡片间距 < 卡片内边距 < 区块间距；同屏 ≤4 档，>48px 常规间距有展示型 brief 依据。
 - [ ] 变更范围评审只列 introduced/regressed；所有路由×关键宽度有截图/记录。
 - [ ] Floor 16 条全过；Reflex 反模式确认；fresh-context reviewer 已复核。
 - [ ] 复杂组件用 state-machine 摆全状态；320/200%/长文本/空/错/RTL 压力测试。
