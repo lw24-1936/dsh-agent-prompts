@@ -38,6 +38,12 @@ npm run check:design # 对本仓库跑设计反模式检查
 3. 图片引用由 `test/content.test.mjs` 验证，PNG 打包由 `test/tarball.test.mjs` 验证；
 4. 跑 `npm run verify` 与 `npm pack --dry-run`。
 
+修改插件图标 `icon.svg` 时：
+
+1. 保持 `width="36" height="36" viewBox="0 0 36 36"`、透明背景、无底板；不写 `<script>`/`<style>`/`<image>`/`<foreignObject>`/`<text>`，渐变与 mask id 唯一；
+2. 在浅色/深色下检查 36/28/20px 与相邻 DSH 插件图标并排的辨识度；保持蓝/青短渐变与克制细节；
+3. 同步 `package.json` 的 `icon`、`./icon` export、`files` 与 `test/content.test.mjs`、`test/tarball.test.mjs`，再跑 `npm run verify` 与 `npm pack --dry-run`。
+
 ## 3. 技能编写规则
 
 - **description 是加载触发器**：写“什么时候加载 + 覆盖什么 + 关键约束”，≤500 字符；不要写“本技能介绍……”。
@@ -53,6 +59,7 @@ npm run check:design # 对本仓库跑设计反模式检查
 - `lib/index.js`：只做注册、配置过滤、资源基座；不引入运行时依赖。
 - `skills/`：技能正文；改文案不需要改代码。
 - `resources/`：长文、模板、扫描器（`resources/scan-redlines.mjs`）、设计检查器（`resources/frontend-design/check-design.mjs`）；路径相对 `resources/`。
+- `icon.svg`：DSH 插件图标（36×36 透明 SVG）；只做静态图形，不加脚本/样式/文字或背景底板。
 - `test/`：Node 内置 `node:test`，不引测试框架。
 - `docs/`：面向维护者/使用者的说明；`docs/SCANNER.md`、`docs/DESIGN-CHECK.md`、`docs/TRIGGER-MATRIX.md`、`docs/ARCHITECTURE.md`、`docs/REFERENCE-SKILL-ANALYSIS.md`、`docs/SKILL-AUTHORING.md`；`docs/images/` 存放 README 图示的 PNG 与可编辑源文件，随 `package.json` 的 `files` 一起打包。
 - `cordis.patch.yml`：profile 补丁；Host-only，无 client 半。
@@ -132,5 +139,6 @@ dsh-agent-prompts:
 - [ ] 来源与许可更新；没有复制大段原文。
 - [ ] CHANGELOG/README/PUBLISH 同步。
 - [ ] README/README.en 的图片引用存在，且 `docs/images/` 中 PNG 已进 tarball。
+- [ ] `icon.svg` 为 36×36 透明自包含 SVG（≤256 KiB），manifest 的 `icon`/`./icon`/`files` 与 tarball 同步。
 - [ ] 文档中的版本号、技能数量、npm 公开版本与仓库实际一致。
 - [ ] 扫描器/检查器只读，不执行目标代码。

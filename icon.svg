@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="dsh_agent_prompts_back" x1="18" y1="4.5" x2="27" y2="21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7BC8FF"/>
+      <stop offset="1" stop-color="#3F63EE"/>
+    </linearGradient>
+    <linearGradient id="dsh_agent_prompts_mid" x1="15" y1="8" x2="25" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#58C2FF"/>
+      <stop offset="1" stop-color="#2752D9"/>
+    </linearGradient>
+    <linearGradient id="dsh_agent_prompts_front" x1="14" y1="12" x2="24" y2="31.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#45E7A4"/>
+      <stop offset="1" stop-color="#05909D"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(2.625 3.24) scale(.82)">
+    <rect x="13" y="4.5" width="17.5" height="17" rx="3" fill="url(#dsh_agent_prompts_back)"/>
+    <rect x="9.5" y="8" width="19.5" height="19" rx="3" fill="url(#dsh_agent_prompts_mid)"/>
+    <path d="M10 12H22.3L28.5 18.2V28Q28.5 31.5 25 31.5H10Q6.5 31.5 6.5 28V15.5Q6.5 12 10 12Z" fill="url(#dsh_agent_prompts_front)"/>
+    <path d="M22.3 12L28.5 18.2H24.3Q22.3 18.2 22.3 16.2V12Z" fill="#B9FFE5"/>
+    <path d="M10.6 19.5L14.8 23L10.6 26.5" stroke="#FFFFFF" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M16.8 26.7H22.2" stroke="#FFFFFF" stroke-width="2.35" stroke-linecap="round"/>
+  </g>
+</svg>

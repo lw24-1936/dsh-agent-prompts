@@ -71,6 +71,22 @@ test('package metadata advertises the scanner and Node 20+', () => {
   assert.match(pkg.scripts.verify, /npm run check/);
 });
 
+test('plugin icon is a self-contained 36x36 SVG exposed in the manifest', () => {
+  assert.equal(pkg.icon, './icon.svg');
+  assert.equal(pkg.exports['./icon'], './icon.svg');
+  assert.ok(pkg.files.includes('icon.svg'));
+  const iconPath = join(ROOT, 'icon.svg');
+  assert.ok(existsSync(iconPath), 'icon.svg missing');
+  assert.ok(statSync(iconPath).size <= 256 * 1024, 'icon.svg exceeds 256 KiB');
+  const icon = read('icon.svg');
+  assert.match(icon, /<svg[^>]*width="36"[^>]*height="36"[^>]*viewBox="0 0 36 36"/);
+  assert.match(icon, /xmlns="http:\/\/www\.w3\.org\/2000\/svg"/);
+  assert.match(icon, /<linearGradient /);
+  assert.doesNotMatch(icon, /<script|<style|<image|<foreignObject|<text\b|\son[a-z]+\s*=/i);
+  const ids = [...icon.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(ids).size, ids.length, 'icon gradient ids must be unique');
+});
+
 test('README carries the dsh-plugin.org listing badge', () => {
   for (const file of ['README.md', 'README.en.md']) {
     const text = read(file);

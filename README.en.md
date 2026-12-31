@@ -244,6 +244,7 @@ Append [resources/AGENTS.snippet.md](./resources/AGENTS.snippet.md) to the proje
 | Doc | Content |
 |---|---|
 | [AGENTS.md](./AGENTS.md) | Repository agent instructions, commands, release |
+| [icon.svg](./icon.svg) | DSH plugin icon (36×36 transparent SVG: blue/teal layered prompt sheets with a folded corner and `>_`) |
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | Registration, progressive disclosure, config, compatibility |
 | [Diagrams and editable sources](./docs/images/) | PNGs and `.drawio` / `.excalidraw` sources for the three architecture/loading/process diagrams |
 | [SCANNER.md](./docs/SCANNER.md) | Scanner rules/config/baseline |

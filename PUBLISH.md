@@ -5,6 +5,7 @@
 | 项 | 状态 | 说明 |
 |---|---|---|
 | 插件代码 / 文档 | ✅ 0.20.1 | 21 技能（通用架构/流程/工程纪律/agentic engineering/Trivy 安全助手/Ponytail 极简交付 + 微信小程序 AI 生成/校验 + 全栈/Spring/Python/Vue/小程序/前端设计（含默认中高密度间距规范）/Kubai Icons 图标选型/Huashu Design 高保真设计交付） |
+| 插件图标 | ✅ 已添加（随 0.20.1 待发布） | 包根 `icon.svg`（36×36 透明 SVG：蓝/青渐变叠层提示卡 + 折角 + `>_`）；`package.json` 的 `icon`、`./icon` export、`files` 与 tarball 测试同步 |
 | GitHub 仓库 | ✅ 已上线 | https://github.com/lw24-1936/dsh-agent-prompts |
 | GitHub topics | ✅ 已设置 | `dsh-plugin`、`deepseek-harness`、`cordis-plugin`、`skill`、`prompt`、`fullstack`、`spring-boot`、`spring-cloud`、`vue3`、`alibaba-java`、`f2e-spec`、`coding-standards`、`eslint`、`p0-redlines` |
 | DSH Market 收录 | ✅ 已收录 | 条目 `lw24-1936/dsh-agent-prompts`，类型 `cordis-plugin` |

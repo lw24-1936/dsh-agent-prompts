@@ -303,6 +303,7 @@ dsh-agent-prompts:
 | 文档 | 内容 |
 |---|---|
 | [AGENTS.md](./AGENTS.md) | 本仓库的 agent 维护指南（命令、技能编写、发布） |
+| [icon.svg](./icon.svg) | DSH 插件图标（36×36 透明 SVG：蓝/青渐变叠层提示卡 + 折角 + `>_`） |
 | [ARCHITECTURE.md](./docs/ARCHITECTURE.md) | 插件注册、渐进披露、配置、兼容性 |
 | [图示与可编辑源文件](./docs/images/) | 三张架构/加载/流程图的 PNG 与 `.drawio` / `.excalidraw` 源文件 |
 | [SCANNER.md](./docs/SCANNER.md) | 红线扫描器完整规则/配置/baseline |

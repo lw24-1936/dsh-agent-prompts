@@ -52,9 +52,12 @@ test('packed tarball installs and exposes twenty-one skills plus scanner', { tim
     const installed = join(installDir, 'node_modules', 'dsh-agent-prompts');
     const pkg = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
     assert.equal(pkg.version, '0.20.1');
+    assert.equal(pkg.icon, './icon.svg');
+    assert.equal(pkg.exports['./icon'], './icon.svg');
     assert.equal(pkg.bin['dsh-agent-prompts-scan'], './resources/scan-redlines.mjs');
     assert.equal(pkg.bin['dsh-agent-prompts-design'], './resources/frontend-design/check-design.mjs');
     for (const file of [
+      'icon.svg',
       'lib/index.js',
       'skills/alibaba-java-standards.md',
       'skills/spring-boot-engineering.md',

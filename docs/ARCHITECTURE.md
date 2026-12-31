@@ -9,6 +9,7 @@
 - `apply(ctx, config)` 在激活时读取 `skills/*.md` 并注册。
 - 返回组合 disposer；卸载时注销全部技能。
 - 运行时零依赖、不访问网络。
+- 包根 `icon.svg` 是 DSH 插件图标（36×36 透明 SVG；`package.json` 的 `icon` 与 `./icon` export 指向它），只供 Plugin Manager/Settings 展示，不参与技能注册。
 
 ## 2. 注册契约
 
